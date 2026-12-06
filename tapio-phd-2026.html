@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Väitös 9.12.2026</title>
+<style>
+:root{--bg:#f7f4ee;--glass:rgba(255,255,255,.78);--line:rgba(30,40,80,.12);--ink:#1b2236;--mute:#5d6682;--gold:#a8761a;--goldbg:#e6c36a;--acc:#3b6fd4}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font:17px/1.6 "Inter",system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg);color-scheme:light;min-height:100vh;overflow-x:hidden}
+.bg{position:fixed;inset:0;z-index:-1;background:
+ radial-gradient(900px 600px at 10% -5%,#dfe8ff 0%,transparent 60%),
+ radial-gradient(800px 600px at 100% 5%,#f3e3ff 0%,transparent 55%),
+ radial-gradient(900px 700px at 50% 110%,#d9f0f2 0%,transparent 60%),#f7f4ee}
+.lang{position:fixed;top:14px;right:14px;display:flex;gap:6px;z-index:10;background:var(--glass);border:1px solid var(--line);border-radius:99px;padding:5px;backdrop-filter:blur(12px)}
+.lang button{display:flex;align-items:center;gap:7px;border:0;background:transparent;color:var(--ink);padding:6px 12px 6px 8px;border-radius:99px;cursor:pointer;font:600 14px inherit;opacity:.65;transition:.15s}
+.lang button.on{background:#fff;box-shadow:0 1px 6px rgba(30,40,80,.15);opacity:1}
+.lang button:hover{opacity:1}
+.lang svg{width:26px;height:18px;border-radius:3px;box-shadow:0 0 0 1px rgba(30,40,80,.2)}
+main{max-width:860px;margin:auto;padding:84px 20px 60px}
+.eyebrow{letter-spacing:.22em;text-transform:uppercase;font-size:12px;color:var(--gold);font-weight:600}
+h1{font:700 clamp(40px,9vw,84px)/1.02 "Georgia","Times New Roman",serif;margin:10px 0 14px;letter-spacing:-.02em}
+h1 em{font-style:italic;color:var(--gold)}
+.lead{font-size:clamp(18px,2.6vw,22px);color:var(--ink);max-width:620px}
+.when{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0}
+.pill{box-shadow:0 4px 18px rgba(30,40,80,.06);background:var(--glass);border:1px solid var(--line);border-radius:16px;padding:14px 18px;backdrop-filter:blur(10px)}
+.pill small{display:block;color:var(--mute);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.pill b{font-size:20px}
+.count{display:flex;gap:10px;margin:8px 0 6px}
+.count div{box-shadow:0 4px 18px rgba(30,40,80,.06);flex:1;min-width:0;text-align:center;background:var(--glass);border:1px solid var(--line);border-radius:14px;padding:12px 4px}
+.count b{display:block;font:700 30px/1 Georgia,serif;font-variant-numeric:tabular-nums}
+.count span{font-size:11px;color:var(--mute);text-transform:uppercase;letter-spacing:.1em}
+h2{font:600 26px Georgia,serif;margin:44px 0 14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.card{box-shadow:0 4px 18px rgba(30,40,80,.06);background:var(--glass);border:1px solid var(--line);border-radius:18px;padding:18px 20px;backdrop-filter:blur(10px)}
+.card h3{margin:0 0 6px;font-size:16px;color:var(--gold);letter-spacing:.04em}
+.card p{margin:0;color:var(--ink);font-size:16px}
+.tl{border-left:2px solid var(--line);margin-left:8px;padding-left:22px}
+.tl div{position:relative;margin:0 0 20px}
+.tl div::before{content:"";position:absolute;left:-29px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 4px rgba(59,111,212,.18)}
+.tl .gold::before{background:var(--goldbg);box-shadow:0 0 0 4px rgba(230,195,106,.35)}
+.tl b{display:block}.tl span{color:var(--mute);font-size:15px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
+.btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:#1b2236;background:var(--goldbg);border:0;border-radius:99px;padding:12px 22px;font:700 15px/1.2 system-ui,sans-serif;cursor:pointer;transition:.15s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(168,118,26,.3)}
+.btn.ghost{background:var(--glass);color:var(--ink);border:1px solid var(--line)}
+.ev{display:grid;grid-template-columns:auto 1fr;gap:6px 22px}.big{font:700 clamp(26px,5vw,38px)/1.1 Georgia,serif}.small{font-size:14px;color:var(--mute)}.card .btns{margin-top:14px}.note.tight{margin-top:18px}.btn.sm{padding:9px 16px;font-size:14px}.note{margin-top:34px;padding:16px 20px;border-radius:16px;border:1px dashed var(--line);color:var(--mute);font-size:15px}margin-top:34px;padding:16px 20px;border-radius:16px;border:1px dashed var(--line);color:var(--mute);font-size:15px}
+footer{margin-top:50px;text-align:center;color:var(--mute);font-size:13px}
+[data-l]{display:none}
+html[data-lang=fi] [data-l=fi],html[data-lang=en] [data-l=en]{display:revert}
+@media print{.lang,.btns{display:none}body{background:#fff;color:#000}.bg{display:none}.pill,.card,.count div{background:#fff;border-color:#bbb;color:#000}}
+.hero{background:linear-gradient(135deg,#fff 0%,#fff7e0 100%);border:2px solid var(--goldbg);border-radius:24px;padding:22px 24px 20px;box-shadow:0 12px 40px rgba(168,118,26,.18)}
+.hw{font:800 clamp(38px,10.5vw,76px)/1 Georgia,serif;letter-spacing:-.02em;margin:8px 0 10px}.hw em{font-style:normal;color:var(--gold);white-space:nowrap}
+.hp{font:700 clamp(19px,4.6vw,28px)/1.3 system-ui,sans-serif}.hp span{font-weight:500;font-size:.78em;color:var(--mute)}
+.hb{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 12px}.btn.big{padding:15px 24px;font-size:17px}.btn.dark{background:var(--ink);color:#fff}
+.hs{font-size:14px;color:var(--mute)}.hs b{color:var(--ink);font-variant-numeric:tabular-nums}
+.h1s{font:700 clamp(24px,5vw,34px)/1.15 Georgia,serif;margin:30px 0 8px}.h1s em{font-style:italic;color:var(--gold)}
+main{padding-top:70px}.hp,.hs{overflow-wrap:anywhere}.hero{min-width:0}
+</style>
+</head>
+<body>
+<div class="bg"></div>
+<div class="lang" role="group" aria-label="Language / Kieli">
+ <button id="bfi" onclick="setL('fi')" aria-label="Suomeksi">
+  <svg viewBox="0 0 26 18"><rect width="26" height="18" fill="#fff"/><rect y="7" width="26" height="4" fill="#003580"/><rect x="7" width="4" height="18" fill="#003580"/></svg>FI</button>
+ <button id="ben" onclick="setL('en')" aria-label="English">
+  <svg viewBox="0 0 26 18"><rect width="26" height="18" fill="#012169"/><path d="M0 0l26 18M26 0L0 18" stroke="#fff" stroke-width="3.6"/><path d="M0 0l26 18M26 0L0 18" stroke="#C8102E" stroke-width="1.6"/><path d="M13 0v18M0 9h26" stroke="#fff" stroke-width="6"/><path d="M13 0v18M0 9h26" stroke="#C8102E" stroke-width="3.4"/></svg>EN</button>
+</div>
+<main>
+<section class="hero" aria-label="Missä ja milloin">
+  <div class="eyebrow"><span data-l="fi">Julkinen väitöstilaisuus · Tapio Pitkäranta</span><span data-l="en">Public doctoral defence · Tapio Pitkäranta</span></div>
+  <div class="hw"><span data-l="fi">KE 9.12.</span><span data-l="en">WED 9 DEC</span> <em><span data-l="fi">KLO 12.00</span><span data-l="en">12:00</span></em></div>
+  <div class="hp">📍 <span data-l="fi">Sali T2 (C105), Tietotekniikan talo</span><span data-l="en">Hall T2 (C105), Computer Science building</span><br><span>Konemiehentie 2, Espoo · Aalto-yliopisto</span></div>
+  <div class="hb">
+   <a class="btn big" href="https://www.google.com/maps/search/?api=1&query=Tietotekniikan%20talo%2C%20Konemiehentie%202%2C%2002150%20Espoo" target="_blank" rel="noopener">📍 <span data-l="fi">Avaa kartta</span><span data-l="en">Open map</span></a>
+   <a class="btn big" href="https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=Tietotekniikan%20talo%2C%20Konemiehentie%202%2C%2002150%20Espoo" target="_blank" rel="noopener">🧭 <span data-l="fi">Reittiohje</span><span data-l="en">Directions</span></a>
+   <button class="btn big dark" onclick="ics(['v','k'])">📅 <span data-l="fi">Lisää kalenteriin</span><span data-l="en">Add to calendar</span></button>
+  </div>
+  <div class="hs"><span data-l="fi">Kahvitarjoilu väitöksen jälkeen (n. klo 15) · kieli englanti · </span><span data-l="en">Coffee after the defence (around 15:00) · language English · </span><span id="cd2"><span data-l="fi">alkaa</span><span data-l="en">starts in</span> <b id="d">–</b> <span data-l="fi">pv</span><span data-l="en">d</span> <b id="h">–</b> <span data-l="fi">t</span><span data-l="en">h</span> <b id="m">–</b> <span data-l="fi">min</span><span data-l="en">min</span></span></div>
+ </section>
+ <h1 class="h1s"><span data-l="fi">Väitös <em>9.12.2026</em></span><span data-l="en">Doctoral defence <em>9 December 2026</em></span></h1>
+ <p class="lead"><span data-l="fi">Tapio Pitkäranta väittelee Aalto-yliopistossa. Tilaisuus on julkinen, ja kaikki aiheesta kiinnostuneet ovat tervetulleita.</span><span data-l="en">Tapio Pitkäranta defends his doctoral thesis at Aalto University. The defence is public and everyone interested is welcome.</span></p>
+
+ <h2><span data-l="fi">Lisää kalenteriin</span><span data-l="en">Add to your calendar</span></h2>
+ <div class="cards">
+  <div class="card"><h3><span data-l="fi">KOKO PÄIVÄ (suositus)</span><span data-l="en">BOTH EVENTS (recommended)</span></h3>
+   <p><span data-l="fi">Väitöstilaisuus ja kahvitarjoilu yhdellä kertaa.</span><span data-l="en">The defence and the coffee reception in one go.</span></p>
+   <div class="btns"><button class="btn" onclick="ics(['v','k'])">📅 <span data-l="fi">Lataa kalenteritiedosto (.ics)</span><span data-l="en">Download calendar file (.ics)</span></button></div>
+   <p class="small" style="margin-top:10px"><span data-l="fi">Toimii Applen Kalenterissa, Outlookissa ja Googlessa. Avaa ladattu tiedosto.</span><span data-l="en">Works with Apple Calendar, Outlook and Google. Open the downloaded file.</span></p></div>
+  <div class="card"><h3><span data-l="fi">VÄITÖSTILAISUUS</span><span data-l="en">PUBLIC DEFENCE</span></h3>
+   <p><b><span data-l="fi">ke 9.12. klo 12.00</span><span data-l="en">Wed 9 Dec, 12:00</span></b><br><span class="small"><span data-l="fi">kesto arviolta 2–3 tuntia</span><span data-l="en">expected duration 2–3 hours</span></span></p>
+   <div class="btns"><a class="btn sm" id="gv" target="_blank" rel="noopener">Google</a><a class="btn sm ghost" id="ov" target="_blank" rel="noopener">Outlook</a><button class="btn sm ghost" onclick="ics(['v'])">.ics</button></div></div>
+  <div class="card"><h3><span data-l="fi">KAHVITARJOILU</span><span data-l="en">COFFEE RECEPTION</span></h3>
+   <p><b><span data-l="fi">heti väitöksen jälkeen, arviolta klo 15</span><span data-l="en">right after the defence, around 15:00</span></b><br><span class="small"><span data-l="fi">tarkka aika ja paikka ilmoitetaan tilaisuudessa</span><span data-l="en">exact time and place announced at the event</span></span></p>
+   <div class="btns"><a class="btn sm" id="gk" target="_blank" rel="noopener">Google</a><a class="btn sm ghost" id="ok" target="_blank" rel="noopener">Outlook</a><button class="btn sm ghost" onclick="ics(['k'])">.ics</button></div></div>
+ </div>
+
+ <h2><span data-l="fi">Päivän kulku</span><span data-l="en">The programme</span></h2>
+ <div class="tl">
+  <div class="gold"><b>12.00 · <span data-l="fi">Julkinen väitöstilaisuus</span><span data-l="en">Public doctoral defence</span></b><span><span data-l="fi">Lectio praecursoria (enintään 20 min), vastaväittäjän avaus, tarkastus ja loppulausunto. Kesto yleensä 2–3 tuntia.</span><span data-l="en">Lectio praecursoria (max 20 min), opponent's opening statement, examination and concluding statement. Usually 2–3 hours.</span></span></div>
+  <div><b><span data-l="fi">Väitöksen jälkeen · arviolta 15.00</span><span data-l="en">After the defence · around 15:00</span> · <span data-l="fi">Kahvitarjoilu</span><span data-l="en">Coffee reception</span></b><span><span data-l="fi">Kahvia ja kakkua. Kaikki tilaisuuteen osallistuneet ovat tervetulleita. Paikka ilmoitetaan tilaisuudessa.</span><span data-l="en">Coffee and cake. Everyone who attended the defence is welcome. The place will be announced at the event.</span></span></div>
+ </div>
+
+ <h2><span data-l="fi">Väitöskirja ja tilaisuus</span><span data-l="en">The thesis and the event</span></h2>
+ <div class="cards">
+  <div class="card"><h3><span data-l="fi">VIRALLINEN TIEDOTE</span><span data-l="en">OFFICIAL ANNOUNCEMENT</span></h3><p><span data-l="fi">Aalto-yliopiston väitöstiedote tapahtumasivulla.</span><span data-l="en">Aalto University's announcement on its events page.</span></p><div class="btns"><a class="btn sm" href="https://www.aalto.fi/fi/tapahtumat/vaitos-ohjelmistojarjestelmat-msc-tapio-pitkaranta" target="_blank" rel="noopener"><span data-l="fi">Suomeksi</span><span data-l="en">In Finnish</span></a><a class="btn sm ghost" href="https://www.aalto.fi/en/events/public-defence-software-systems-msc-tapio-pitkaranta" target="_blank" rel="noopener"><span data-l="fi">Englanniksi</span><span data-l="en">In English</span></a></div></div>
+  <div class="card"><h3><span data-l="fi">VÄITÖSKIRJA</span><span data-l="en">THESIS</span></h3><p><i>Emergence of intelligent software agents: From semantic reasoning via real-world datasets towards general artificial intelligence</i><br><span class="small"><span data-l="fi">Aalto-yliopisto, Tietotekniikan laitos</span><span data-l="en">Aalto University, Department of Computer Science</span></span></p><div class="btns"><a class="btn sm" href="https://longshoreforrest.github.io/phd/" target="_blank" rel="noopener">📖 <span data-l="fi">Lue väitöskirja verkossa</span><span data-l="en">Read the thesis online</span></a><a class="btn sm ghost" href="https://aaltodoc.aalto.fi/sec/eonly/riiputus/" target="_blank" rel="noopener">🏛 <span data-l="fi">Julkinen nähtävillä (Aalto)</span><span data-l="en">Public display (Aalto)</span></a><a class="btn sm ghost" href="https://aaltodoc.aalto.fi/collections/c019eaac-587a-4f4b-af66-fef325a15a25" target="_blank" rel="noopener">Aaltodoc</a></div></div>
+  <div class="card"><h3><span data-l="fi">KUSTOS</span><span data-l="en">CUSTOS</span></h3><p>Petri Vuorimaa<br><span class="small">Aalto University</span></p><div class="btns"><a class="btn sm ghost" href="https://www.aalto.fi/en/people/petri-vuorimaa" target="_blank" rel="noopener">👤 <span data-l="fi">Aalto-profiili</span><span data-l="en">Aalto profile</span></a><a class="btn sm ghost" href="https://research.aalto.fi/en/persons/petri-vuorimaa/" target="_blank" rel="noopener">Research portal</a></div></div>
+  <div class="card"><h3><span data-l="fi">VASTAVÄITTÄJÄ</span><span data-l="en">OPPONENT</span></h3><p>Paolo Giorgini<br><span class="small">University of Trento</span></p><div class="btns"><a class="btn sm ghost" href="https://www.disi.unitn.it/people/PER0004739" target="_blank" rel="noopener">👤 <span data-l="fi">Trenton yliopiston profiili</span><span data-l="en">University of Trento profile</span></a><a class="btn sm ghost" href="https://dblp.org/pid/g/PaoloGiorgini.html" target="_blank" rel="noopener">dblp</a></div></div>
+  <div class="card"><h3><span data-l="fi">VÄITTELIJÄ</span><span data-l="en">DEFENDER</span></h3><p>Tapio Pitkäranta<br><span class="small"><span data-l="fi">Väittelijän ansioluettelo</span><span data-l="en">The defender's CV</span></span></p><div class="btns"><a class="btn sm" href="https://longshoreforrest.github.io/cv/" target="_blank" rel="noopener">📄 <span data-l="fi">Katso CV</span><span data-l="en">View CV</span></a></div></div>
+  <div class="card"><h3><span data-l="fi">PAIKAN PÄÄLLÄ</span><span data-l="en">IN PERSON</span></h3><p><span data-l="fi">Tilaisuus pidetään paikan päällä. Etäosallistumista tai suoratoistoa ei ole.</span><span data-l="en">The defence is held in person. There is no remote participation or live stream.</span></p></div>
+ </div>
+
+ <h2><span data-l="fi">Paikka ja perille pääsy</span><span data-l="en">Place and directions</span></h2>
+ <div class="cards">
+  <div class="card"><h3><span data-l="fi">VÄITÖSSALI</span><span data-l="en">DEFENCE HALL</span></h3><p><b>Aalto-yliopisto, Tietotekniikan talo (T-talo)</b><br><span data-l="fi">Sali T2 (C105)</span><span data-l="en">Hall T2 (C105)</span><br>Konemiehentie 2, 02150 Espoo<br><span class="small"><span data-l="fi">Lähin metroasema: Otaniemi.</span><span data-l="en">Nearest metro station: Otaniemi.</span></span></p>
+   <div class="btns"><a class="btn sm" href="https://www.google.com/maps/search/?api=1&query=Tietotekniikan%20talo%2C%20Konemiehentie%202%2C%2002150%20Espoo" target="_blank" rel="noopener">📍 <span data-l="fi">Kartta</span><span data-l="en">Map</span></a><a class="btn sm ghost" href="https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=Tietotekniikan%20talo%2C%20Konemiehentie%202%2C%2002150%20Espoo" target="_blank" rel="noopener">🧭 <span data-l="fi">Reittiohjeet</span><span data-l="en">Directions</span></a></div></div>
+ </div>
+
+ <div class="note"><span data-l="fi">Päivän muut tilaisuudet ovat kutsuvieraille, eikä niistä tiedoteta tässä.</span><span data-l="en">Other events of the day are by invitation and are not announced here.</span></div>
+ <footer>Tapio Pitkäranta · 9.12.2026 · <span data-l="fi">Tiedot päivitetty</span><span data-l="en">Updated</span> 6.12.2026</footer>
+</main>
+
+<script>
+function setL(l){
+  document.documentElement.setAttribute('data-lang',l);document.documentElement.lang=l;
+  bfi.classList.toggle('on',l==='fi');ben.classList.toggle('on',l==='en');
+  document.title=l==='fi'?'Väitös 9.12.2026 – tiedote':'Doctoral defence 9 Dec 2026 – announcement';
+  try{localStorage.setItem('vl',l)}catch(e){}
+  if(location.hash.indexOf('#k=')!==0)history.replaceState(null,'',location.pathname+location.search);
+  linkit();
+}
+// Tapahtumat (UTC; Suomen aika = UTC+2). Kahvi on arvio, joten otsikossa sanotaan se.
+const E={
+ v:{s:'20261209T100000Z',e:'20261209T130000Z',loc:'Aalto-yliopisto, Tietotekniikan talo, sali T2 (C105), Konemiehentie 2, 02150 Espoo',
+  fi:['Väitöstilaisuus: Tapio Pitkäranta','Tapio Pitkärannan julkinen väitöstilaisuus Aalto-yliopistossa. Väitöskirja: Emergence of intelligent software agents. Kustos Petri Vuorimaa, vastaväittäjä Paolo Giorgini (University of Trento). Kieli englanti. Kesto arviolta 2–3 tuntia.'],
+  en:['Doctoral defence: Tapio Pitkäranta','Public doctoral defence of Tapio Pitkäranta at Aalto University. Thesis: Emergence of intelligent software agents. Custos Petri Vuorimaa, opponent Paolo Giorgini (University of Trento). Language English. Expected duration 2–3 hours.']},
+ k:{s:'20261209T130000Z',e:'20261209T140000Z',loc:'Aalto-yliopisto, Tietotekniikan talo, Konemiehentie 2, 02150 Espoo (tarkka paikka ilmoitetaan tilaisuudessa / exact place announced at the event)',
+  fi:['Kahvitarjoilu väitöksen jälkeen (arvio)','Kahvia ja kakkua Tapio Pitkärannan väitöksen jälkeen. Aika on arvio: kahvit alkavat heti kun väitöstilaisuus päättyy. Paikka ilmoitetaan tilaisuudessa.'],
+  en:['Coffee reception after the defence (estimate)','Coffee and cake after Tapio Pitkäranta\'s defence. The time is an estimate: coffee starts right after the defence ends. The place will be announced at the event.']}
+};
+function T(k){return E[k][document.documentElement.lang==='en'?'en':'fi']}
+function linkit(){
+ for(const [k,g,o] of [['v','gv','ov'],['k','gk','ok']]){
+  const e=E[k],t=T(k);
+  document.getElementById(g).href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(t[0])+'&dates='+e.s+'/'+e.e+'&details='+encodeURIComponent(t[1])+'&location='+encodeURIComponent(e.loc);
+  const iso=x=>x.slice(0,4)+'-'+x.slice(4,6)+'-'+x.slice(6,8)+'T'+x.slice(9,11)+':'+x.slice(11,13)+':00Z';
+  document.getElementById(o).href='https://outlook.live.com/calendar/0/deeplink/compose?path=%2Fcalendar%2Faction%2Fcompose&rru=addevent&subject='+encodeURIComponent(t[0])+'&startdt='+iso(e.s)+'&enddt='+iso(e.e)+'&body='+encodeURIComponent(t[1])+'&location='+encodeURIComponent(e.loc);
+ }
+}
+function esc(s){return s.replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\n/g,'\\n')}
+function ics(keys){
+ const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Vaitos//Tiedote//EN','CALSCALE:GREGORIAN','METHOD:PUBLISH'];
+ for(const k of keys){const e=E[k],t=T(k);
+  L.push('BEGIN:VEVENT','UID:vaitos-20261209-'+k+'@tiedote','DTSTAMP:20261206T000000Z','DTSTART:'+e.s,'DTEND:'+e.e,
+   'SUMMARY:'+esc(t[0]),'LOCATION:'+esc(e.loc),'DESCRIPTION:'+esc(t[1]),'STATUS:'+(k==='v'?'CONFIRMED':'TENTATIVE'),
+   'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+esc(t[0]),'TRIGGER:-PT60M','END:VALARM','END:VEVENT');}
+ L.push('END:VCALENDAR');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([L.join('\r\n')],{type:'text/calendar'}));
+ a.download=keys.length>1?'vaitos-2026-12-09.ics':(keys[0]==='v'?'vaitostilaisuus-2026-12-09.ics':'kahvitarjoilu-2026-12-09.ics');
+ document.body.appendChild(a);a.click();a.remove();
+}
+(function(){
+  let l=null;try{l=localStorage.getItem('vl')}catch(e){}
+  if(!l)l=(navigator.language||'fi').toLowerCase().startsWith('fi')?'fi':'en';
+  setL(l);
+})();
+// Lähtölaskenta: 9.12.2026 klo 12.00 Suomen aikaa = 10:00 UTC
+const TT=Date.UTC(2026,11,9,10,0,0);
+function tick(){let s=Math.max(0,Math.floor((TT-Date.now())/1000));
+ d.textContent=Math.floor(s/86400);h.textContent=Math.floor(s%86400/3600);m.textContent=Math.floor(s%3600/60)}
+tick();setInterval(tick,30000);
+</script>
+</body>
+</html>
