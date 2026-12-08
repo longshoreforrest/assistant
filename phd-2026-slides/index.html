@@ -209,6 +209,9 @@ html[data-lang="fi"] .slide[lang="en"], html:not([data-lang="fi"]) .slide[lang="
 #ctl #bLang{font-size:15px;padding:4px 9px}
 body.grid #ctl{position:static;margin:14px 24px 0}
 @media print{#ctl{display:none}}
+:root:fullscreen #ctl{opacity:.3;transition:opacity .2s} :root:fullscreen #ctl:hover,:root:fullscreen #ctl:focus-within{opacity:1}
+:root:fullscreen #hint{display:none}
+#bFull[hidden]{display:none}
 /* ── SVG colours follow the style tokens ── */
 .slide [fill="#4038b8"],.slide [fill="#6a63e0"]{fill:var(--p3)} .slide [stroke="#4038b8"],.slide [stroke="#6a63e0"]{stroke:var(--p3)}
 .slide [fill="#1f6f8b"]{fill:var(--p1)} .slide [stroke="#1f6f8b"]{stroke:var(--p1)}
@@ -1255,7 +1258,7 @@ html[data-style="terracotta"] .slide.dark{background:radial-gradient(1200px 700p
 </div>
 
 <div id="bar"></div>
-<div id="ctl"><button id="bLang" title="Suomeksi / In English (L)">🇫🇮</button><button id="bStyle" title="Style (S)">Paper</button></div>
+<div id="ctl"><button id="bLang" title="Suomeksi / In English (L)">🇫🇮</button><button id="bStyle" title="Style (S)">Paper</button><button id="bFull" title="Full screen (F) · Esc exits">⛶ Full screen</button></div>
 <div id="hint"><kbd>←</kbd><kbd>→</kbd> move · <kbd>N</kbd> notes · <kbd>G</kbd> overview · <kbd>F</kbd> full screen · <kbd>L</kbd> FI/EN · <kbd>S</kbd> style</div>
 <div id="notes"><h4><span id="notesTitle"></span><span id="timer">00:00</span></h4><div id="notesBody"></div></div>
 <div id="tbar"><button id="tPrev" aria-label="Previous">‹</button><span id="tPos"></span><button id="tNext" aria-label="Next">›</button></div>
@@ -1278,12 +1281,24 @@ html[data-style="terracotta"] .slide.dark{background:radial-gradient(1200px 700p
   const curLang = () => document.documentElement.dataset.lang === 'fi' ? 'fi' : 'en';
   function styleLabel() { const st = STYLES.find((x) => x[0] === (document.documentElement.dataset.style || 'paper')); document.getElementById('bStyle').textContent = st[curLang() === 'fi' ? 2 : 1]; }
   function setStyle(id) { if (!STYLES.some((x) => x[0] === id)) id = 'paper'; document.documentElement.dataset.style = id; store('lectio-style', id); styleLabel(); }
+  const fsEl = () => document.fullscreenElement || document.webkitFullscreenElement;
+  function toggleFull() {
+    const de = document.documentElement;
+    if (fsEl()) (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+    else { const rq = de.requestFullscreen || de.webkitRequestFullscreen; if (rq) { const r = rq.call(de); if (r && r.catch) r.catch(() => {}); } }
+  }
+  function fullLabel() {
+    const b = document.getElementById('bFull'); if (!b) return;
+    const fi = document.documentElement.dataset.lang === 'fi', on = !!fsEl();
+    b.textContent = on ? (fi ? '✕ Poistu koko näytöstä' : '✕ Exit full screen') : (fi ? '⛶ Koko näyttö' : '⛶ Full screen');
+    b.title = on ? (fi ? 'Poistu (Esc tai F)' : 'Exit (Esc or F)') : (fi ? 'Koko näyttö (F)' : 'Full screen (F)');
+  }
   function setLang(l) {
     l = l === 'fi' ? 'fi' : 'en'; document.documentElement.dataset.lang = l; document.documentElement.lang = l; store('lectio-lang', l);
     slides = ALL.filter((x) => x.getAttribute('lang') === l);
     document.getElementById('bLang').textContent = l === 'fi' ? '🇬🇧' : '🇫🇮';
     document.getElementById('bLang').title = l === 'fi' ? 'In English (L)' : 'Suomeksi (L)';
-    styleLabel();
+    styleLabel(); fullLabel();
   }
   // Footer page indicator "N / total" (cover = 0, not counted), per language
   ['en', 'fi'].forEach((l) => {
@@ -1331,7 +1346,7 @@ html[data-style="terracotta"] .slide.dark{background:radial-gradient(1200px 700p
     else if (k === 't' || k === 'T') { t0 = Date.now(); }
     else if (k === 'l' || k === 'L') { setLang(curLang() === 'fi' ? 'en' : 'fi'); show(cur); }
     else if (k === 's' || k === 'S') { const i = STYLES.findIndex((x) => x[0] === document.documentElement.dataset.style); setStyle(STYLES[(i + 1) % STYLES.length][0]); }
-    else if (k === 'f' || k === 'F') { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.(); }
+    else if (k === 'f' || k === 'F') toggleFull();
     else if (k === 'g' || k === 'G' || (k === 'Escape' && document.body.classList.contains('grid'))) { document.body.classList.toggle('grid'); fit(); if (!document.body.classList.contains('grid')) show(cur); }
   });
   document.addEventListener('click', (e) => {
@@ -1348,6 +1363,11 @@ html[data-style="terracotta"] .slide.dark{background:radial-gradient(1200px 700p
   document.getElementById('tPrev').addEventListener('click', (e) => { e.stopPropagation(); show(cur - 1); });
   document.getElementById('tNext').addEventListener('click', (e) => { e.stopPropagation(); show(cur + 1); });
   document.getElementById('bLang').addEventListener('click', (e) => { e.stopPropagation(); setLang(curLang() === 'fi' ? 'en' : 'fi'); show(cur); });
+  const de = document.documentElement;
+  document.getElementById('bFull').hidden = !(de.requestFullscreen || de.webkitRequestFullscreen);
+  document.getElementById('bFull').addEventListener('click', (e) => { e.stopPropagation(); toggleFull(); });
+  ['fullscreenchange', 'webkitfullscreenchange'].forEach((ev) => document.addEventListener(ev, () => { fullLabel(); setTimeout(fit, 50); }));
+  fullLabel();
   document.getElementById('bStyle').addEventListener('click', (e) => { e.stopPropagation(); const i = STYLES.findIndex((x) => x[0] === document.documentElement.dataset.style); setStyle(STYLES[(i + 1) % STYLES.length][0]); });
   fit(); show(fromHash(), false);
 })();
