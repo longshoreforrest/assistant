@@ -108,6 +108,13 @@ body.touch #hint{display:none}
 
 .qs{left:72px;top:520px;width:1136px;display:grid;grid-template-columns:1fr 1fr;gap:22px}
 .qs div{padding:18px 22px;border-left:5px solid var(--hot);background:var(--card);border-radius:0 12px 12px 0;font:600 23px/1.3 var(--serif)}
+.tq{left:72px;top:196px;width:1136px}
+.tq small{display:block;font:600 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.tq i{font:italic 400 27px/1.3 var(--serif);color:var(--ink)}
+.tqp{left:72px;top:318px;width:1136px;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.tqp div{background:var(--card);border:1px solid var(--line);border-left:5px solid;border-radius:0 10px 10px 0;padding:12px 16px;font:500 15px/1.35 var(--sans);color:var(--ink2)}
+.qs.qs2{top:430px}
+.qs.qs2 div{font-size:27px;padding:22px 26px}
 .qs small{display:block;font:600 11px/1 var(--mono);letter-spacing:.12em;color:var(--hot);margin-bottom:8px;text-transform:uppercase}
 
 .props{left:72px;top:204px;width:520px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
@@ -231,8 +238,8 @@ html[data-style="academic"] .through{background:#f2f2f2;color:#111} html[data-st
 html[data-style="academic"] #s0 .ttl,html[data-style="academic"] #s0 .ttl span{color:#111;font-weight:400}
 html[data-style="academic"] #s0 .sub,html[data-style="academic"] #s0 .who,html[data-style="academic"] #s0 .stats span{color:#333}
 html[data-style="academic"] #s0 .art{opacity:.25;filter:grayscale(1)}
-html[data-style="academic"] #s17 .abs,html[data-style="academic"] #s17 .abs span{color:#111!important}
-html[data-style="academic"] #s17 .tag{color:#333!important}
+html[data-style="academic"] #s18 .abs,html[data-style="academic"] #s18 .abs span{color:#111!important}
+html[data-style="academic"] #s18 .tag{color:#333!important}
 html[data-style="academic"] .slide .a,html[data-style="academic"] .slide .grow,html[data-style="academic"] .slide .growy{animation:none!important;opacity:1;transform:none}
 html[data-style="academic"] .slide .draw{animation:none!important;stroke-dashoffset:0}
 html[data-style="academic"] .pulse{animation:none;opacity:.5}
@@ -314,34 +321,53 @@ html[data-style="terracotta"] .slide.dark{background:radial-gradient(1200px 700p
 </section>
 
 <!-- ═════════ 2 · GRAMMAR REVIEW + QUESTIONS ═════════ -->
-<section class="slide kh" lang="en" id="s2" data-title="The grammar review and two questions">
-  <div class="kicker"><i></i>Part 1 · a second, smaller story</div>
-  <h1 class="a">150 pages, a few hours, two agents, <em>one human in command</em></h1>
-  <svg class="abs" style="left:72px;top:190px" width="1136" height="300" viewBox="0 0 1136 300">
-    <g class="a" style="--d:.15s"><rect x="0" y="80" width="250" height="140" rx="14" fill="#fde6d8" stroke="#f6c3a6"/>
-      <text x="125" y="130" text-anchor="middle" font-size="40">👤</text><text x="125" y="170" text-anchor="middle" font-size="20" font-weight="700" fill="#151821">Human</text>
-      <text x="125" y="196" text-anchor="middle" font-size="14" fill="#3a3f4d">sets roles · reviews · approves</text></g>
-    <g class="a" style="--d:.4s"><rect x="440" y="10" width="270" height="110" rx="14" fill="#fff" stroke="#dedad0"/>
-      <text x="575" y="52" text-anchor="middle" font-size="18" font-weight="700" fill="#151821">Agent 1 · finds errors</text><text x="575" y="80" text-anchor="middle" font-size="14" fill="#3a3f4d">lists the affected sentences</text></g>
-    <g class="a" style="--d:.6s"><rect x="440" y="180" width="270" height="110" rx="14" fill="#fff" stroke="#dedad0"/>
-      <text x="575" y="222" text-anchor="middle" font-size="18" font-weight="700" fill="#151821">Agent 2 · rewrites</text><text x="575" y="250" text-anchor="middle" font-size="14" fill="#3a3f4d">keeps the meaning</text></g>
-    <g class="a" style="--d:.8s"><rect x="890" y="90" width="246" height="120" rx="14" fill="#e4e2f8" stroke="#c9c5f2"/>
-      <text x="1013" y="138" text-anchor="middle" font-size="32">📘</text><text x="1013" y="178" text-anchor="middle" font-size="17" font-weight="700" fill="#151821">Manuscript, 150+ pp.</text></g>
-    <path class="draw" style="--d:.5s;--len:300" d="M250 120 C 330 90 360 65 440 65" fill="none" stroke="#6b7080" stroke-width="2"/>
-    <path class="draw" style="--d:.7s;--len:300" d="M250 180 C 330 210 360 235 440 235" fill="none" stroke="#6b7080" stroke-width="2"/>
-    <path class="draw" style="--d:1s;--len:400" d="M250 150 C 500 150 700 150 890 150" fill="none" stroke="#d9531a" stroke-width="3" stroke-dasharray="7 6"/>
-    <text x="880" y="138" text-anchor="end" font-size="14" font-weight="700" fill="#d9531a" class="a" style="--d:1.2s">only the human approves the change</text>
-  </svg>
-  <div class="abs qs">
-    <div class="a" style="--d:1.3s"><small>Question 1</small>Why have software agents become useful only now?</div>
-    <div class="a" style="--d:1.5s"><small>Question 2</small>Now that they are useful, what role should remain for the human?</div>
+<section class="slide kh" lang="en" id="s2" data-title="Two questions">
+  <div class="kicker"><i></i>Part 1 · the two questions of this lecture</div>
+  <h1 class="a">From research concepts to <em>everyday applications</em></h1>
+  <div class="abs a tq" style="--d:.15s"><small>My thesis · 2001–2025 · three phases</small><i>Emergence of Intelligent Software Agents: From Semantic Reasoning via Real-World Datasets towards General Artificial Intelligence</i></div>
+  <div class="abs tqp"><div class="a" style="--d:0.35s;border-left-color:var(--p1)">Phase I · shared vocabularies and protocols</div><div class="a" style="--d:0.50s;border-left-color:var(--p2)">Phase II · statistics over real data</div><div class="a" style="--d:0.65s;border-left-color:var(--p3)">Phase III · large language models</div></div>
+  <div class="abs qs qs2">
+    <div class="a" style="--d:.9s"><small>Question 1</small>Why have software agents become useful only now?</div>
+    <div class="a" style="--d:1.1s"><small>Question 2</small>Now that they are useful, what role should remain for the human?</div>
   </div>
-  <div class="foot"><span>Grammar review: p. 19 · Thesis scope 2001–2025: pp. 3, 23</span><span>2</span></div>
-  <aside class="notes"><p>There is a second, smaller story in my book. <span class="cue">[slow]</span> When this manuscript was over 150 pages long, its grammar review was done in a few hours, by two AI agents, with one human in command: me. Setting up such agents now takes minutes. During the years of my research, software agents moved from theoretical research concepts to parts of everyday applications.</p><p>My thesis follows that movement. It is called Emergence of Intelligent Software Agents: From Semantic Reasoning via Real-World Datasets towards General Artificial Intelligence. It spans 2001 to 2025, in three phases. In every phase the agents are the constant, but what they reason over changes: first shared vocabularies and protocols, then statistics over real data, and now large language models.</p><p>So I was left with two questions. They are also the two questions of this lecture.</p><p>Why have software agents become useful only now?</p><p>And now that they are useful, what role should remain for the human? <span class="cue">[pause]</span></p></aside>
+  <div class="foot"><span>Thesis scope 2001–2025: pp. 3, 23</span><span>2</span></div>
+  <aside class="notes"><p>During the years of my research, software agents moved from theoretical research concepts to parts of everyday applications.</p><p>My thesis follows that movement. It is called Emergence of Intelligent Software Agents: From Semantic Reasoning via Real-World Datasets towards General Artificial Intelligence. It spans 2001 to 2025, in three phases. In every phase the agents are the constant, but what they reason over changes: first shared vocabularies and protocols, then statistics over real data, and now large language models.</p><p>So I was left with two questions. They are also the two questions of this lecture.</p><p>Why have software agents become useful only now?</p><p>And now that they are useful, what role should remain for the human? <span class="cue">[pause]</span></p></aside>
 </section>
 
 <!-- ═════════ 3 · WHAT AN AGENT IS ═════════ -->
-<section class="slide k1" lang="en" id="s3" data-title="What an agent is">
+<section class="slide" lang="en" id="s3" data-title="Map of the lecture">
+  <div class="kicker"><i></i>Part 1 · the map of this lecture</div>
+  <h1 class="a">Each phase inherits what the last <em>could not solve</em></h1>
+  <div class="abs mx">
+    <div></div>
+    <div class="c hd c1 a" style="--d:.1s"><div class="ph">Phase I · 2001–2006</div><div class="w">Meaning</div></div>
+    <div class="c hd c2 a" style="--d:.35s"><div class="ph">Phase II · 2007–2013</div><div class="w">Data</div></div>
+    <div class="c hd c3 a" style="--d:.6s"><div class="ph">Phase III · 2023–2025</div><div class="w">Language</div></div>
+    <div class="rl"><b>AI substrate</b>changes completely</div>
+    <div class="c sb c1 a" style="--d:.15s">Symbolic AI with Semantic Web ontologies<small>Semantic Web agents</small></div>
+    <div class="c sb c2 a" style="--d:.4s">Machine learning and information retrieval<small>ML agents on hospital data</small></div>
+    <div class="c sb c3 a" style="--d:.65s">Large language models<small>Governed LLM agents</small></div>
+    <div class="rl"><b>Agents could</b></div>
+    <div class="c cd a" style="--d:.2s"><i>✓</i>coordinate services</div>
+    <div class="c cd a" style="--d:.45s"><i>✓</i>learn from data</div>
+    <div class="c cd a" style="--d:.7s"><i>✓</i>reason in language inside auditable architectures that humans govern</div>
+    <div class="rl"><b>Restriction</b>forces the next phase</div>
+    <div class="c lm ar a" style="--d:.25s"><i>✗</i>could not learn from data or scale their ontologies<em>motivates the turn to data →</em></div>
+    <div class="c lm ar a" style="--d:.5s"><i>✗</i>could not explain themselves or keep experts in command at scale<em>grounds the governed agents →</em></div>
+    <div class="c lm op a" style="--d:.75s"><i>?</i>still open: proof of concept in sandbox settings, not production systems</div>
+    <div class="rl"><b>Technology</b>of the era</div>
+    <div class="c tc a" style="--d:.3s"><b>Held back</b> by immature tools, fragmented standards and resource-limited devices</div>
+    <div class="c br a" style="--d:.55s">then, now</div>
+    <div class="c tc a" style="--d:.8s"><b>Freed</b> by foundation models, connectivity and hyperscale infrastructure</div>
+    <div class="rl csl a" style="--d:1.1s"><b>The constant</b>across 25 years</div>
+    <div class="cs a" style="--d:1.2s"><b>Governable agency</b><span>agent behaviour that is interoperable, auditable, and aligned with human command</span></div>
+  </div>
+  <div class="foot"><span>Through-line p. 23 · sandbox limit p. 40 · dependency line p. 163</span><span>12</span></div>
+  <aside class="notes"><p>Before I go phase by phase, here is the map of this lecture. <span class="cue">[pause]</span> Read it from left to right.</p><p>In the first phase, from 2001, the agents were symbolic and knowledge-engineered, built on Semantic Web ontologies. They could coordinate services, but they could not learn from data or scale their ontologies. That motivated the turn to data. In the second phase, from 2007, machine learning and information retrieval on real hospital data. Those agents could learn, but they could neither explain themselves nor keep human experts in command at scale. That grounds the third phase, from 2023: large language models, reasoning inside auditable architectures that humans govern, still a proof of concept in sandbox settings.</p><p><span class="cue">[slow]</span> Underneath runs one constant: governable agency. Now, phase by phase.</p></aside>
+</section>
+
+<!-- ═════════ 3 · MAP OF THE LECTURE (D-0050) ═════════ -->
+<section class="slide k1" lang="en" id="s4" data-title="What an agent is">
   <div class="kicker"><i></i>Part 2 · the old dream</div>
   <h1 class="a">An agent <em>acts on someone's behalf</em></h1>
   <div class="abs props">
@@ -373,7 +399,7 @@ html[data-style="terracotta"] .slide.dark{background:radial-gradient(1200px 700p
 </section>
 
 <!-- ═════════ 4 · PHASE I THREE AGENTS ═════════ -->
-<section class="slide k1" lang="en" id="s4" data-title="Phase I: three agents">
+<section class="slide k1" lang="en" id="s5" data-title="Phase I: three agents">
   <div class="kicker"><i></i>Phase I · 2001–2006</div>
   <h1 class="a">Three agents: <em>construction, purchasing, sailing</em></h1>
   <div class="abs p1cards">
@@ -393,7 +419,7 @@ html[data-style="terracotta"] .slide.dark{background:radial-gradient(1200px 700p
 </section>
 
 <!-- ═════════ 5 · WHAT WE LEARNED → 2026 ═════════ -->
-<section class="slide k1" lang="en" id="s5" data-title="Why it stalled, why it matters again">
+<section class="slide k1" lang="en" id="s6" data-title="Why it stalled, why it matters again">
   <div class="kicker"><i></i>Phase I · a negative result that matters today</div>
   <h1 class="a">The interface description is back. <em>Only the interpreter changed.</em></h1>
   <div class="abs thennow">
@@ -415,7 +441,7 @@ html[data-style="terracotta"] .slide.dark{background:radial-gradient(1200px 700p
 </section>
 
 <!-- ═════════ 6 · PHASE II: HOSPITALS ═════════ -->
-<section class="slide k2" lang="en" id="s6" data-title="Phase II: from meaning to data">
+<section class="slide k2" lang="en" id="s7" data-title="Phase II: from meaning to data">
   <div class="kicker"><i></i>Phase II · 2007–2013</div>
   <h1 class="a">From meaning to data: <em>a search engine for hospital codes</em></h1>
   <svg class="abs" style="left:72px;top:190px" width="1136" height="200" viewBox="0 0 1136 200">
@@ -450,7 +476,7 @@ html[data-style="terracotta"] .slide.dark{background:radial-gradient(1200px 700p
 </section>
 
 <!-- ═════════ 7 · PHASE II RESULTS ═════════ -->
-<section class="slide k2" lang="en" id="s7" data-title="Phase II: results and what was missing">
+<section class="slide k2" lang="en" id="s8" data-title="Phase II: results and what was missing">
   <div class="kicker"><i></i>Phase II · results on real Finnish hospital data</div>
   <h1 class="a">It worked. <em>But it could not explain itself.</em></h1>
   <div class="abs res" style="left:72px;top:196px;width:1136px;grid-template-columns:1.2fr 1fr 1fr">
@@ -473,7 +499,7 @@ html[data-style="terracotta"] .slide.dark{background:radial-gradient(1200px 700p
 </section>
 
 <!-- ═════════ 8 · PHASE III OVERVIEW ═════════ -->
-<section class="slide k3" lang="en" id="s8" data-title="Phase III: three artefacts">
+<section class="slide k3" lang="en" id="s9" data-title="Phase III: three artefacts">
   <div class="kicker"><i></i>Phase III · 2023–2025</div>
   <h1 class="a">Agents that can talk: <em>can we govern them?</em></h1>
   <svg class="abs" style="left:72px;top:186px" width="1136" height="420" viewBox="0 0 1136 420">
@@ -505,7 +531,7 @@ html[data-style="terracotta"] .slide.dark{background:radial-gradient(1200px 700p
 </section>
 
 <!-- ═════════ 9 · BENCHMARK ═════════ -->
-<section class="slide k3" lang="en" id="s9" data-title="NordDRG AI Benchmark">
+<section class="slide k3" lang="en" id="s10" data-title="NordDRG AI Benchmark">
   <div class="kicker"><i></i>Phase III · 1 · the premise</div>
   <h1 class="a">Knowing the rules is not the same as <em>executing them</em></h1>
   <div class="abs a" style="--d:.1s;left:72px;top:196px;width:420px">
@@ -540,7 +566,7 @@ html[data-style="terracotta"] .slide.dark{background:radial-gradient(1200px 700p
 </section>
 
 <!-- ═════════ 10 · CCL ═════════ -->
-<section class="slide k3" lang="en" id="s10" data-title="CCL: depth">
+<section class="slide k3" lang="en" id="s11" data-title="CCL: depth">
   <div class="kicker"><i></i>Phase III · 2 · depth · Collaborative Curated Learning</div>
   <h1 class="a">An agent may propose. <em>Only a human may merge.</em></h1>
   <div class="abs flow a" style="--d:.15s;left:72px;top:190px;width:1136px">
@@ -568,7 +594,7 @@ html[data-style="terracotta"] .slide.dark{background:radial-gradient(1200px 700p
 </section>
 
 <!-- ═════════ 11 · HADA ═════════ -->
-<section class="slide k3" lang="en" id="s11" data-title="HADA: breadth">
+<section class="slide k3" lang="en" id="s12" data-title="HADA: breadth">
   <div class="kicker"><i></i>Phase III · 3 · breadth · Human-AI Agent Decision Alignment</div>
   <h1 class="a">Every decision <em>traceable to a human</em></h1>
   <svg class="abs" style="left:56px;top:182px" width="540" height="330" viewBox="0 0 540 330">
@@ -597,8 +623,8 @@ html[data-style="terracotta"] .slide.dark{background:radial-gradient(1200px 700p
 </section>
 
 <!-- ═════════ 12 · THROUGH-LINE ═════════ -->
-<section class="slide" lang="en" id="s12" data-title="One line through three eras">
-  <div class="kicker"><i></i>Part 5 · one line through three eras</div>
+<section class="slide" lang="en" id="s13" data-title="One line through three eras">
+  <div class="kicker"><i></i>Part 5 · back to the map</div>
   <h1 class="a">Each phase inherits what the last <em>could not solve</em></h1>
   <div class="abs mx">
     <div></div>
@@ -625,11 +651,11 @@ html[data-style="terracotta"] .slide.dark{background:radial-gradient(1200px 700p
     <div class="cs a" style="--d:1.2s"><b>Governable agency</b><span>agent behaviour that is interoperable, auditable, and aligned with human command</span></div>
   </div>
   <div class="foot"><span>Through-line p. 23 · dependency line and non-claims pp. 40, 163</span><span>12</span></div>
-  <aside class="notes"><p>Now let me put the three phases side by side. <span class="cue">[pause]</span></p><p>The agents of the first phase could coordinate services, but they could not learn from data or scale their ontologies. The models of the second phase could learn, but they could not explain themselves or keep human experts in command at scale. The third phase answers that by placing language-model reasoning inside auditable architectures that humans govern. Each phase inherits the problem the previous one could not solve, and advances it, rather than restating it. And each era was also held back, or freed, by its technology: immature tools and resource-limited devices then, foundation models and hyperscale infrastructure now.</p><p><span class="cue">[slow]</span> So the constant across twenty-five years is not the technology. The technology changed completely. The constant is a demand: for agent behavior that is interoperable, auditable, and aligned with human command. I call this the governable-agency through-line.</p></aside>
+  <aside class="notes"><p>Let me come back to the map. <span class="cue">[pause]</span></p><p><span class="cue">[slow]</span> The constant across twenty-five years is not the technology, which changed completely. It is a demand: for agent behavior that is interoperable, auditable, and aligned with human command, what I call the governable-agency through-line.</p></aside>
 </section>
 
 <!-- ═════════ 13 · WHAT IS NEW / WHAT I DO NOT CLAIM ═════════ -->
-<section class="slide" lang="en" id="s13" data-title="What is new, what I do not claim">
+<section class="slide" lang="en" id="s14" data-title="What is new, what I do not claim">
   <div class="kicker"><i></i>Part 5 · contribution and its limits</div>
   <h1 class="a">What is new, and <em>what I do not claim</em></h1>
   <div class="abs twocol">
@@ -656,7 +682,7 @@ html[data-style="terracotta"] .slide.dark{background:radial-gradient(1200px 700p
 </section>
 
 <!-- ═════════ 14 · EXACT SCIENCE ═════════ -->
-<section class="slide" lang="en" id="s14" data-title="Toward an exact science">
+<section class="slide" lang="en" id="s15" data-title="Toward an exact science">
   <div class="kicker"><i></i>Part 6 · toward an exact science</div>
   <h1 class="a">Definitions make surprises <em>measurable</em></h1>
   <div class="abs a" style="--d:.15s;left:72px;top:200px;width:520px;font:400 19px/1.55 var(--sans);color:var(--ink2)">
@@ -672,7 +698,7 @@ html[data-style="terracotta"] .slide.dark{background:radial-gradient(1200px 700p
 </section>
 
 <!-- ═════════ 15 · URPO ═════════ -->
-<section class="slide kh urpo" lang="en" id="s15" data-title="Urpo: closing the loop">
+<section class="slide kh urpo" lang="en" id="s16" data-title="Urpo: closing the loop">
   <div class="kicker"><i></i>Part 6 · a story that is not in my book</div>
   <h1 class="a">Urpo: <em>delegated permission, written policy</em></h1>
   <div class="abs a" style="--d:.1s;left:72px;top:150px"><span class="tag th">personal postscript · outside the thesis</span></div>
@@ -700,7 +726,7 @@ html[data-style="terracotta"] .slide.dark{background:radial-gradient(1200px 700p
 </section>
 
 <!-- ═════════ 16 · TWO ANSWERS ═════════ -->
-<section class="slide" lang="en" id="s16" data-title="Two answers">
+<section class="slide" lang="en" id="s17" data-title="Two answers">
   <div class="kicker"><i></i>Part 6 · back to the two questions</div>
   <h1 class="a">So, <em>my two questions</em></h1>
   <div class="abs" style="left:72px;top:190px;width:1136px;display:grid;grid-template-columns:1fr 1fr;gap:26px">
@@ -720,7 +746,7 @@ html[data-style="terracotta"] .slide.dark{background:radial-gradient(1200px 700p
 </section>
 
 <!-- ═════════ 17 · CLOSING ═════════ -->
-<section class="slide dark" lang="en" id="s17" data-title="Closing words">
+<section class="slide dark" lang="en" id="s18" data-title="Closing words">
   <div class="kicker"><i style="background:#7fe0cc"></i>Closing words</div>
   <div class="abs a" style="--d:.2s;left:72px;top:200px;width:1000px;font:600 46px/1.2 var(--serif);color:#fff">Professor Paolo Giorgini,<br><span style="color:#7fe0cc">the floor is yours.</span></div>
   <div class="abs a" style="--d:.5s;left:72px;top:380px;width:900px;font:400 20px/1.5 var(--sans);color:#c3c9d8">Emergence of Intelligent Software Agents · 2001–2025 · three phases, one through-line: agent behaviour that is interoperable, auditable, and aligned with human command.</div>
@@ -785,34 +811,53 @@ html[data-style="terracotta"] .slide.dark{background:radial-gradient(1200px 700p
 </section>
 
 <!-- ═════════ 2 · KIELENTARKISTUS + KYSYMYKSET ═════════ -->
-<section class="slide kh" lang="fi" id="s2" data-title="Kielentarkistus ja kaksi kysymystä">
-  <div class="kicker"><i></i>Osa 1 · toinen, pienempi tarina</div>
-  <h1 class="a">150 sivua, muutama tunti, kaksi agenttia, <em>yksi ihminen johdossa</em></h1>
-  <svg class="abs" style="left:72px;top:190px" width="1136" height="300" viewBox="0 0 1136 300">
-    <g class="a" style="--d:.15s"><rect x="0" y="80" width="250" height="140" rx="14" fill="#fde6d8" stroke="#f6c3a6"/>
-      <text x="125" y="130" text-anchor="middle" font-size="40">👤</text><text x="125" y="170" text-anchor="middle" font-size="20" font-weight="700" fill="#151821">Ihminen</text>
-      <text x="125" y="196" text-anchor="middle" font-size="14" fill="#3a3f4d">määrää roolit · arvioi · hyväksyy</text></g>
-    <g class="a" style="--d:.4s"><rect x="440" y="10" width="270" height="110" rx="14" fill="#fff" stroke="#dedad0"/>
-      <text x="575" y="52" text-anchor="middle" font-size="18" font-weight="700" fill="#151821">Agentti 1 · löytää virheet</text><text x="575" y="80" text-anchor="middle" font-size="14" fill="#3a3f4d">listaa virheelliset lauseet</text></g>
-    <g class="a" style="--d:.6s"><rect x="440" y="180" width="270" height="110" rx="14" fill="#fff" stroke="#dedad0"/>
-      <text x="575" y="222" text-anchor="middle" font-size="18" font-weight="700" fill="#151821">Agentti 2 · korjaa</text><text x="575" y="250" text-anchor="middle" font-size="14" fill="#3a3f4d">säilyttää merkityksen</text></g>
-    <g class="a" style="--d:.8s"><rect x="890" y="90" width="246" height="120" rx="14" fill="#e4e2f8" stroke="#c9c5f2"/>
-      <text x="1013" y="138" text-anchor="middle" font-size="32">📘</text><text x="1013" y="178" text-anchor="middle" font-size="17" font-weight="700" fill="#151821">Käsikirjoitus, 150+ s.</text></g>
-    <path class="draw" style="--d:.5s;--len:300" d="M250 120 C 330 90 360 65 440 65" fill="none" stroke="#6b7080" stroke-width="2"/>
-    <path class="draw" style="--d:.7s;--len:300" d="M250 180 C 330 210 360 235 440 235" fill="none" stroke="#6b7080" stroke-width="2"/>
-    <path class="draw" style="--d:1s;--len:400" d="M250 150 C 500 150 700 150 890 150" fill="none" stroke="#d9531a" stroke-width="3" stroke-dasharray="7 6"/>
-    <text x="880" y="138" text-anchor="end" font-size="14" font-weight="700" fill="#d9531a" class="a" style="--d:1.2s">vain ihminen hyväksyy muutoksen</text>
-  </svg>
-  <div class="abs qs">
-    <div class="a" style="--d:1.3s"><small>Kysymys 1</small>Miksi ohjelmistoagenteista on tullut hyödyllisiä vasta nyt?</div>
-    <div class="a" style="--d:1.5s"><small>Kysymys 2</small>Kun ne nyt ovat hyödyllisiä, mikä rooli ihmiselle jää?</div>
+<section class="slide kh" lang="fi" id="s2" data-title="Kaksi kysymystä">
+  <div class="kicker"><i></i>Osa 1 · tämän esitelmän kaksi kysymystä</div>
+  <h1 class="a">Tutkimuskäsitteistä <em>arkisiksi sovelluksiksi</em></h1>
+  <div class="abs a tq" style="--d:.15s"><small>Väitöskirjani · 2001–2025 · kolme vaihetta</small><i>Emergence of Intelligent Software Agents: From Semantic Reasoning via Real-World Datasets towards General Artificial Intelligence</i></div>
+  <div class="abs tqp"><div class="a" style="--d:0.35s;border-left-color:var(--p1)">Vaihe I · yhteiset sanastot ja protokollat</div><div class="a" style="--d:0.50s;border-left-color:var(--p2)">Vaihe II · tilastot todellisesta datasta</div><div class="a" style="--d:0.65s;border-left-color:var(--p3)">Vaihe III · suuret kielimallit</div></div>
+  <div class="abs qs qs2">
+    <div class="a" style="--d:.9s"><small>Kysymys 1</small>Miksi ohjelmistoagenteista on tullut hyödyllisiä vasta nyt?</div>
+    <div class="a" style="--d:1.1s"><small>Kysymys 2</small>Kun ne nyt ovat hyödyllisiä, mikä rooli ihmiselle jää?</div>
   </div>
-  <div class="foot"><span>Kielentarkistus: s. 19 · Tutkimuksen kaari 2001–2025: s. 3, 23</span><span>2</span></div>
-  <aside class="notes"><p>Kirjassani on toinen, pienempi tarina. <span class="cue">[hitaasti]</span> Kun tämä käsikirjoitus oli yli 150 sivua pitkä, sen kielentarkistus tehtiin muutamassa tunnissa kahdella tekoälyagentilla, ja johdossa oli yksi ihminen: minä. Tällaisten agenttien pystyttäminen vie nykyään minuutteja. Tutkimukseni vuosina ohjelmistoagentit siirtyivät teoreettisista tutkimuskäsitteistä osaksi arkisia sovelluksia.</p><p>Väitöskirjani seuraa tätä kehitystä. Sen nimi on Emergence of Intelligent Software Agents: From Semantic Reasoning via Real-World Datasets towards General Artificial Intelligence. Se kattaa vuodet 2001–2025 kolmessa vaiheessa. Jokaisessa vaiheessa agentit ovat vakio, mutta se, minkä varassa ne päättelevät, muuttuu: ensin yhteiset sanastot ja protokollat, sitten tilastot todellisesta datasta ja nyt suuret kielimallit.</p><p>Minulle jäi kaksi kysymystä. Ne ovat myös tämän esitelmän kaksi kysymystä.</p><p>Miksi ohjelmistoagenteista on tullut hyödyllisiä vasta nyt?</p><p>Ja kun ne nyt ovat hyödyllisiä, mikä rooli ihmiselle pitäisi jäädä? <span class="cue">[tauko]</span></p></aside>
+  <div class="foot"><span>Tutkimuksen kaari 2001–2025: s. 3, 23</span><span>2</span></div>
+  <aside class="notes"><p>Tutkimukseni vuosina ohjelmistoagentit siirtyivät teoreettisista tutkimuskäsitteistä osaksi arkisia sovelluksia.</p><p>Väitöskirjani seuraa tätä kehitystä. Sen nimi on Emergence of Intelligent Software Agents: From Semantic Reasoning via Real-World Datasets towards General Artificial Intelligence. Se kattaa vuodet 2001–2025 kolmessa vaiheessa. Jokaisessa vaiheessa agentit ovat vakio, mutta se, minkä varassa ne päättelevät, muuttuu: ensin yhteiset sanastot ja protokollat, sitten tilastot todellisesta datasta ja nyt suuret kielimallit.</p><p>Minulle jäi kaksi kysymystä. Ne ovat myös tämän esitelmän kaksi kysymystä.</p><p>Miksi ohjelmistoagenteista on tullut hyödyllisiä vasta nyt?</p><p>Ja kun ne nyt ovat hyödyllisiä, mikä rooli ihmiselle pitäisi jäädä? <span class="cue">[tauko]</span></p></aside>
 </section>
 
 <!-- ═════════ 3 · MIKÄ AGENTTI ON ═════════ -->
-<section class="slide k1" lang="fi" id="s3" data-title="Mikä agentti on">
+<section class="slide" lang="fi" id="s3" data-title="Esitelmän kartta">
+  <div class="kicker"><i></i>Osa 1 · tämän esitelmän kartta</div>
+  <h1 class="a">Jokainen vaihe perii sen, mitä edellinen <em>ei ratkaissut</em></h1>
+  <div class="abs mx">
+    <div></div>
+    <div class="c hd c1 a" style="--d:.1s"><div class="ph">Vaihe I · 2001–2006</div><div class="w">Merkitys</div></div>
+    <div class="c hd c2 a" style="--d:.35s"><div class="ph">Vaihe II · 2007–2013</div><div class="w">Data</div></div>
+    <div class="c hd c3 a" style="--d:.6s"><div class="ph">Vaihe III · 2023–2025</div><div class="w">Kieli</div></div>
+    <div class="rl"><b>Tekoälyn perusta</b>vaihtuu kokonaan</div>
+    <div class="c sb c1 a" style="--d:.15s">Symbolinen tekoäly ja semanttisen webin ontologiat<small>Semanttisen webin agentit</small></div>
+    <div class="c sb c2 a" style="--d:.4s">Koneoppiminen ja tiedonhaku<small>ML-agentit sairaaladatalla</small></div>
+    <div class="c sb c3 a" style="--d:.65s">Suuret kielimallit<small>Hallitut kielimalliagentit</small></div>
+    <div class="rl"><b>Agentit osasivat</b></div>
+    <div class="c cd a" style="--d:.2s"><i>✓</i>koordinoida palveluja</div>
+    <div class="c cd a" style="--d:.45s"><i>✓</i>oppia datasta</div>
+    <div class="c cd a" style="--d:.7s"><i>✓</i>päätellä kielellä auditoitavien, ihmisten hallitsemien arkkitehtuurien sisällä</div>
+    <div class="rl"><b>Rajoite</b>pakottaa seuraavaan vaiheeseen</div>
+    <div class="c lm ar a" style="--d:.25s"><i>✗</i>eivät oppineet datasta eivätkä skaalanneet ontologioitaan<em>johtaa käänteeseen kohti dataa →</em></div>
+    <div class="c lm ar a" style="--d:.5s"><i>✗</i>eivät osanneet selittää itseään eivätkä pitää asiantuntijoita johdossa laajassa mittakaavassa<em>pohjustaa hallitut agentit →</em></div>
+    <div class="c lm op a" style="--d:.75s"><i>?</i>yhä avoin: konseptitodistus hiekkalaatikko&shy;ympäristöissä, ei tuotantojärjestelmissä</div>
+    <div class="rl"><b>Teknologia</b>aikakauden</div>
+    <div class="c tc a" style="--d:.3s"><b>Jarruina</b> kypsymättömät työkalut, hajanaiset standardit ja rajalliset laitteet</div>
+    <div class="c br a" style="--d:.55s">silloin, nyt</div>
+    <div class="c tc a" style="--d:.8s"><b>Vapauttajina</b> perustamallit, verkkoyhteydet ja hyperskaalan infrastruktuuri</div>
+    <div class="rl csl a" style="--d:1.1s"><b>Vakio</b>25 vuoden ajan</div>
+    <div class="cs a" style="--d:1.2s"><b>Hallittava toimijuus</b><span>agenttien toiminta, joka on yhteentoimivaa, auditoitavaa ja ihmisen komennossa</span></div>
+  </div>
+  <div class="foot"><span>Punainen lanka s. 23 · hiekkalaatikkoraja s. 40 · riippuvuusketju s. 163</span><span>12</span></div>
+  <aside class="notes"><p>Ennen kuin käyn vaiheet läpi yksi kerrallaan, tässä on tämän esitelmän kartta. <span class="cue">[tauko]</span> Lukekaa se vasemmalta oikealle.</p><p>Ensimmäisessä vaiheessa vuodesta 2001 agentit olivat symbolisia ja tietämysmallinnettuja, semanttisen webin ontologioiden varassa. Ne osasivat koordinoida palveluja, mutta eivät oppineet datasta eivätkä skaalanneet ontologioitaan. Se johti käänteeseen kohti dataa. Toisessa vaiheessa vuodesta 2007 koneoppiminen ja tiedonhaku todellisella sairaaladatalla. Nämä agentit osasivat oppia, mutta eivät osanneet selittää itseään eivätkä pitää ihmisasiantuntijoita johdossa laajassa mittakaavassa. Se pohjustaa kolmannen vaiheen vuodesta 2023: suuret kielimallit, jotka päättelevät auditoitavien, ihmisten hallitsemien arkkitehtuurien sisällä, yhä konseptitodistuksena hiekkalaatikossa.</p><p><span class="cue">[hitaasti]</span> Kaiken alla kulkee yksi vakio: hallittava toimijuus. Nyt vaihe kerrallaan.</p></aside>
+</section>
+
+<!-- ═════════ 3 · ESITELMÄN KARTTA (D-0050) ═════════ -->
+<section class="slide k1" lang="fi" id="s4" data-title="Mikä agentti on">
   <div class="kicker"><i></i>Osa 2 · vanha unelma</div>
   <h1 class="a">Agentti <em>toimii jonkun puolesta</em></h1>
   <div class="abs props">
@@ -844,7 +889,7 @@ html[data-style="terracotta"] .slide.dark{background:radial-gradient(1200px 700p
 </section>
 
 <!-- ═════════ 4 · VAIHE I: KOLME AGENTTIA ═════════ -->
-<section class="slide k1" lang="fi" id="s4" data-title="Vaihe I: kolme agenttia">
+<section class="slide k1" lang="fi" id="s5" data-title="Vaihe I: kolme agenttia">
   <div class="kicker"><i></i>Vaihe I · 2001–2006</div>
   <h1 class="a">Kolme agenttia: <em>rakentaminen, hankinnat, purjehdus</em></h1>
   <div class="abs p1cards">
@@ -864,7 +909,7 @@ html[data-style="terracotta"] .slide.dark{background:radial-gradient(1200px 700p
 </section>
 
 <!-- ═════════ 5 · OPIT → 2026 ═════════ -->
-<section class="slide k1" lang="fi" id="s5" data-title="Miksi se pysähtyi ja miksi sillä on taas väliä">
+<section class="slide k1" lang="fi" id="s6" data-title="Miksi se pysähtyi ja miksi sillä on taas väliä">
   <div class="kicker"><i></i>Vaihe I · negatiivinen tulos, jolla on väliä tänään</div>
   <h1 class="a">Rajapintakuvaus on palannut. <em>Vain tulkitsija vaihtui.</em></h1>
   <div class="abs thennow">
@@ -886,7 +931,7 @@ html[data-style="terracotta"] .slide.dark{background:radial-gradient(1200px 700p
 </section>
 
 <!-- ═════════ 6 · VAIHE II: SAIRAALAT ═════════ -->
-<section class="slide k2" lang="fi" id="s6" data-title="Vaihe II: merkityksestä dataan">
+<section class="slide k2" lang="fi" id="s7" data-title="Vaihe II: merkityksestä dataan">
   <div class="kicker"><i></i>Vaihe II · 2007–2013</div>
   <h1 class="a">Merkityksestä dataan: <em>hakukone sairaalakoodeille</em></h1>
   <svg class="abs" style="left:72px;top:190px" width="1136" height="200" viewBox="0 0 1136 200">
@@ -921,7 +966,7 @@ html[data-style="terracotta"] .slide.dark{background:radial-gradient(1200px 700p
 </section>
 
 <!-- ═════════ 7 · VAIHE II TULOKSET ═════════ -->
-<section class="slide k2" lang="fi" id="s7" data-title="Vaihe II: tulokset ja mitä puuttui">
+<section class="slide k2" lang="fi" id="s8" data-title="Vaihe II: tulokset ja mitä puuttui">
   <div class="kicker"><i></i>Vaihe II · tulokset todellisella suomalaisella sairaaladatalla</div>
   <h1 class="a">Se toimi. <em>Mutta se ei osannut selittää itseään.</em></h1>
   <div class="abs res" style="left:72px;top:196px;width:1136px;grid-template-columns:1.2fr 1fr 1fr">
@@ -944,7 +989,7 @@ html[data-style="terracotta"] .slide.dark{background:radial-gradient(1200px 700p
 </section>
 
 <!-- ═════════ 8 · VAIHE III YLEISKUVA ═════════ -->
-<section class="slide k3" lang="fi" id="s8" data-title="Vaihe III: kolme artefaktia">
+<section class="slide k3" lang="fi" id="s9" data-title="Vaihe III: kolme artefaktia">
   <div class="kicker"><i></i>Vaihe III · 2023–2025</div>
   <h1 class="a">Agentit, jotka osaavat puhua: <em>voimmeko hallita niitä?</em></h1>
   <svg class="abs" style="left:72px;top:186px" width="1136" height="420" viewBox="0 0 1136 420">
@@ -976,7 +1021,7 @@ html[data-style="terracotta"] .slide.dark{background:radial-gradient(1200px 700p
 </section>
 
 <!-- ═════════ 9 · BENCHMARK ═════════ -->
-<section class="slide k3" lang="fi" id="s9" data-title="NordDRG AI Benchmark">
+<section class="slide k3" lang="fi" id="s10" data-title="NordDRG AI Benchmark">
   <div class="kicker"><i></i>Vaihe III · 1 · lähtöoletus</div>
   <h1 class="a">Sääntöjen tunteminen ei ole sama kuin <em>niiden toteuttaminen</em></h1>
   <div class="abs a" style="--d:.1s;left:72px;top:196px;width:420px">
@@ -1011,7 +1056,7 @@ html[data-style="terracotta"] .slide.dark{background:radial-gradient(1200px 700p
 </section>
 
 <!-- ═════════ 10 · CCL ═════════ -->
-<section class="slide k3" lang="fi" id="s10" data-title="CCL: syvyys">
+<section class="slide k3" lang="fi" id="s11" data-title="CCL: syvyys">
   <div class="kicker"><i></i>Vaihe III · 2 · syvyys · Collaborative Curated Learning</div>
   <h1 class="a">Agentti saa ehdottaa. <em>Vain ihminen saa yhdistää.</em></h1>
   <div class="abs flow a" style="--d:.15s;left:72px;top:190px;width:1136px">
@@ -1039,7 +1084,7 @@ html[data-style="terracotta"] .slide.dark{background:radial-gradient(1200px 700p
 </section>
 
 <!-- ═════════ 11 · HADA ═════════ -->
-<section class="slide k3" lang="fi" id="s11" data-title="HADA: laajuus">
+<section class="slide k3" lang="fi" id="s12" data-title="HADA: laajuus">
   <div class="kicker"><i></i>Vaihe III · 3 · laajuus · Human-AI Agent Decision Alignment</div>
   <h1 class="a">Jokainen päätös <em>jäljitettävissä ihmiseen</em></h1>
   <svg class="abs" style="left:56px;top:182px" width="540" height="330" viewBox="0 0 540 330">
@@ -1068,8 +1113,8 @@ html[data-style="terracotta"] .slide.dark{background:radial-gradient(1200px 700p
 </section>
 
 <!-- ═════════ 12 · PUNAINEN LANKA ═════════ -->
-<section class="slide" lang="fi" id="s12" data-title="Yksi lanka kolmen aikakauden läpi">
-  <div class="kicker"><i></i>Osa 5 · yksi lanka kolmen aikakauden läpi</div>
+<section class="slide" lang="fi" id="s13" data-title="Yksi lanka kolmen aikakauden läpi">
+  <div class="kicker"><i></i>Osa 5 · takaisin karttaan</div>
   <h1 class="a">Jokainen vaihe perii sen, mitä edellinen <em>ei ratkaissut</em></h1>
   <div class="abs mx">
     <div></div>
@@ -1096,11 +1141,11 @@ html[data-style="terracotta"] .slide.dark{background:radial-gradient(1200px 700p
     <div class="cs a" style="--d:1.2s"><b>Hallittava toimijuus</b><span>agenttien toiminta, joka on yhteentoimivaa, auditoitavaa ja ihmisen komennossa</span></div>
   </div>
   <div class="foot"><span>Punainen lanka s. 23 · riippuvuusketju ja rajaukset ss. 40, 163</span><span>12</span></div>
-  <aside class="notes"><p>Asetan nyt kolme vaihetta rinnakkain. <span class="cue">[tauko]</span></p><p>Ensimmäisen vaiheen agentit osasivat koordinoida palveluja, mutta ne eivät oppineet datasta eivätkä skaalanneet ontologioitaan. Toisen vaiheen mallit osasivat oppia, mutta ne eivät osanneet selittää itseään eivätkä pitää ihmisasiantuntijoita johdossa laajassa mittakaavassa. Kolmas vaihe vastaa tähän sijoittamalla kielimallin päättelyn auditoitaviin arkkitehtuureihin, joita ihmiset hallitsevat. Jokainen vaihe perii ongelman, jota edellinen ei pystynyt ratkaisemaan, ja vie sitä eteenpäin sen sijaan, että toistaisi sen. Ja jokaista aikakautta myös jarrutti tai vapautti sen teknologia: silloin kypsymättömät työkalut ja resursseiltaan rajalliset laitteet, nyt perustamallit ja hyperskaalan infrastruktuuri.</p><p><span class="cue">[hitaasti]</span> Vakio kahdenkymmenenviiden vuoden ajan ei siis ole teknologia. Teknologia muuttui täysin. Vakio on vaatimus: agenttien toiminnan pitää olla yhteentoimivaa, auditoitavaa ja linjassa ihmisen komennon kanssa. Kutsun tätä hallittavan toimijuuden punaiseksi langaksi, governable-agency through-line.</p></aside>
+  <aside class="notes"><p>Palaan karttaan. <span class="cue">[tauko]</span></p><p><span class="cue">[hitaasti]</span> Vakio kahdenkymmenenviiden vuoden ajan ei ole teknologia, joka muuttui täysin. Se on vaatimus: agenttien toiminnan pitää olla yhteentoimivaa, auditoitavaa ja linjassa ihmisen komennon kanssa, mitä kutsun hallittavan toimijuuden punaiseksi langaksi.</p></aside>
 </section>
 
 <!-- ═════════ 13 · UUTTA / EN VÄITÄ ═════════ -->
-<section class="slide" lang="fi" id="s13" data-title="Mitä on uutta, mitä en väitä">
+<section class="slide" lang="fi" id="s14" data-title="Mitä on uutta, mitä en väitä">
   <div class="kicker"><i></i>Osa 5 · kontribuutio ja sen rajat</div>
   <h1 class="a">Mitä on uutta, ja <em>mitä en väitä</em></h1>
   <div class="abs twocol">
@@ -1127,7 +1172,7 @@ html[data-style="terracotta"] .slide.dark{background:radial-gradient(1200px 700p
 </section>
 
 <!-- ═════════ 14 · EKSAKTI TIEDE ═════════ -->
-<section class="slide" lang="fi" id="s14" data-title="Kohti eksaktia tiedettä">
+<section class="slide" lang="fi" id="s15" data-title="Kohti eksaktia tiedettä">
   <div class="kicker"><i></i>Osa 6 · kohti eksaktia tiedettä</div>
   <h1 class="a">Määritelmät tekevät yllätyksistä <em>mitattavia</em></h1>
   <div class="abs a" style="--d:.15s;left:72px;top:200px;width:520px;font:400 19px/1.55 var(--sans);color:var(--ink2)">
@@ -1143,7 +1188,7 @@ html[data-style="terracotta"] .slide.dark{background:radial-gradient(1200px 700p
 </section>
 
 <!-- ═════════ 15 · URPO ═════════ -->
-<section class="slide kh urpo" lang="fi" id="s15" data-title="Urpo: silmukka sulkeutuu">
+<section class="slide kh urpo" lang="fi" id="s16" data-title="Urpo: silmukka sulkeutuu">
   <div class="kicker"><i></i>Osa 6 · tarina, joka ei ole kirjassani</div>
   <h1 class="a">Urpo: <em>delegoitu lupa, kirjoitettu politiikka</em></h1>
   <div class="abs a" style="--d:.1s;left:72px;top:150px"><span class="tag th">henkilökohtainen jälkikirjoitus · väitöskirjan ulkopuolelta</span></div>
@@ -1177,7 +1222,7 @@ html[data-style="terracotta"] .slide.dark{background:radial-gradient(1200px 700p
 </section>
 
 <!-- ═════════ 16 · KAKSI VASTAUSTA ═════════ -->
-<section class="slide" lang="fi" id="s16" data-title="Kaksi vastausta">
+<section class="slide" lang="fi" id="s17" data-title="Kaksi vastausta">
   <div class="kicker"><i></i>Osa 6 · takaisin kahteen kysymykseen</div>
   <h1 class="a">Ja nyt <em>kaksi kysymystäni</em></h1>
   <div class="abs" style="left:72px;top:190px;width:1136px;display:grid;grid-template-columns:1fr 1fr;gap:26px">
@@ -1197,7 +1242,7 @@ html[data-style="terracotta"] .slide.dark{background:radial-gradient(1200px 700p
 </section>
 
 <!-- ═════════ 17 · LOPPUSANAT ═════════ -->
-<section class="slide dark" lang="fi" id="s17" data-title="Loppusanat">
+<section class="slide dark" lang="fi" id="s18" data-title="Loppusanat">
   <div class="kicker"><i style="background:#7fe0cc"></i>Loppusanat</div>
   <div class="abs a" style="--d:.2s;left:72px;top:200px;width:1000px;font:600 46px/1.2 var(--serif);color:#fff">Professori Paolo Giorgini,<br><span style="color:#7fe0cc">puheenvuoro on teidän.</span></div>
   <div class="abs a" style="--d:.5s;left:72px;top:380px;width:900px;font:400 20px/1.5 var(--sans);color:#c3c9d8">Älykkäiden ohjelmistoagenttien synty · 2001–2025 · kolme vaihetta, yksi punainen lanka: agenttien toiminta, joka on yhteentoimivaa, auditoitavaa ja ihmisen komennossa.</div>
