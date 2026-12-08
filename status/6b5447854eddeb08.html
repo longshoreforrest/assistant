@@ -1,0 +1,50 @@
+<!DOCTYPE html><html lang="fi"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0"><meta name="robots" content="noindex"><title>Tilanneraportti</title>
+<style>*{margin:0;padding:0;box-sizing:border-box}body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:#eef2f7;color:#1f2530;min-height:100vh;display:flex;align-items:center;justify-content:center}
+.box{background:#fff;border-radius:16px;box-shadow:0 8px 30px rgba(20,30,50,.12);padding:36px;max-width:440px;width:90%;text-align:center}.t{font-size:19px;font-weight:600;margin:10px 0}.s{color:#6b7585;font-size:14px}
+input{width:100%;padding:12px 14px;border:2px solid #d7deea;border-radius:12px;font-size:16px;margin-top:14px}button{margin-top:10px;width:100%;padding:12px;background:#2563eb;color:#fff;border:0;border-radius:12px;font-size:15px;font-weight:600}</style>
+</head><body>
+<div class="box" id="a"><div style="font-size:40px">🔐</div><div class="t">Puretaan…</div><div class="s">Sisältö on palvelimella vain salattuna; selain purkaa sen linkin avaimella.</div></div>
+<div class="box" id="b" style="display:none"><div style="font-size:40px">🔒</div><div class="t">Sisältö on salattu</div><div class="s">Avaa täydellä linkillä (avain on osoitteen #-osassa) tai liitä avain.</div>
+<form id="f"><input id="pw" placeholder="Avain" autocomplete="off"><button>Pura</button></form></div>
+<script>
+var S='jTAGlcfggkkr8JKVsAcxhA==',V='Y2tR2mJQrDIIqScH',E=`MgHM95ihIsmYpmMy+G3f7ZTLfdp9lOr+9uYcyv9mYcx9pmK7gjvqPYYjU2P2u3+cDYTS6i/iE0lEAUkMvc873NMqHxNUGcsCJKpJG4caLehtyAUngNgS0UvJ
+e9D6K8zGrccg23IewvKkNg+c22gEkB9VbZ5KdBKtSwildWlmVhH+uK5aG0Bum906x4gC/e5twc3yplwGi60KELxxIpavwvbXVgQsCC1xEWPpujJ/LE4SWcXw
+HXYs8LNLXpT28cmnMB8lZ/9HRogv+SA52kOlTc46VuJ18lZfFG9riaDNjqkB7/qcq2YJrqjhcZO3INWq3HsJ9s8ZpKSykxZ/8DPAOIkKLC9qvNzaKuSTknpk
+cE7ksCn8mbJbJcbKHDCx3/rf9CtilQJDpnZ+776qosdrA8gSdvHtL8MoQXZu46QMG6uoSB68Khjfg2yDI6e8l51RX64Op6CuNEtwFFmHjY/ya4XVO1N4HmH0
+rldbNqyA0zWLtGYvpS1gGOQGO/wTwS0pn3H8yyE9o2fCdafANbYTPuhNgxqFckw8nvm72ECdGnqDW6otki0rGJ6C7fVOiwidSJx2wCgf1g/bJZQ+lKRmxaxw
+CQpBH97cIyER50Muma864S4Z2Xrbj4pxbfbr2wLTvleB+9RxnGS1FEKEJifz6ibiEjLsTPR4YFMBWMRvuhjn1U6kAfaW4in8qreNQOqf8YF9XaTZ7wMGZDe7
+dZJ87ROA0IiW5AinDt4kFFQjI5BPySfmEe793u+a2L9MUe3ibRtBNyvOwEldFxU003ADS72/60y2rfKjV9OVCZ7wqQOYpcY/y2sn2cOckYG0T5J6hBE8R9CO
+2nz8C+MDa4e3y08sroJ9oSVPm7IBQf9VmDdL3/RxPOqaG3omH7HeiDONOjsJi8NTTgclKKS7jkkHLIdkreos2myCryX7M3KvDbRkJE9srIw3kEzGXXZsbze0
+paudisH8qGMdO44hTM1S3a+WqK3qZzm2Xw5n42UbjklsrlfXEv93tKJaJx+YUzSzEu1s2moTvf2qb8nRsMGVmcODo3tOs2MSTD5Mdkk0enVAx7ukQqqE1Hm/
+wkNaFf7gAbQYDQd6WPtNIQ4r31P8+fEx0blZ5rAHg4XzSaAtzltaaFUsdtPU4SmqZ+5DOCGd16KUGosUIjAy33eUbbstBDX8CkbU7gi4HDHHvCumJmJEImxC
+qzZheghZwDorZ5xrlO76/dpj1MDJYZZAtilboACJXaQDidWcRjXcgfKpebTAugnV591oRkgSPwRlA38R3B1OP2HyS+/jRR5myz9+z/sm+fqML497yYTcAnW0
+yq2mDwUhvr2hKn0uIOP0whbhqQDqtrd4mEMHZPZu5bGJZRnnijVmwWYRcVe0ALrl/UEmFvXpSwf84NBwQwKRzglCp68sR65kaW+131ivnw3bZF1S5wxs/mZP
+hYmPzJ/4NwVunW15XZX0tJVTwAmmauBXXwlnqApl/l2hbiSwwIBHmrcp8UsnorRos+OxJ1sxDTiu23s6KlbiRgwEASxAUYET7RjwycIOtoWEINqlEvLNcWCs
+Z2FGfObVNCFQIsVfKlqh0iekceHIzjzHKzHh/hKZIi1JgoF2Qr3fApRv738yYWd7Xty4QBpAd90QFJVZb8m+UJ6oHojdShsDXRNChBje5NPRDogdj9hPL0ka
+7sZuKpX82kNv2AscyEL5QiH+UIm0QCZHQJ9X1PFnWtLzs2bWxDgtxJTHKodCGCOr5XaVCcXK4ta7a8Fkpv+lM+DKrSqSGeUzPrlgZbp+U4NhBnyUjDbsEzGK
+YSKck2xfqdP/2eo2Gi+tliI+oWRxxJMhh2lcvtbju3znGMVbxlCC6Ly2i5wyQqOgDMVsp0Lo9gokiIBEVU/IDtIq93e7UZXtljLA7bhofxRPdgCD5uPO+23u
+iYU8MSAzEb6iCPEtBtH/KBm3kVM5NDIH2DMVEFyepNRdqjAOtFV0iwctlCUVrF/GCkJHW0L/j6VgOGcEQbJxzRfhPvmKvXE0/MFu+P/bIhaX66Iv2v5VBOuR
+MbELvS5pM+lVYXEqzwsfCqqsu25DSKjMqjrmqVdVr7rhR5OA8wTjWrqciwN6oFlW47gHi49/GjhtSvRtivz4BjxXT6cGCkTnnnKL7EGO7Xe0TMVWKYecIjff
+7y6M7kvneW3XxWivdb1+rLBNyPACEuVa62jCF9VZ+o1VmGB/sQB6OzIc9pNLB1zEnp5Og5JXeBltuE/G7iRX6f2iCwebXciHzzcFYJQDdGsoVwpv9Rpq1cMx
+j64f2zsP+zM/d26xtcnSQK4US6C8f/tDMyu2jusXyYEmpDHSiOMYUXo+Uc3ytJ6ICBGjW08cbay6o75Z4JOI2frq394xbi6PHH1OzaDYk1OCIbqSOIducQIq
+7Cq+jxcC/qpx3JzUuSe/ZI4mJmFhS8nHbsQ+k7NUrQuS9kCa+k0yzN/aQ/NTjSC3fOeK4rEtmM+dqpvUfwqcqQuO3+tPeQxT9++nIGmaWiAv2S+IHCVHEioj
+OAguOwbzp1J5Pr2T0mxeem4OWQlZgDmpo01XM29b8c0LbMyJTZ88lsd6vbS7KdfDfpWvhGp3dGMMqVlSyAH6GnQv3d6wqCC94UYKyZLSI4E/ekvk7VQKIS8r
++fT1KmX5LEHTH32K8X9I5uUfM4eZPnB9uwOGYO6PXqveEece8vgbCPwV3Gmk3kCnLaQQsogj27VIIglutjYGS65w0cRoVKg3B5LLKyrZaKUAIf71shAeOuUx
+70B6h8L39x2qGnCtQSjj+WUaPINlLx9zvkvx6JeEYceHmKi94CsmHweywEe2wdiBbX2zl/Wl9KGRkmnhMXAc1FfE+5x5ZNro+vpzs7SBUcHNpFt7tF3O/6qE
+0Gd5W0VQ1LooOy+5uzxTm2Rkb2y669w2sVdZup73I3wz36/TGX+7WL69vy9MY0b2CGT1+ZChLuNLbSDDND2PmJTDkf4T7lRI1MI8hm2GbfuqcKjgyx5nRD7E
+uva43YSUP03FGRT5uHo+97g0YD/NZO/9dgf9SSonDpmJUA+YctfKf5RaIWqJ7J7GBh5wHInxfbg0dIt8vBEBcLcIEHatO5IqH85xo1tTusKrQM8a2uk+QCgJ
+GA7N7LYXLifj3AHbmbSB+pT1WST53DyDFoBM1vj/LuWFxHheksptlW3wL14hGAXKGRtknn4EmZCERlI702haEAObTAnTzefRDV9Sgdd8Weliek7y8iHkwMbe
+mphJVyRgPsosa8uDM7q4iD0pn0Ta836u1N9VWDmsA81dv61+Rkgkukd4YXsc/nE9Qq4ZgBHWCgSV3arYWM5VaU1eITHX/Ll0ibMr53VkTJ7oizA6ZZJsPFTl
+/wvTAREy/FLxSiJYDrtVoqstqpRl/gz5fzCPAg5m7/hGXF2C6xfWcsofr8HhYGaVxh5Ql5DCvisam8W0Qj+kSRV9DVJ6gTwBuRXqFgZkfjS4KVelyHEJGu36
+O2vUJ8btIR9bCMEg+HlpLPEJO4AaTRxMYXUOUot6rmeTcTfwlp+PXa2h5Uq9MVbcZgLaK4hJ9OeavkC+Iag/CJO3EIN/fVIUn9RRn3ONaW8cDnqxgJEYp3Gb
+GUSQrOkZGnmIfHx8bK+aWFGFiv5YkLp8aRg0lcMotpZcS2FMOSo4L1lOa2MhsXr1P6iXuv7vnduz2cNQoze/rFflrwyjTBTpzGy6lQjNt8FwaVSTwPM8sTaH
+pi8k6apsRg==`.replace(/\s/g,'');
+function b(s){for(var a=atob(s),r=new Uint8Array(a.length),i=0;i<a.length;i++)r[i]=a.charCodeAt(i);return r}
+function dec(p){var t=new TextEncoder();return crypto.subtle.importKey("raw",t.encode(p),"PBKDF2",false,["deriveKey"]).then(function(m){return crypto.subtle.deriveKey({name:"PBKDF2",salt:b(S),iterations:600000,hash:"SHA-256"},m,{name:"AES-GCM",length:256},false,["decrypt"])}).then(function(k){return crypto.subtle.decrypt({name:"AES-GCM",iv:b(V)},k,b(E))}).then(function(x){return new TextDecoder().decode(x)})}
+function show(h){document.open();document.write(h);document.close()}
+function ask(){document.getElementById("a").style.display="none";document.getElementById("b").style.display="block"}
+function key(){var h=(location.hash||"").replace(/^#/,"");try{var u=new URLSearchParams(h);if(u.get("k"))return u.get("k")}catch(e){}return decodeURIComponent(h)}
+var k=key();if(k){dec(k).then(show).catch(ask)}else{ask()}
+document.getElementById("f").onsubmit=function(e){e.preventDefault();dec(document.getElementById("pw").value).then(show).catch(function(){alert("Väärä avain.")})};
+</script></body></html>
