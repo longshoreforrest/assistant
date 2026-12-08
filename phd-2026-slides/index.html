@@ -97,6 +97,9 @@ body.touch:not(.grid){touch-action:none}
 #s0 .stats div{border-top:2px solid;padding-top:12px}
 #s0 .stats b{display:block;font:600 24px/1.1 var(--serif);color:var(--nhead)}
 #s0 .stats span{font:400 14px/1.4 var(--sans);color:var(--nmut)}
+#s0[lang="fi"] .ttl{top:128px;font-size:50px}
+#s0[lang="fi"] .sub{top:300px;font-size:20px}
+#s0[lang="fi"] .who{top:440px}
 
 .story{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;left:72px;top:200px;width:1136px}
 .story .st{padding:22px 22px 20px;height:270px;position:relative}
@@ -324,6 +327,8 @@ html[data-style="nordic"] .slide.dark{background:linear-gradient(135deg,#0e2238 
 html[data-style="terracotta"]{--paper:#f6eee3;--card:#fffaf3;--ink:#2b1d14;--ink2:#4e3a2c;--muted:#8a7362;--line:#e3d3bf;--line2:#ece0cf;
   --p1:#5f7a3a;--p2:#b4532a;--p3:#7a3e2b;--gov:#4f6d3a;--hot:#c0392b;--p1s:#e6ecd7;--p2s:#f5dfd0;--p3s:#efdcd3;--govs:#e1e9d6;--hots:#f6d9d3}
 html[data-style="terracotta"] .slide.dark{background:radial-gradient(1200px 700px at 78% 30%,#4a2b1c 0%,#24150d 62%)}
+.pdfl{color:inherit;text-decoration:underline;text-underline-offset:2px;white-space:nowrap}
+.pdfl:hover{color:var(--accent,#0d7a6b)}
 </style>
 </head>
 <body>
@@ -378,6 +383,7 @@ html[data-style="terracotta"] .slide.dark{background:radial-gradient(1200px 700p
   </div>
   <div class="abs a quote" style="--d:.8s;left:72px;top:500px;width:1136px">“What surprised me was not the pictures. <b>It was the understanding.</b>”</div>
   <div class="abs a" style="--d:1s;left:72px;top:566px;width:1136px;font:400 17px/1.5 var(--sans);color:var(--ink2)">The surprise was not mine alone: the Transformer surprised the whole field, and the surprises have continued since ChatGPT. <span class="pg">p. 19</span></div>
+  <div class="abs a" style="--d:1.2s;left:72px;top:612px;width:1136px;font:400 14px/1.45 var(--sans);color:var(--ink2)"><b>Human in command:</b> a four-year-old has a clear vision of what the outcome should be, demands a lot, and reviews carefully.<br><b>Human oversight:</b> I did not yet trust the AI, so I sat beside, ready to step in.</div>
   <div class="foot"><span>Pitkäranta · Lectio praecursoria</span><span>1</span></div>
   <aside class="notes"><p>In 2023, we began making bedtime stories with AI: a four-year-old child in my family spoke Finnish to a phone. <span class="cue">[pause]</span></p><p>The child had an idea for a story. The AI in the phone took that spoken idea and turned it into pictures and a bedtime story. Then the phone read the story aloud. The child could not read. The child could not write. And still the child and the machine understood each other. The child was in command, and demanding: long prompts about princesses and dress colours, and one mistake meant a new picture. I did not yet trust the AI, so I sat beside, overseeing, ready to step in.</p><p>What surprised me was not the pictures. It was the understanding. <span class="cue">[pause]</span></p><p>I have worked with artificial intelligence for more than twenty years, and I wanted to find out precisely where that surprise came from. The surprise was not mine alone. The Transformer, the architecture behind today's language models, surprised the whole field, and the surprises have continued since ChatGPT was released.</p></aside>
 </section>
@@ -457,7 +463,7 @@ html[data-style="terracotta"] .slide.dark{background:radial-gradient(1200px 700p
     <div class="cs a" style="--d:1.2s"><b>Governable agency</b><span>agent behaviour that is interoperable, auditable, and aligned with human command</span></div>
   </div>
   <div class="foot"><span>Through-line p. 23 · sandbox limit p. 40 · dependency line p. 163</span><span>12</span></div>
-  <aside class="notes"><p>Before I go phase by phase, here is the map of this lecture. <span class="cue">[pause]</span></p><p>In the first phase, from 2001, the AI was narrow and hand-built: people wrote the ontologies and the rules. They could coordinate services, but they could not learn from data or scale their ontologies. That motivated the turn to learning. In the second phase, from 2007, the AI was still narrow, but it learned from real hospital data. Those agents could learn, but they could neither explain themselves nor keep human experts in command at scale. That grounds the third phase, from 2023: general-purpose large language models, reasoning inside auditable architectures that humans govern, still a proof of concept in sandbox settings.</p><p><span class="cue">[slow]</span> Underneath runs one constant: governable agency. Now, phase by phase.</p></aside>
+  <aside class="notes"><p>Before I go phase by phase, here is the map of this lecture. <span class="cue">[pause]</span></p><p>In the first phase, from 2001, the AI was narrow and hand-built: people wrote the ontologies and the rules. They could coordinate services, but they could not learn from data or scale their ontologies. That motivated the turn to learning. In the second phase, from 2007, the AI was still narrow, but it learned from real hospital data. Those agents could learn, but they could neither explain themselves nor keep human experts in command at scale. That grounds the third phase, from 2023: general-purpose large language models, reasoning inside auditable architectures that humans govern, still a proof of concept in sandbox settings.</p><p><span class="cue">[slow]</span> Underneath runs one constant. It is not the technology, which changed completely. Agents were a useful idea all along, hence the demand for governable agency. Now, phase by phase.</p></aside>
 </section>
 
 <!-- ═════════ 4 · PHASE I: THREE SYSTEMS WITH AGENT PROPERTIES ═════════ -->
@@ -715,38 +721,6 @@ html[data-style="terracotta"] .slide.dark{background:radial-gradient(1200px 700p
   <aside class="notes"><p>Third, breadth. HADA, the Human-AI Agent Decision Alignment architecture, was demonstrated in a bank sandbox, around a credit-scoring model that makes loan decisions. A loan decision is a good test, because it pulls in several directions at once: risk, compliance, ethics, customer value, and efficiency. Agents stand for roles: a customer loan agent, a data scientist, a business manager, an ethics manager, an audit manager, with a controller agent routing requests between them. A responsibility matrix says who is responsible and who is accountable for each decision. When a question arises, say whether postcode features belong in a credit model, it is surfaced, routed to the accountable roles, and resolved under audit. The design premise is that AI systems cannot bear responsibility, so every decision must be traceable to a human. Of its six design objectives, HADA achieved four fully and two partially, in a sandbox, not in production. The two partial ones were stakeholder alignment across time-scales, and scalability with near real-time propagation.</p><p class="cue">If running long: drop the list of agent roles (−35 words).</p></aside>
 </section>
 
-<!-- ═════════ 12 · THROUGH-LINE ═════════ -->
-<section class="slide" lang="en" id="s13" data-title="One line through three eras">
-  <div class="kicker"><i></i>Part 5 · back to the map</div>
-  <h1 class="a">Each phase inherits what the last <em>could not solve</em></h1>
-  <div class="abs mx">
-    <div></div>
-    <div class="c hd c1 a" style="--d:.1s"><div class="ph">Phase I · 2001–2006</div><div class="w">Meaning</div></div>
-    <div class="c hd c2 a" style="--d:.35s"><div class="ph">Phase II · 2007–2013</div><div class="w">Data</div></div>
-    <div class="c hd c3 a" style="--d:.6s"><div class="ph">Phase III · 2023–2025</div><div class="w">Language</div></div>
-    <div class="rl"><b>AI substrate</b>changes completely</div>
-    <div class="c sb c1 a" style="--d:.15s">Symbolic AI with Semantic Web ontologies<small>Semantic Web agents</small><span class="arc">narrow · hand-built</span></div>
-    <div class="c sb c2 a" style="--d:.4s">Machine learning and information retrieval<small>ML agents on hospital data</small><span class="arc">narrow · learning</span></div>
-    <div class="c sb c3 a" style="--d:.65s">Large language models<small>Governed LLM agents</small><span class="arc">general-purpose · learning</span></div>
-    <div class="rl"><b>Agents could</b></div>
-    <div class="c cd a" style="--d:.2s"><i>✓</i>coordinate services</div>
-    <div class="c cd a" style="--d:.45s"><i>✓</i>learn from data</div>
-    <div class="c cd a" style="--d:.7s"><i>✓</i>reason in language inside auditable architectures that humans govern</div>
-    <div class="rl"><b>Restriction</b>forces the next phase</div>
-    <div class="c lm ar a" style="--d:.25s"><i>✗</i>could not learn from data or scale their ontologies<em>motivates the turn to learning →</em></div>
-    <div class="c lm ar a" style="--d:.5s"><i>✗</i>could not explain themselves or keep experts in command at scale<em>narrow → general-purpose: grounds the governed agents →</em></div>
-    <div class="c lm op a" style="--d:.75s"><i>?</i>still open: proof of concept in sandbox settings, not production systems</div>
-    <div class="rl"><b>Technology</b>of the era</div>
-    <div class="c tc a" style="--d:.3s"><b>Held back</b> by immature tools, fragmented standards and resource-limited devices</div>
-    <div class="c br a" style="--d:.55s">then, now</div>
-    <div class="c tc a" style="--d:.8s"><b>Freed</b> by foundation models, connectivity and hyperscale infrastructure</div>
-    <div class="rl csl a" style="--d:1.1s"><b>The constant</b>across 25 years</div>
-    <div class="cs a" style="--d:1.2s"><b>Governable agency</b><span>agent behaviour that is interoperable, auditable, and aligned with human command</span></div>
-  </div>
-  <div class="foot"><span>Through-line p. 23 · dependency line and non-claims pp. 40, 163</span><span>12</span></div>
-  <aside class="notes"><p>Let me come back to the map. <span class="cue">[pause]</span></p><p><span class="cue">[slow]</span> The constant across twenty-five years is not the technology, which changed completely. It is a demand: for agent behavior that is interoperable, auditable, and aligned with human command, what I call the governable-agency through-line.</p></aside>
-</section>
-
 <!-- ═════════ 13 · WHAT IS NEW / WHAT I DO NOT CLAIM ═════════ -->
 <section class="slide" lang="en" id="s14" data-title="What is new, what I do not claim">
   <div class="kicker"><i></i>Part 5 · contribution and its limits</div>
@@ -854,8 +828,8 @@ html[data-style="terracotta"] .slide.dark{background:radial-gradient(1200px 700p
   <div class="kicker"><i style="background:#7fe0cc"></i>Backup</div>
   <div class="abs" style="left:72px;top:96px;font:600 46px/1.1 var(--serif);color:#fff">Backup slides</div>
   <div class="abs" style="left:72px;top:160px;width:1136px;font:400 17px/1.4 var(--sans);color:#c3c9d8">Quick reference from the printed book: tables and figures as printed. Not part of the lecture.</div>
-  <ol class="abs bkidx"><li><a href="#s20"><b>B1</b><span>Research questions → artefacts, evidence (I.1–II.1)</span><em>Table 4 · p. 42 · 20</em></a></li><li><a href="#s21"><b>B2</b><span>Research questions → artefacts, evidence (III.1–III.3)</span><em>Table 4 · p. 42 · 21</em></a></li><li><a href="#s22"><b>B3</b><span>Main artefacts (Phases I–II)</span><em>Table 5 · p. 43 · 22</em></a></li><li><a href="#s23"><b>B4</b><span>Main artefacts (Phase III)</span><em>Table 5 · p. 43 · 23</em></a></li><li><a href="#s24"><b>B5</b><span>Results and evidence (I–II)</span><em>Table 21 · p. 147 · 24</em></a></li><li><a href="#s25"><b>B6</b><span>Results and evidence (III)</span><em>Table 21 · p. 147 · 25</em></a></li><li><a href="#s26"><b>B7</b><span>Phase III at a glance</span><em>Figure 2 · p. 33 · 26</em></a></li><li><a href="#s27"><b>B8</b><span>HADA strategy-process blueprint</span><em>Figure 18 · p. 97 · 27</em></a></li><li><a href="#s28"><b>B9</b><span>HADA architecture</span><em>Figure 19 · p. 101 · 28</em></a></li><li><a href="#s29"><b>B10</b><span>CCL with the NordDRG Forum</span><em>Figure 24 · p. 143 · 29</em></a></li><li><a href="#s30"><b>B11</b><span>Positioning vs ReAct, AutoGen, MetaGPT, Tropos</span><em>Table 7 · p. 63 · 30</em></a></li><li><a href="#s31"><b>B12</b><span>Phase I: protocol state machine</span><em>Figure 12 · p. 79 · 31</em></a></li><li><a href="#s32"><b>B13</b><span>Phase II: recommendation accuracy</span><em>Figure 16 · p. 93 · 32</em></a></li><li><a href="#s33"><b>B14</b><span>Figure 8 + decision-making model (proposed, not in the book)</span><em>Figure 8 · p. 69 · 33</em></a></li></ol>
-  <div class="foot"><span>Tapio Pitkäranta · 9.12.2026</span><span></span></div>
+  <ol class="abs bkidx"><li><a href="#s20"><b>B1</b><span>Research questions → artefacts, evidence (I.1–II.1)</span><em>Table 4 · p. 42 · 20</em></a></li><li><a href="#s21"><b>B2</b><span>Research questions → artefacts, evidence (III.1–III.3)</span><em>Table 4 · p. 42 · 21</em></a></li><li><a href="#s22"><b>B3</b><span>Main artefacts (Phases I–II)</span><em>Table 5 · p. 43 · 22</em></a></li><li><a href="#s23"><b>B4</b><span>Main artefacts (Phase III)</span><em>Table 5 · p. 43 · 23</em></a></li><li><a href="#s24"><b>B5</b><span>Results and evidence (I–II)</span><em>Table 21 · p. 147 · 24</em></a></li><li><a href="#s25"><b>B6</b><span>Results and evidence (III)</span><em>Table 21 · p. 147 · 25</em></a></li><li><a href="#s26"><b>B7</b><span>Phase III at a glance</span><em>Figure 2 · p. 33 · 26</em></a></li><li><a href="#s27"><b>B8</b><span>HADA strategy-process blueprint</span><em>Figure 18 · p. 97 · 27</em></a></li><li><a href="#s28"><b>B9</b><span>HADA architecture</span><em>Figure 19 · p. 101 · 28</em></a></li><li><a href="#s29"><b>B10</b><span>CCL with the NordDRG Forum</span><em>Figure 24 · p. 143 · 29</em></a></li><li><a href="#s30"><b>B11</b><span>Positioning vs ReAct, AutoGen, MetaGPT, Tropos</span><em>Table 7 · p. 63 · 30</em></a></li><li><a href="#s31"><b>B12</b><span>Phase I: protocol state machine</span><em>Figure 12 · p. 79 · 31</em></a></li><li><a href="#s32"><b>B13</b><span>Phase II: recommendation accuracy</span><em>Figure 16 · p. 93 · 32</em></a></li><li><a href="#s33"><b>B14</b><span>Figure 8 + decision-making model (proposed, not in the book)</span><em>Figure 8 · p. 69 · 33</em></a></li><li><a href="#s34"><b>B15</b><span>Candidate's individual role per artefact (A1–A3)</span><em>Table 23 · p. 171 · 34</em></a></li><li><a href="#s35"><b>B16</b><span>Candidate's individual role per artefact (A4–A7)</span><em>Table 23 · p. 171 · 35</em></a></li></ol>
+  <div class="foot"><span>Tapio Pitkäranta · 9.12.2026 · <a class="pdfl" href="https://longshoreforrest.github.io/phd/" target="_blank" rel="noopener">Thesis PDF ↗</a></span><span></span></div>
   <aside class="notes"><p>Backup section: not presented. Jump with the index or type the slide number into the address (#sN).</p></aside>
 </section>
 
@@ -863,7 +837,7 @@ html[data-style="terracotta"] .slide.dark{background:radial-gradient(1200px 700p
   <div class="kicker"><i></i>Backup B1 · Table 4 · part 1/2 · <a class="bkback" href="#s19">← Backup index</a></div>
   <h1 class="bkt">Research questions mapped to the artefact(s) that answer them, the evaluation outcome and its level of evidence, and the publication(s) reporting that result.</h1>
   <div class="abs bkfig"><img src="img/bk-tab04-1.png" alt="Table 4, p. 42"></div>
-  <div class="foot"><span>Table 4 (part 1/2) · p. 42 · printed edition</span><span></span></div>
+  <div class="foot"><span>Table 4 (part 1/2) · p. 42 · printed edition · <a class="pdfl" href="https://longshoreforrest.github.io/phd/#p=42" target="_blank" rel="noopener">Thesis PDF · p. 42 ↗</a></span><span></span></div>
   <aside class="notes"><p>Table 4, p. 42 · part 1/2. Backup, not presented.</p></aside>
 </section>
 
@@ -871,7 +845,7 @@ html[data-style="terracotta"] .slide.dark{background:radial-gradient(1200px 700p
   <div class="kicker"><i></i>Backup B2 · Table 4 · part 2/2 · <a class="bkback" href="#s19">← Backup index</a></div>
   <h1 class="bkt">Research questions mapped to the artefact(s) that answer them, the evaluation outcome and its level of evidence, and the publication(s) reporting that result.</h1>
   <div class="abs bkfig"><img src="img/bk-tab04-2.png" alt="Table 4, p. 42"></div>
-  <div class="foot"><span>Table 4 (part 2/2) · p. 42 · printed edition</span><span></span></div>
+  <div class="foot"><span>Table 4 (part 2/2) · p. 42 · printed edition · <a class="pdfl" href="https://longshoreforrest.github.io/phd/#p=42" target="_blank" rel="noopener">Thesis PDF · p. 42 ↗</a></span><span></span></div>
   <aside class="notes"><p>Table 4, p. 42 · part 2/2. Backup, not presented.</p></aside>
 </section>
 
@@ -879,7 +853,7 @@ html[data-style="terracotta"] .slide.dark{background:radial-gradient(1200px 700p
   <div class="kicker"><i></i>Backup B3 · Table 5 · part 1/2 · <a class="bkback" href="#s19">← Backup index</a></div>
   <h1 class="bkt">Main artefacts created across the three research phases.</h1>
   <div class="abs bkfig"><img src="img/bk-tab05-1.png" alt="Table 5, p. 43"></div>
-  <div class="foot"><span>Table 5 (part 1/2) · p. 43 · printed edition</span><span></span></div>
+  <div class="foot"><span>Table 5 (part 1/2) · p. 43 · printed edition · <a class="pdfl" href="https://longshoreforrest.github.io/phd/#p=43" target="_blank" rel="noopener">Thesis PDF · p. 43 ↗</a></span><span></span></div>
   <aside class="notes"><p>Table 5, p. 43 · part 1/2. Backup, not presented.</p></aside>
 </section>
 
@@ -887,7 +861,7 @@ html[data-style="terracotta"] .slide.dark{background:radial-gradient(1200px 700p
   <div class="kicker"><i></i>Backup B4 · Table 5 · part 2/2 · <a class="bkback" href="#s19">← Backup index</a></div>
   <h1 class="bkt">Main artefacts created across the three research phases.</h1>
   <div class="abs bkfig"><img src="img/bk-tab05-2.png" alt="Table 5, p. 43"></div>
-  <div class="foot"><span>Table 5 (part 2/2) · p. 43 · printed edition</span><span></span></div>
+  <div class="foot"><span>Table 5 (part 2/2) · p. 43 · printed edition · <a class="pdfl" href="https://longshoreforrest.github.io/phd/#p=43" target="_blank" rel="noopener">Thesis PDF · p. 43 ↗</a></span><span></span></div>
   <aside class="notes"><p>Table 5, p. 43 · part 2/2. Backup, not presented.</p></aside>
 </section>
 
@@ -895,7 +869,7 @@ html[data-style="terracotta"] .slide.dark{background:radial-gradient(1200px 700p
   <div class="kicker"><i></i>Backup B5 · Table 21 · part 1/2 · <a class="bkback" href="#s19">← Backup index</a></div>
   <h1 class="bkt">Consolidated results-and-evidence summary across the three phases.</h1>
   <div class="abs bkfig"><img src="img/bk-tab21-1.png" alt="Table 21, p. 147"></div>
-  <div class="foot"><span>Table 21 (part 1/2) · p. 147 · printed edition</span><span></span></div>
+  <div class="foot"><span>Table 21 (part 1/2) · p. 147 · printed edition · <a class="pdfl" href="https://longshoreforrest.github.io/phd/#p=147" target="_blank" rel="noopener">Thesis PDF · p. 147 ↗</a></span><span></span></div>
   <aside class="notes"><p>Table 21, p. 147 · part 1/2. Backup, not presented.</p></aside>
 </section>
 
@@ -903,7 +877,7 @@ html[data-style="terracotta"] .slide.dark{background:radial-gradient(1200px 700p
   <div class="kicker"><i></i>Backup B6 · Table 21 · part 2/2 · <a class="bkback" href="#s19">← Backup index</a></div>
   <h1 class="bkt">Consolidated results-and-evidence summary across the three phases.</h1>
   <div class="abs bkfig"><img src="img/bk-tab21-2.png" alt="Table 21, p. 147"></div>
-  <div class="foot"><span>Table 21 (part 2/2) · p. 147 · printed edition</span><span></span></div>
+  <div class="foot"><span>Table 21 (part 2/2) · p. 147 · printed edition · <a class="pdfl" href="https://longshoreforrest.github.io/phd/#p=147" target="_blank" rel="noopener">Thesis PDF · p. 147 ↗</a></span><span></span></div>
   <aside class="notes"><p>Table 21, p. 147 · part 2/2. Backup, not presented.</p></aside>
 </section>
 
@@ -911,7 +885,7 @@ html[data-style="terracotta"] .slide.dark{background:radial-gradient(1200px 700p
   <div class="kicker"><i></i>Backup B7 · Figure 2 · <a class="bkback" href="#s19">← Backup index</a></div>
   <h1 class="bkt">Phase III at a glance: governable agency over decision-making models.</h1>
   <div class="abs bkfig"><img src="img/bk-fig02.png" alt="Figure 2, p. 33"></div>
-  <div class="foot"><span>Figure 2 · p. 33 · printed edition</span><span></span></div>
+  <div class="foot"><span>Figure 2 · p. 33 · printed edition · <a class="pdfl" href="https://longshoreforrest.github.io/phd/#p=33" target="_blank" rel="noopener">Thesis PDF · p. 33 ↗</a></span><span></span></div>
   <aside class="notes"><p>Figure 2, p. 33. Backup, not presented.</p></aside>
 </section>
 
@@ -919,7 +893,7 @@ html[data-style="terracotta"] .slide.dark{background:radial-gradient(1200px 700p
   <div class="kicker"><i></i>Backup B8 · Figure 18 · <a class="bkback" href="#s19">← Backup index</a></div>
   <h1 class="bkt">Bank strategy process: time horizons and stakeholder coverage.</h1>
   <div class="abs bkfig"><img src="img/bk-fig18.png" alt="Figure 18, p. 97"></div>
-  <div class="foot"><span>Figure 18 · p. 97 · printed edition</span><span></span></div>
+  <div class="foot"><span>Figure 18 · p. 97 · printed edition · <a class="pdfl" href="https://longshoreforrest.github.io/phd/#p=97" target="_blank" rel="noopener">Thesis PDF · p. 97 ↗</a></span><span></span></div>
   <aside class="notes"><p>Figure 18, p. 97. Backup, not presented.</p></aside>
 </section>
 
@@ -927,7 +901,7 @@ html[data-style="terracotta"] .slide.dark{background:radial-gradient(1200px 700p
   <div class="kicker"><i></i>Backup B9 · Figure 19 · <a class="bkback" href="#s19">← Backup index</a></div>
   <h1 class="bkt">HADA high-level architecture …</h1>
   <div class="abs bkfig"><img src="img/bk-fig19.png" alt="Figure 19, p. 101"></div>
-  <div class="foot"><span>Figure 19 · p. 101 · printed edition</span><span></span></div>
+  <div class="foot"><span>Figure 19 · p. 101 · printed edition · <a class="pdfl" href="https://longshoreforrest.github.io/phd/#p=101" target="_blank" rel="noopener">Thesis PDF · p. 101 ↗</a></span><span></span></div>
   <aside class="notes"><p>Figure 19, p. 101. Backup, not presented.</p></aside>
 </section>
 
@@ -935,7 +909,7 @@ html[data-style="terracotta"] .slide.dark{background:radial-gradient(1200px 700p
   <div class="kicker"><i></i>Backup B10 · Figure 24 · <a class="bkback" href="#s19">← Backup index</a></div>
   <h1 class="bkt">How the agent plugs into CCL.</h1>
   <div class="abs bkfig"><img src="img/bk-fig24.png" alt="Figure 24, p. 143"></div>
-  <div class="foot"><span>Figure 24 · p. 143 · printed edition</span><span></span></div>
+  <div class="foot"><span>Figure 24 · p. 143 · printed edition · <a class="pdfl" href="https://longshoreforrest.github.io/phd/#p=143" target="_blank" rel="noopener">Thesis PDF · p. 143 ↗</a></span><span></span></div>
   <aside class="notes"><p>Figure 24, p. 143. Backup, not presented.</p></aside>
 </section>
 
@@ -943,7 +917,7 @@ html[data-style="terracotta"] .slide.dark{background:radial-gradient(1200px 700p
   <div class="kicker"><i></i>Backup B11 · Table 7 · <a class="bkback" href="#s19">← Backup index</a></div>
   <h1 class="bkt">Positioning recent LLM-agent approaches against the governance dimension this thesis targets.</h1>
   <div class="abs bkfig"><img src="img/bk-tab07.png" alt="Table 7, p. 63"></div>
-  <div class="foot"><span>Table 7 · p. 63 · printed edition</span><span></span></div>
+  <div class="foot"><span>Table 7 · p. 63 · printed edition · <a class="pdfl" href="https://longshoreforrest.github.io/phd/#p=63" target="_blank" rel="noopener">Thesis PDF · p. 63 ↗</a></span><span></span></div>
   <aside class="notes"><p>Table 7, p. 63. Backup, not presented.</p></aside>
 </section>
 
@@ -951,7 +925,7 @@ html[data-style="terracotta"] .slide.dark{background:radial-gradient(1200px 700p
   <div class="kicker"><i></i>Backup B12 · Figure 12 · <a class="bkback" href="#s19">← Backup index</a></div>
   <h1 class="bkt">The protocol state machine.</h1>
   <div class="abs bkfig"><img src="img/bk-fig12.png" alt="Figure 12, p. 79"></div>
-  <div class="foot"><span>Figure 12 · p. 79 · printed edition</span><span></span></div>
+  <div class="foot"><span>Figure 12 · p. 79 · printed edition · <a class="pdfl" href="https://longshoreforrest.github.io/phd/#p=79" target="_blank" rel="noopener">Thesis PDF · p. 79 ↗</a></span><span></span></div>
   <aside class="notes"><p>Figure 12, p. 79. Backup, not presented.</p></aside>
 </section>
 
@@ -959,7 +933,7 @@ html[data-style="terracotta"] .slide.dark{background:radial-gradient(1200px 700p
   <div class="kicker"><i></i>Backup B13 · Figure 16 · <a class="bkback" href="#s19">← Backup index</a></div>
   <h1 class="bkt">Recommendation accuracy (share of cases in which the removed fact is among the topN proposals) …</h1>
   <div class="abs bkfig"><img src="img/bk-fig16.png" alt="Figure 16, p. 93"></div>
-  <div class="foot"><span>Figure 16 · p. 93 · printed edition</span><span></span></div>
+  <div class="foot"><span>Figure 16 · p. 93 · printed edition · <a class="pdfl" href="https://longshoreforrest.github.io/phd/#p=93" target="_blank" rel="noopener">Thesis PDF · p. 93 ↗</a></span><span></span></div>
   <aside class="notes"><p>Figure 16, p. 93. Backup, not presented.</p></aside>
 </section>
 
@@ -981,8 +955,24 @@ html[data-style="terracotta"] .slide.dark{background:radial-gradient(1200px 700p
     </svg>
     <div class="leg"><span class="sw"></span>Dashed: proposed addition, not in the printed book · Definition 3.1.17, p. 71 · decision-making models are drawn in Fig. 2, p. 33</div>
   </div>
-  <div class="foot"><span>Figure 8 · p. 69 · printed edition + proposed box</span><span></span></div>
+  <div class="foot"><span>Figure 8 · p. 69 · printed edition + proposed box · <a class="pdfl" href="https://longshoreforrest.github.io/phd/#p=69" target="_blank" rel="noopener">Thesis PDF · p. 69 ↗</a></span><span></span></div>
   <aside class="notes"><p>Figure 8, p. 69, with one proposed box (D-0004). Not in the printed book. Backup, not presented.</p></aside>
+</section>
+
+<section class="slide bk" lang="en" id="s34" data-title="B15 · Table 23 · part 1/2">
+  <div class="kicker"><i></i>Backup B15 · Table 23 · part 1/2 · <a class="bkback" href="#s19">← Backup index</a></div>
+  <h1 class="bkt">Candidate's individual role per main artefact and its lead publication.</h1>
+  <div class="abs bkfig"><img src="img/bx-tab23-1.png" alt="Table 23, p. 171"></div>
+  <div class="foot"><span>Table 23 (part 1/2) · p. 171 · printed edition · <a class="pdfl" href="https://longshoreforrest.github.io/phd/#p=171" target="_blank" rel="noopener">Thesis PDF · p. 171 ↗</a></span><span></span></div>
+  <aside class="notes"><p>Table 23, p. 171 · part 1/2. Backup, not presented.</p></aside>
+</section>
+
+<section class="slide bk" lang="en" id="s35" data-title="B16 · Table 23 · part 2/2">
+  <div class="kicker"><i></i>Backup B16 · Table 23 · part 2/2 · <a class="bkback" href="#s19">← Backup index</a></div>
+  <h1 class="bkt">Candidate's individual role per main artefact and its lead publication.</h1>
+  <div class="abs bkfig"><img src="img/bx-tab23-2.png" alt="Table 23, p. 171"></div>
+  <div class="foot"><span>Table 23 (part 2/2) · p. 171 · printed edition · <a class="pdfl" href="https://longshoreforrest.github.io/phd/#p=171" target="_blank" rel="noopener">Thesis PDF · p. 171 ↗</a></span><span></span></div>
+  <aside class="notes"><p>Table 23, p. 171 · part 2/2. Backup, not presented.</p></aside>
 </section>
 
 
@@ -990,8 +980,8 @@ html[data-style="terracotta"] .slide.dark{background:radial-gradient(1200px 700p
 <!-- ═════════ 0 · KANSI ═════════ -->
 <section class="slide dark" lang="fi" id="s0" data-title="Kansi">
   <div class="kicker"><i style="background:#7fe0cc"></i>Lectio praecursoria · Aalto-yliopisto · 9.12.2026</div>
-  <div class="abs ttl a" style="--d:.1s">Emergence of <span>Intelligent Software Agents</span></div>
-  <div class="abs sub a" style="--d:.3s">Älykkäiden ohjelmistoagenttien synty: semanttisesta päättelystä todellisten aineistojen kautta kohti yleistä tekoälyä</div>
+  <div class="abs ttl a" style="--d:.1s">Älykkäiden ohjelmistoagenttien <span>kehkeytyminen</span></div>
+  <div class="abs sub a" style="--d:.3s">Semanttisesta päättelystä todellisten aineistojen kautta kohti yleiskäyttöistä tekoälyä<small style="display:block;margin-top:10px;font:400 13px/1.4 var(--sans);opacity:.7">Alkuperäinen nimi: Emergence of Intelligent Software Agents: From Semantic Reasoning via Real-World Datasets towards General Artificial Intelligence</small></div>
   <div class="abs who a" style="--d:.5s">Tapio Pitkäranta
     <small>Kustos: prof. Petri Vuorimaa · Vastaväittäjä: prof. Paolo Giorgini, Trenton yliopisto</small></div>
   <svg class="abs art" viewBox="0 0 520 420" aria-hidden="true">
@@ -1035,6 +1025,7 @@ html[data-style="terracotta"] .slide.dark{background:radial-gradient(1200px 700p
   </div>
   <div class="abs a quote" style="--d:.8s;left:72px;top:500px;width:1136px">”Minua eivät yllättäneet kuvat. <b>Minua yllätti ymmärrys.</b>”</div>
   <div class="abs a" style="--d:1s;left:72px;top:566px;width:1136px;font:400 17px/1.5 var(--sans);color:var(--ink2)">Yllätys ei ollut vain minun: Transformer yllätti koko alan, ja yllätykset ovat jatkuneet ChatGPT:n jälkeen. <span class="pg">s. 19</span></div>
+  <div class="abs a" style="--d:1.2s;left:72px;top:612px;width:1136px;font:400 14px/1.45 var(--sans);color:var(--ink2)"><b>Ihminen komennossa:</b> nelivuotiaalla on selkeä visio siitä, millainen lopputuloksen pitää olla; hän vaatii paljon ja tarkistaa huolellisesti.<br><b>Ihmisen valvonta:</b> en vielä luottanut tekoälyyn, joten istuin vieressä valmiina puuttumaan.</div>
   <div class="foot"><span>Pitkäranta · Lectio praecursoria</span><span>1</span></div>
   <aside class="notes"><p>Vuonna 2023 aloimme tehdä iltasatuja tekoälyn kanssa: perheeni nelivuotias puhui puhelimelle suomea. <span class="cue">[tauko]</span></p><p>Lapsella oli idea tarinaan. Puhelimen tekoäly otti puhutun idean ja teki siitä kuvia ja iltasadun. Sitten puhelin luki tarinan ääneen. Lapsi ei osannut lukea. Lapsi ei osannut kirjoittaa. Ja silti lapsi ja kone ymmärsivät toisiaan. Lapsi oli komennossa, ja vaativa: pitkiä pyyntöjä prinsessoista ja mekkojen väreistä, ja yksi virhe tarkoitti uutta kuvaa. En vielä luottanut tekoälyyn, joten istuin vieressä valvomassa, valmiina puuttumaan.</p><p>Minua eivät yllättäneet kuvat. Minua yllätti ymmärrys. <span class="cue">[tauko]</span></p><p>Olen työskennellyt tekoälyn parissa yli kaksikymmentä vuotta, ja halusin selvittää tarkasti, mistä tuo yllätys tuli. Yllätys ei ollut vain minun. Transformer, nykyisten kielimallien arkkitehtuuri, yllätti koko alan, ja yllätykset ovat jatkuneet ChatGPT:n julkaisun jälkeen.</p></aside>
 </section>
@@ -1043,7 +1034,7 @@ html[data-style="terracotta"] .slide.dark{background:radial-gradient(1200px 700p
 <section class="slide kh" lang="fi" id="s2" data-title="Kaksi kysymystä">
   <div class="kicker"><i></i>Osa 1 · tämän esitelmän kaksi kysymystä</div>
   <h1 class="a">Tutkimuskäsitteistä <em>arkisiksi sovelluksiksi</em></h1>
-  <div class="abs a tq" style="--d:.15s"><small>Väitöskirjani · 2001–2025 · kolme vaihetta</small><i>Emergence of Intelligent Software Agents: From Semantic Reasoning via Real-World Datasets towards General Artificial Intelligence</i></div>
+  <div class="abs a tq" style="--d:.15s"><small>Väitöskirjani · 2001–2025 · kolme vaihetta</small><i>Älykkäiden ohjelmistoagenttien kehkeytyminen: semanttisesta päättelystä todellisten aineistojen kautta kohti yleiskäyttöistä tekoälyä</i></div>
   <div class="abs tqp"><div class="a" style="--d:0.35s;border-left-color:var(--p1)">Vaihe I · yhteiset sanastot ja protokollat</div><div class="a" style="--d:0.50s;border-left-color:var(--p2)">Vaihe II · tilastot todellisesta datasta</div><div class="a" style="--d:0.65s;border-left-color:var(--p3)">Vaihe III · suuret kielimallit</div></div>
   <div class="abs qs qs2">
     <div class="a" style="--d:.9s"><small>Kysymys 1</small>Miksi ohjelmistoagenteista on tullut hyödyllisiä vasta nyt?</div>
@@ -1114,7 +1105,7 @@ html[data-style="terracotta"] .slide.dark{background:radial-gradient(1200px 700p
     <div class="cs a" style="--d:1.2s"><b>Hallittava toimijuus</b><span>agenttien toiminta, joka on yhteentoimivaa, auditoitavaa ja ihmisen komennossa</span></div>
   </div>
   <div class="foot"><span>Punainen lanka s. 23 · hiekkalaatikkoraja s. 40 · riippuvuusketju s. 163</span><span>12</span></div>
-  <aside class="notes"><p>Ennen kuin käyn vaiheet läpi yksi kerrallaan, tässä on tämän esitelmän kartta. <span class="cue">[tauko]</span></p><p>Ensimmäisessä vaiheessa vuodesta 2001 tekoäly oli kapeaa ja käsin rakennettua: ihmiset kirjoittivat ontologiat ja säännöt. Ne osasivat koordinoida palveluja, mutta eivät oppineet datasta eivätkä skaalanneet ontologioitaan. Se johti käänteeseen kohti oppimista. Toisessa vaiheessa vuodesta 2007 tekoäly oli yhä kapeaa, mutta se oppi todellisesta sairaaladatasta. Nämä agentit osasivat oppia, mutta eivät osanneet selittää itseään eivätkä pitää ihmisasiantuntijoita johdossa laajassa mittakaavassa. Se pohjustaa kolmannen vaiheen vuodesta 2023: yleiskäyttöiset suuret kielimallit, jotka päättelevät auditoitavien, ihmisten hallitsemien arkkitehtuurien sisällä, yhä konseptitodistuksena hiekkalaatikossa.</p><p><span class="cue">[hitaasti]</span> Kaiken alla kulkee yksi vakio: hallittava toimijuus. Nyt vaihe kerrallaan.</p></aside>
+  <aside class="notes"><p>Ennen kuin käyn vaiheet läpi yksi kerrallaan, tässä on tämän esitelmän kartta. <span class="cue">[tauko]</span></p><p>Ensimmäisessä vaiheessa vuodesta 2001 tekoäly oli kapeaa ja käsin rakennettua: ihmiset kirjoittivat ontologiat ja säännöt. Ne osasivat koordinoida palveluja, mutta eivät oppineet datasta eivätkä skaalanneet ontologioitaan. Se johti käänteeseen kohti oppimista. Toisessa vaiheessa vuodesta 2007 tekoäly oli yhä kapeaa, mutta se oppi todellisesta sairaaladatasta. Nämä agentit osasivat oppia, mutta eivät osanneet selittää itseään eivätkä pitää ihmisasiantuntijoita johdossa laajassa mittakaavassa. Se pohjustaa kolmannen vaiheen vuodesta 2023: yleiskäyttöiset suuret kielimallit, jotka päättelevät auditoitavien, ihmisten hallitsemien arkkitehtuurien sisällä, yhä konseptitodistuksena hiekkalaatikossa.</p><p><span class="cue">[hitaasti]</span> Kaiken alla kulkee yksi vakio. Se ei ole teknologia, joka muuttui täysin. Agentit olivat hyödyllinen ajatus koko ajan, siksi syntyi vaatimus hallittavasta toimijuudesta. Nyt vaihe kerrallaan.</p></aside>
 </section>
 
 <!-- ═════════ 4 · VAIHE I: KOLME JÄRJESTELMÄÄ ═════════ -->
@@ -1372,38 +1363,6 @@ html[data-style="terracotta"] .slide.dark{background:radial-gradient(1200px 700p
   <aside class="notes"><p>Kolmanneksi laajuus. HADA, Human-AI Agent Decision Alignment -arkkitehtuuri, demonstroitiin pankin hiekkalaatikossa lainapäätöksiä tekevän luottopisteytysmallin ympärillä. Lainapäätös on hyvä testi, koska se vetää moneen suuntaan yhtä aikaa: riski, säädösten noudattaminen, etiikka, asiakasarvo ja tehokkuus. Agentit edustavat rooleja: asiakaslaina-agentti, datatieteilijä, liiketoimintajohtaja, etiikkavastaava ja auditointivastaava, ja ohjaaja-agentti reitittää pyynnöt niiden välillä. Vastuumatriisi kertoo, kuka on vastuussa ja kuka tilivelvollinen kustakin päätöksestä. Kun herää kysymys, esimerkiksi kuuluvatko postinumeropiirteet luottomalliin, se nostetaan esiin, reititetään tilivelvollisille rooleille ja ratkaistaan auditoidusti. Suunnittelun lähtökohta on, etteivät tekoälyjärjestelmät voi kantaa vastuuta, joten jokaisen päätöksen pitää olla jäljitettävissä ihmiseen. Kuudesta suunnittelutavoitteesta HADA saavutti neljä täysin ja kaksi osittain, hiekkalaatikossa eikä tuotannossa. Osittaiset olivat sidosryhmien linjaus eri aikajänteillä sekä skaalautuvuus lähes reaaliaikaisella päivittymisellä.</p><p class="cue">Jos aika loppuu: roolilista pois (−35 sanaa).</p></aside>
 </section>
 
-<!-- ═════════ 12 · PUNAINEN LANKA ═════════ -->
-<section class="slide" lang="fi" id="s13" data-title="Yksi lanka kolmen aikakauden läpi">
-  <div class="kicker"><i></i>Osa 5 · takaisin karttaan</div>
-  <h1 class="a">Jokainen vaihe perii sen, mitä edellinen <em>ei ratkaissut</em></h1>
-  <div class="abs mx">
-    <div></div>
-    <div class="c hd c1 a" style="--d:.1s"><div class="ph">Vaihe I · 2001–2006</div><div class="w">Merkitys</div></div>
-    <div class="c hd c2 a" style="--d:.35s"><div class="ph">Vaihe II · 2007–2013</div><div class="w">Data</div></div>
-    <div class="c hd c3 a" style="--d:.6s"><div class="ph">Vaihe III · 2023–2025</div><div class="w">Kieli</div></div>
-    <div class="rl"><b>Tekoälyn perusta</b>vaihtuu kokonaan</div>
-    <div class="c sb c1 a" style="--d:.15s">Symbolinen tekoäly ja semanttisen webin ontologiat<small>Semanttisen webin agentit</small><span class="arc">kapea · käsin rakennettu</span></div>
-    <div class="c sb c2 a" style="--d:.4s">Koneoppiminen ja tiedonhaku<small>ML-agentit sairaaladatalla</small><span class="arc">kapea · oppiva</span></div>
-    <div class="c sb c3 a" style="--d:.65s">Suuret kielimallit<small>Hallitut kielimalliagentit</small><span class="arc">yleiskäyttöinen · oppiva</span></div>
-    <div class="rl"><b>Agentit osasivat</b></div>
-    <div class="c cd a" style="--d:.2s"><i>✓</i>koordinoida palveluja</div>
-    <div class="c cd a" style="--d:.45s"><i>✓</i>oppia datasta</div>
-    <div class="c cd a" style="--d:.7s"><i>✓</i>päätellä kielellä auditoitavien, ihmisten hallitsemien arkkitehtuurien sisällä</div>
-    <div class="rl"><b>Rajoite</b>pakottaa seuraavaan vaiheeseen</div>
-    <div class="c lm ar a" style="--d:.25s"><i>✗</i>eivät oppineet datasta eivätkä skaalanneet ontologioitaan<em>johtaa käänteeseen kohti oppimista →</em></div>
-    <div class="c lm ar a" style="--d:.5s"><i>✗</i>eivät osanneet selittää itseään eivätkä pitää asiantuntijoita johdossa laajassa mittakaavassa<em>kapeasta yleiskäyttöiseen: pohjustaa hallitut agentit →</em></div>
-    <div class="c lm op a" style="--d:.75s"><i>?</i>yhä avoin: konseptitodistus hiekkalaatikko&shy;ympäristöissä, ei tuotantojärjestelmissä</div>
-    <div class="rl"><b>Teknologia</b>aikakauden</div>
-    <div class="c tc a" style="--d:.3s"><b>Jarruina</b> kypsymättömät työkalut, hajanaiset standardit ja rajalliset laitteet</div>
-    <div class="c br a" style="--d:.55s">silloin, nyt</div>
-    <div class="c tc a" style="--d:.8s"><b>Vapauttajina</b> perustamallit, verkkoyhteydet ja hyperskaalan infrastruktuuri</div>
-    <div class="rl csl a" style="--d:1.1s"><b>Vakio</b>25 vuoden ajan</div>
-    <div class="cs a" style="--d:1.2s"><b>Hallittava toimijuus</b><span>agenttien toiminta, joka on yhteentoimivaa, auditoitavaa ja ihmisen komennossa</span></div>
-  </div>
-  <div class="foot"><span>Punainen lanka s. 23 · riippuvuusketju ja rajaukset ss. 40, 163</span><span>12</span></div>
-  <aside class="notes"><p>Palaan karttaan. <span class="cue">[tauko]</span></p><p><span class="cue">[hitaasti]</span> Vakio kahdenkymmenenviiden vuoden ajan ei ole teknologia, joka muuttui täysin. Se on vaatimus: agenttien toiminnan pitää olla yhteentoimivaa, auditoitavaa ja linjassa ihmisen komennon kanssa, mitä kutsun hallittavan toimijuuden punaiseksi langaksi.</p></aside>
-</section>
-
 <!-- ═════════ 13 · UUTTA / EN VÄITÄ ═════════ -->
 <section class="slide" lang="fi" id="s14" data-title="Mitä on uutta, mitä en väitä">
   <div class="kicker"><i></i>Osa 5 · kontribuutio ja sen rajat</div>
@@ -1505,7 +1464,7 @@ html[data-style="terracotta"] .slide.dark{background:radial-gradient(1200px 700p
 <section class="slide dark" lang="fi" id="s18" data-title="Loppusanat">
   <div class="kicker"><i style="background:#7fe0cc"></i>Loppusanat</div>
   <div class="abs a" style="--d:.2s;left:72px;top:200px;width:1000px;font:600 46px/1.2 var(--serif);color:#fff">Professori Paolo Giorgini,<br><span style="color:#7fe0cc">puheenvuoro on teidän.</span></div>
-  <div class="abs a" style="--d:.5s;left:72px;top:380px;width:900px;font:400 20px/1.5 var(--sans);color:#c3c9d8">Älykkäiden ohjelmistoagenttien synty · 2001–2025 · kolme vaihetta, yksi punainen lanka: agenttien toiminta, joka on yhteentoimivaa, auditoitavaa ja ihmisen komennossa.</div>
+  <div class="abs a" style="--d:.5s;left:72px;top:380px;width:900px;font:400 20px/1.5 var(--sans);color:#c3c9d8">Älykkäiden ohjelmistoagenttien kehkeytyminen · 2001–2025 · kolme vaihetta, yksi punainen lanka: agenttien toiminta, joka on yhteentoimivaa, auditoitavaa ja ihmisen komennossa.</div>
   <div class="abs a" style="--d:.7s;left:72px;top:500px;display:flex;gap:18px">
     <span class="tag" style="background:#1f6f8b;color:#fff">merkitys</span><span class="tag" style="background:#b86e0b;color:#fff">data</span><span class="tag" style="background:#6a63e0;color:#fff">kieli</span><span class="tag" style="background:#0d7a6b;color:#fff">hallinta</span></div>
   <div class="foot"><span>Tapio Pitkäranta · Aalto-yliopiston perustieteiden korkeakoulu · 9.12.2026</span><span>17</span></div>
@@ -1517,8 +1476,8 @@ html[data-style="terracotta"] .slide.dark{background:radial-gradient(1200px 700p
   <div class="kicker"><i style="background:#7fe0cc"></i>Varadiat</div>
   <div class="abs" style="left:72px;top:96px;font:600 46px/1.1 var(--serif);color:#fff">Varadiat</div>
   <div class="abs" style="left:72px;top:160px;width:1136px;font:400 17px/1.4 var(--sans);color:#c3c9d8">Pikaviite painetusta kirjasta: taulukot ja kuvat sellaisinaan. Ei osa esitelmää.</div>
-  <ol class="abs bkidx"><li><a href="#s20"><b>B1</b><span>Tutkimuskysymykset → artefaktit, näyttö (I.1–II.1)</span><em>Taulukko 4 · s. 42 · 20</em></a></li><li><a href="#s21"><b>B2</b><span>Tutkimuskysymykset → artefaktit, näyttö (III.1–III.3)</span><em>Taulukko 4 · s. 42 · 21</em></a></li><li><a href="#s22"><b>B3</b><span>Pääartefaktit (vaiheet I–II)</span><em>Taulukko 5 · s. 43 · 22</em></a></li><li><a href="#s23"><b>B4</b><span>Pääartefaktit (vaihe III)</span><em>Taulukko 5 · s. 43 · 23</em></a></li><li><a href="#s24"><b>B5</b><span>Tulokset ja näyttö (I–II)</span><em>Taulukko 21 · s. 147 · 24</em></a></li><li><a href="#s25"><b>B6</b><span>Tulokset ja näyttö (III)</span><em>Taulukko 21 · s. 147 · 25</em></a></li><li><a href="#s26"><b>B7</b><span>Vaihe III yhdellä silmäyksellä</span><em>Kuva 2 · s. 33 · 26</em></a></li><li><a href="#s27"><b>B8</b><span>HADA: strategiaprosessin pohjapiirros</span><em>Kuva 18 · s. 97 · 27</em></a></li><li><a href="#s28"><b>B9</b><span>HADA-arkkitehtuuri</span><em>Kuva 19 · s. 101 · 28</em></a></li><li><a href="#s29"><b>B10</b><span>CCL ja NordDRG Forum</span><em>Kuva 24 · s. 143 · 29</em></a></li><li><a href="#s30"><b>B11</b><span>Vertailu: ReAct, AutoGen, MetaGPT, Tropos</span><em>Taulukko 7 · s. 63 · 30</em></a></li><li><a href="#s31"><b>B12</b><span>Vaihe I: protokollan tilakone</span><em>Kuva 12 · s. 79 · 31</em></a></li><li><a href="#s32"><b>B13</b><span>Vaihe II: suositustarkkuus</span><em>Kuva 16 · s. 93 · 32</em></a></li><li><a href="#s33"><b>B14</b><span>Kuva 8 + päätöksentekomalli (ehdotus, ei kirjassa)</span><em>Kuva 8 · s. 69 · 33</em></a></li></ol>
-  <div class="foot"><span>Tapio Pitkäranta · 9.12.2026</span><span></span></div>
+  <ol class="abs bkidx"><li><a href="#s20"><b>B1</b><span>Tutkimuskysymykset → artefaktit, näyttö (I.1–II.1)</span><em>Taulukko 4 · s. 42 · 20</em></a></li><li><a href="#s21"><b>B2</b><span>Tutkimuskysymykset → artefaktit, näyttö (III.1–III.3)</span><em>Taulukko 4 · s. 42 · 21</em></a></li><li><a href="#s22"><b>B3</b><span>Pääartefaktit (vaiheet I–II)</span><em>Taulukko 5 · s. 43 · 22</em></a></li><li><a href="#s23"><b>B4</b><span>Pääartefaktit (vaihe III)</span><em>Taulukko 5 · s. 43 · 23</em></a></li><li><a href="#s24"><b>B5</b><span>Tulokset ja näyttö (I–II)</span><em>Taulukko 21 · s. 147 · 24</em></a></li><li><a href="#s25"><b>B6</b><span>Tulokset ja näyttö (III)</span><em>Taulukko 21 · s. 147 · 25</em></a></li><li><a href="#s26"><b>B7</b><span>Vaihe III yhdellä silmäyksellä</span><em>Kuva 2 · s. 33 · 26</em></a></li><li><a href="#s27"><b>B8</b><span>HADA: strategiaprosessin pohjapiirros</span><em>Kuva 18 · s. 97 · 27</em></a></li><li><a href="#s28"><b>B9</b><span>HADA-arkkitehtuuri</span><em>Kuva 19 · s. 101 · 28</em></a></li><li><a href="#s29"><b>B10</b><span>CCL ja NordDRG Forum</span><em>Kuva 24 · s. 143 · 29</em></a></li><li><a href="#s30"><b>B11</b><span>Vertailu: ReAct, AutoGen, MetaGPT, Tropos</span><em>Taulukko 7 · s. 63 · 30</em></a></li><li><a href="#s31"><b>B12</b><span>Vaihe I: protokollan tilakone</span><em>Kuva 12 · s. 79 · 31</em></a></li><li><a href="#s32"><b>B13</b><span>Vaihe II: suositustarkkuus</span><em>Kuva 16 · s. 93 · 32</em></a></li><li><a href="#s33"><b>B14</b><span>Kuva 8 + päätöksentekomalli (ehdotus, ei kirjassa)</span><em>Kuva 8 · s. 69 · 33</em></a></li><li><a href="#s34"><b>B15</b><span>Väittelijän oma rooli artefakteittain (A1–A3)</span><em>Taulukko 23 · s. 171 · 34</em></a></li><li><a href="#s35"><b>B16</b><span>Väittelijän oma rooli artefakteittain (A4–A7)</span><em>Taulukko 23 · s. 171 · 35</em></a></li></ol>
+  <div class="foot"><span>Tapio Pitkäranta · 9.12.2026 · <a class="pdfl" href="https://longshoreforrest.github.io/phd/" target="_blank" rel="noopener">Väitöskirja PDF ↗</a></span><span></span></div>
   <aside class="notes"><p>Varadiat: ei esitetä. Hyppää hakemistosta tai osoitteella #sN.</p></aside>
 </section>
 
@@ -1526,7 +1485,7 @@ html[data-style="terracotta"] .slide.dark{background:radial-gradient(1200px 700p
   <div class="kicker"><i></i>Varadiat B1 · Taulukko 4 · osa 1/2 · <a class="bkback" href="#s19">← Varadiojen hakemisto</a></div>
   <h1 class="bkt">Tutkimuskysymykset, niihin vastaavat artefaktit, arvioinnin tulos ja näytön taso sekä julkaisut</h1>
   <div class="abs bkfig"><img src="img/bk-tab04-1.png" alt="Taulukko 4, s. 42"></div>
-  <div class="foot"><span>Table 4 (osa 1/2) · s. 42 · printed edition</span><span></span></div>
+  <div class="foot"><span>Table 4 (osa 1/2) · s. 42 · printed edition · <a class="pdfl" href="https://longshoreforrest.github.io/phd/#p=42" target="_blank" rel="noopener">Väitöskirja PDF · s. 42 ↗</a></span><span></span></div>
   <aside class="notes"><p>Table 4, s. 42 · osa 1/2. Varadia, ei esitetä.</p></aside>
 </section>
 
@@ -1534,7 +1493,7 @@ html[data-style="terracotta"] .slide.dark{background:radial-gradient(1200px 700p
   <div class="kicker"><i></i>Varadiat B2 · Taulukko 4 · osa 2/2 · <a class="bkback" href="#s19">← Varadiojen hakemisto</a></div>
   <h1 class="bkt">Tutkimuskysymykset, niihin vastaavat artefaktit, arvioinnin tulos ja näytön taso sekä julkaisut</h1>
   <div class="abs bkfig"><img src="img/bk-tab04-2.png" alt="Taulukko 4, s. 42"></div>
-  <div class="foot"><span>Table 4 (osa 2/2) · s. 42 · printed edition</span><span></span></div>
+  <div class="foot"><span>Table 4 (osa 2/2) · s. 42 · printed edition · <a class="pdfl" href="https://longshoreforrest.github.io/phd/#p=42" target="_blank" rel="noopener">Väitöskirja PDF · s. 42 ↗</a></span><span></span></div>
   <aside class="notes"><p>Table 4, s. 42 · osa 2/2. Varadia, ei esitetä.</p></aside>
 </section>
 
@@ -1542,7 +1501,7 @@ html[data-style="terracotta"] .slide.dark{background:radial-gradient(1200px 700p
   <div class="kicker"><i></i>Varadiat B3 · Taulukko 5 · osa 1/2 · <a class="bkback" href="#s19">← Varadiojen hakemisto</a></div>
   <h1 class="bkt">Kolmen tutkimusvaiheen pääartefaktit</h1>
   <div class="abs bkfig"><img src="img/bk-tab05-1.png" alt="Taulukko 5, s. 43"></div>
-  <div class="foot"><span>Table 5 (osa 1/2) · s. 43 · printed edition</span><span></span></div>
+  <div class="foot"><span>Table 5 (osa 1/2) · s. 43 · printed edition · <a class="pdfl" href="https://longshoreforrest.github.io/phd/#p=43" target="_blank" rel="noopener">Väitöskirja PDF · s. 43 ↗</a></span><span></span></div>
   <aside class="notes"><p>Table 5, s. 43 · osa 1/2. Varadia, ei esitetä.</p></aside>
 </section>
 
@@ -1550,7 +1509,7 @@ html[data-style="terracotta"] .slide.dark{background:radial-gradient(1200px 700p
   <div class="kicker"><i></i>Varadiat B4 · Taulukko 5 · osa 2/2 · <a class="bkback" href="#s19">← Varadiojen hakemisto</a></div>
   <h1 class="bkt">Kolmen tutkimusvaiheen pääartefaktit</h1>
   <div class="abs bkfig"><img src="img/bk-tab05-2.png" alt="Taulukko 5, s. 43"></div>
-  <div class="foot"><span>Table 5 (osa 2/2) · s. 43 · printed edition</span><span></span></div>
+  <div class="foot"><span>Table 5 (osa 2/2) · s. 43 · printed edition · <a class="pdfl" href="https://longshoreforrest.github.io/phd/#p=43" target="_blank" rel="noopener">Väitöskirja PDF · s. 43 ↗</a></span><span></span></div>
   <aside class="notes"><p>Table 5, s. 43 · osa 2/2. Varadia, ei esitetä.</p></aside>
 </section>
 
@@ -1558,7 +1517,7 @@ html[data-style="terracotta"] .slide.dark{background:radial-gradient(1200px 700p
   <div class="kicker"><i></i>Varadiat B5 · Taulukko 21 · osa 1/2 · <a class="bkback" href="#s19">← Varadiojen hakemisto</a></div>
   <h1 class="bkt">Tulosten ja näytön koonti kolmen vaiheen yli</h1>
   <div class="abs bkfig"><img src="img/bk-tab21-1.png" alt="Taulukko 21, s. 147"></div>
-  <div class="foot"><span>Table 21 (osa 1/2) · s. 147 · printed edition</span><span></span></div>
+  <div class="foot"><span>Table 21 (osa 1/2) · s. 147 · printed edition · <a class="pdfl" href="https://longshoreforrest.github.io/phd/#p=147" target="_blank" rel="noopener">Väitöskirja PDF · s. 147 ↗</a></span><span></span></div>
   <aside class="notes"><p>Table 21, s. 147 · osa 1/2. Varadia, ei esitetä.</p></aside>
 </section>
 
@@ -1566,7 +1525,7 @@ html[data-style="terracotta"] .slide.dark{background:radial-gradient(1200px 700p
   <div class="kicker"><i></i>Varadiat B6 · Taulukko 21 · osa 2/2 · <a class="bkback" href="#s19">← Varadiojen hakemisto</a></div>
   <h1 class="bkt">Tulosten ja näytön koonti kolmen vaiheen yli</h1>
   <div class="abs bkfig"><img src="img/bk-tab21-2.png" alt="Taulukko 21, s. 147"></div>
-  <div class="foot"><span>Table 21 (osa 2/2) · s. 147 · printed edition</span><span></span></div>
+  <div class="foot"><span>Table 21 (osa 2/2) · s. 147 · printed edition · <a class="pdfl" href="https://longshoreforrest.github.io/phd/#p=147" target="_blank" rel="noopener">Väitöskirja PDF · s. 147 ↗</a></span><span></span></div>
   <aside class="notes"><p>Table 21, s. 147 · osa 2/2. Varadia, ei esitetä.</p></aside>
 </section>
 
@@ -1574,7 +1533,7 @@ html[data-style="terracotta"] .slide.dark{background:radial-gradient(1200px 700p
   <div class="kicker"><i></i>Varadiat B7 · Kuva 2 · <a class="bkback" href="#s19">← Varadiojen hakemisto</a></div>
   <h1 class="bkt">Vaihe III yhdellä silmäyksellä: hallittava toimijuus päätöksentekomallien yllä</h1>
   <div class="abs bkfig"><img src="img/bk-fig02.png" alt="Kuva 2, s. 33"></div>
-  <div class="foot"><span>Figure 2 · s. 33 · printed edition</span><span></span></div>
+  <div class="foot"><span>Figure 2 · s. 33 · printed edition · <a class="pdfl" href="https://longshoreforrest.github.io/phd/#p=33" target="_blank" rel="noopener">Väitöskirja PDF · s. 33 ↗</a></span><span></span></div>
   <aside class="notes"><p>Figure 2, s. 33. Varadia, ei esitetä.</p></aside>
 </section>
 
@@ -1582,7 +1541,7 @@ html[data-style="terracotta"] .slide.dark{background:radial-gradient(1200px 700p
   <div class="kicker"><i></i>Varadiat B8 · Kuva 18 · <a class="bkback" href="#s19">← Varadiojen hakemisto</a></div>
   <h1 class="bkt">HADA: pankin strategiaprosessi – aikahorisontit ja sidosryhmät</h1>
   <div class="abs bkfig"><img src="img/bk-fig18.png" alt="Kuva 18, s. 97"></div>
-  <div class="foot"><span>Figure 18 · s. 97 · printed edition</span><span></span></div>
+  <div class="foot"><span>Figure 18 · s. 97 · printed edition · <a class="pdfl" href="https://longshoreforrest.github.io/phd/#p=97" target="_blank" rel="noopener">Väitöskirja PDF · s. 97 ↗</a></span><span></span></div>
   <aside class="notes"><p>Figure 18, s. 97. Varadia, ei esitetä.</p></aside>
 </section>
 
@@ -1590,7 +1549,7 @@ html[data-style="terracotta"] .slide.dark{background:radial-gradient(1200px 700p
   <div class="kicker"><i></i>Varadiat B9 · Kuva 19 · <a class="bkback" href="#s19">← Varadiojen hakemisto</a></div>
   <h1 class="bkt">HADA:n korkean tason arkkitehtuuri</h1>
   <div class="abs bkfig"><img src="img/bk-fig19.png" alt="Kuva 19, s. 101"></div>
-  <div class="foot"><span>Figure 19 · s. 101 · printed edition</span><span></span></div>
+  <div class="foot"><span>Figure 19 · s. 101 · printed edition · <a class="pdfl" href="https://longshoreforrest.github.io/phd/#p=101" target="_blank" rel="noopener">Väitöskirja PDF · s. 101 ↗</a></span><span></span></div>
   <aside class="notes"><p>Figure 19, s. 101. Varadia, ei esitetä.</p></aside>
 </section>
 
@@ -1598,7 +1557,7 @@ html[data-style="terracotta"] .slide.dark{background:radial-gradient(1200px 700p
   <div class="kicker"><i></i>Varadiat B10 · Kuva 24 · <a class="bkback" href="#s19">← Varadiojen hakemisto</a></div>
   <h1 class="bkt">Miten agentti kytkeytyy CCL:ään (NordDRG Forum mukana)</h1>
   <div class="abs bkfig"><img src="img/bk-fig24.png" alt="Kuva 24, s. 143"></div>
-  <div class="foot"><span>Figure 24 · s. 143 · printed edition</span><span></span></div>
+  <div class="foot"><span>Figure 24 · s. 143 · printed edition · <a class="pdfl" href="https://longshoreforrest.github.io/phd/#p=143" target="_blank" rel="noopener">Väitöskirja PDF · s. 143 ↗</a></span><span></span></div>
   <aside class="notes"><p>Figure 24, s. 143. Varadia, ei esitetä.</p></aside>
 </section>
 
@@ -1606,7 +1565,7 @@ html[data-style="terracotta"] .slide.dark{background:radial-gradient(1200px 700p
   <div class="kicker"><i></i>Varadiat B11 · Taulukko 7 · <a class="bkback" href="#s19">← Varadiojen hakemisto</a></div>
   <h1 class="bkt">LLM-agenttien lähestymistavat hallintaulottuvuutta vasten</h1>
   <div class="abs bkfig"><img src="img/bk-tab07.png" alt="Taulukko 7, s. 63"></div>
-  <div class="foot"><span>Table 7 · s. 63 · printed edition</span><span></span></div>
+  <div class="foot"><span>Table 7 · s. 63 · printed edition · <a class="pdfl" href="https://longshoreforrest.github.io/phd/#p=63" target="_blank" rel="noopener">Väitöskirja PDF · s. 63 ↗</a></span><span></span></div>
   <aside class="notes"><p>Table 7, s. 63. Varadia, ei esitetä.</p></aside>
 </section>
 
@@ -1614,7 +1573,7 @@ html[data-style="terracotta"] .slide.dark{background:radial-gradient(1200px 700p
   <div class="kicker"><i></i>Varadiat B12 · Kuva 12 · <a class="bkback" href="#s19">← Varadiojen hakemisto</a></div>
   <h1 class="bkt">Vaihe I: protokollan tilakone</h1>
   <div class="abs bkfig"><img src="img/bk-fig12.png" alt="Kuva 12, s. 79"></div>
-  <div class="foot"><span>Figure 12 · s. 79 · printed edition</span><span></span></div>
+  <div class="foot"><span>Figure 12 · s. 79 · printed edition · <a class="pdfl" href="https://longshoreforrest.github.io/phd/#p=79" target="_blank" rel="noopener">Väitöskirja PDF · s. 79 ↗</a></span><span></span></div>
   <aside class="notes"><p>Figure 12, s. 79. Varadia, ei esitetä.</p></aside>
 </section>
 
@@ -1622,7 +1581,7 @@ html[data-style="terracotta"] .slide.dark{background:radial-gradient(1200px 700p
   <div class="kicker"><i></i>Varadiat B13 · Kuva 16 · <a class="bkback" href="#s19">← Varadiojen hakemisto</a></div>
   <h1 class="bkt">Vaihe II: suositustarkkuus (SHOULD- ja MUST-hakustrategiat)</h1>
   <div class="abs bkfig"><img src="img/bk-fig16.png" alt="Kuva 16, s. 93"></div>
-  <div class="foot"><span>Figure 16 · s. 93 · printed edition</span><span></span></div>
+  <div class="foot"><span>Figure 16 · s. 93 · printed edition · <a class="pdfl" href="https://longshoreforrest.github.io/phd/#p=93" target="_blank" rel="noopener">Väitöskirja PDF · s. 93 ↗</a></span><span></span></div>
   <aside class="notes"><p>Figure 16, s. 93. Varadia, ei esitetä.</p></aside>
 </section>
 
@@ -1644,8 +1603,24 @@ html[data-style="terracotta"] .slide.dark{background:radial-gradient(1200px 700p
     </svg>
     <div class="leg"><span class="sw"></span>Katkoviiva: ehdotettu lisäys, ei painetussa kirjassa · Määritelmä 3.1.17, s. 71 · päätöksentekomallit on piirretty kuvaan 2, s. 33</div>
   </div>
-  <div class="foot"><span>Kuva 8 · s. 69 · painettu painos + ehdotettu laatikko</span><span></span></div>
+  <div class="foot"><span>Kuva 8 · s. 69 · painettu painos + ehdotettu laatikko · <a class="pdfl" href="https://longshoreforrest.github.io/phd/#p=69" target="_blank" rel="noopener">Väitöskirja PDF · s. 69 ↗</a></span><span></span></div>
   <aside class="notes"><p>Kuva 8, s. 69, ja ehdotettu laatikko (D-0004). Ei painetussa kirjassa. Varadia, ei esitetä.</p></aside>
+</section>
+
+<section class="slide bk" lang="fi" id="s34" data-title="B15 · Taulukko 23 · osa 1/2">
+  <div class="kicker"><i></i>Varadia B15 · Taulukko 23 · osa 1/2 · <a class="bkback" href="#s19">← Varadiojen hakemisto</a></div>
+  <h1 class="bkt">Candidate's individual role per main artefact and its lead publication.</h1>
+  <div class="abs bkfig"><img src="img/bx-tab23-1.png" alt="Taulukko 23, s. 171"></div>
+  <div class="foot"><span>Taulukko 23 (osa 1/2) · s. 171 · painettu painos · <a class="pdfl" href="https://longshoreforrest.github.io/phd/#p=171" target="_blank" rel="noopener">Väitöskirja PDF · s. 171 ↗</a></span><span></span></div>
+  <aside class="notes"><p>Taulukko 23, s. 171 · osa 1/2. Varadia, ei esitetä.</p></aside>
+</section>
+
+<section class="slide bk" lang="fi" id="s35" data-title="B16 · Taulukko 23 · osa 2/2">
+  <div class="kicker"><i></i>Varadia B16 · Taulukko 23 · osa 2/2 · <a class="bkback" href="#s19">← Varadiojen hakemisto</a></div>
+  <h1 class="bkt">Candidate's individual role per main artefact and its lead publication.</h1>
+  <div class="abs bkfig"><img src="img/bx-tab23-2.png" alt="Taulukko 23, s. 171"></div>
+  <div class="foot"><span>Taulukko 23 (osa 2/2) · s. 171 · painettu painos · <a class="pdfl" href="https://longshoreforrest.github.io/phd/#p=171" target="_blank" rel="noopener">Väitöskirja PDF · s. 171 ↗</a></span><span></span></div>
+  <aside class="notes"><p>Taulukko 23, s. 171 · osa 2/2. Varadia, ei esitetä.</p></aside>
 </section>
 
 </div>
@@ -1704,7 +1679,8 @@ html[data-style="terracotta"] .slide.dark{background:radial-gradient(1200px 700p
     const lect = set.filter((x) => !x.classList.contains('bk') && !x.classList.contains('bkdiv')), total = lect.length - 1;
     const bks = set.filter((x) => x.classList.contains('bk'));
     set.forEach((s, k) => { const sp = s.querySelector('.foot > span:last-child'); if (!sp || k === 0) return;
-      sp.textContent = s.classList.contains('bk') ? `B${bks.indexOf(s) + 1} / ${bks.length} · ${k}` : s.classList.contains('bkdiv') ? `${k}` : `${k} / ${total}`; sp.classList.add('pgno'); });
+      const sn = s.id ? s.id.slice(1) : k;   // backups: the slide id number, as in the backup index
+      sp.textContent = s.classList.contains('bk') ? `B${bks.indexOf(s) + 1} / ${bks.length} · ${sn}` : s.classList.contains('bkdiv') ? `${sn}` : `${k} / ${total}`; sp.classList.add('pgno'); });
   });
   setLang(q.get('lang') || store('lectio-lang') || 'en');
   setStyle(q.get('style') || store('lectio-style') || 'paper');
@@ -1728,14 +1704,15 @@ html[data-style="terracotta"] .slide.dark{background:radial-gradient(1200px 700p
     const s = slides[cur]; s.classList.remove('active'); void s.offsetWidth; s.classList.add('active');
     bar.style.width = (cur / (slides.length - 1) * 100) + '%';
     if (cur > 0 && t0 == null) t0 = Date.now();
-    if (push) history.replaceState(null, '', location.pathname + location.search + '#s' + cur);
+    if (push) history.replaceState(null, '', location.pathname + location.search + '#' + (s.id || 's' + cur));
     const n = s.querySelector('aside.notes');
     document.getElementById('notesTitle').textContent = `${cur} / ${slides.length - 1} · ${s.dataset.title}`;
     document.getElementById('notesBody').innerHTML = n ? n.innerHTML : '';
     const tp = document.getElementById('tPos'); if (tp) tp.textContent = cur === 0 ? 'Cover' : `${cur} / ${slides.length - 1}`;
   }
   setInterval(() => { if (t0 == null) return; const s = Math.floor((Date.now() - t0) / 1000); document.getElementById('timer').textContent = String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'); }, 1000);
-  const fromHash = () => { const m = location.hash.match(/s(\d+)/); return m ? +m[1] : 0; };
+  // slide ids are stable (s13 was removed by D-0075); links #sNN resolve by id, a bare number falls back to the position
+  const fromHash = () => { const m = location.hash.match(/s(\d+)/); if (!m) return 0; const k = slides.findIndex((x) => x.id === 's' + m[1]); return k >= 0 ? k : +m[1]; };
   addEventListener('resize', fit);
   if (window.visualViewport) visualViewport.addEventListener('resize', fit);
   addEventListener('hashchange', () => show(fromHash(), false));
@@ -1754,7 +1731,7 @@ html[data-style="terracotta"] .slide.dark{background:radial-gradient(1200px 700p
     else if (k === 'g' || k === 'G' || (k === 'Escape' && document.body.classList.contains('grid'))) { document.body.classList.toggle('grid'); fit(); if (!document.body.classList.contains('grid')) show(cur); }
   });
   document.addEventListener('click', (e) => {
-    if (e.target.closest('#notes') || e.target.closest('#tbar') || e.target.closest('#ctl') || e.target.closest('.slide a[href^="#s"]')) return;
+    if (e.target.closest('#notes') || e.target.closest('#tbar') || e.target.closest('#ctl') || e.target.closest('.slide a[href^="#s"]') || e.target.closest('a.pdfl')) return;
     if (document.body.classList.contains('touch') && !document.body.classList.contains('grid')) return;
     const s = e.target.closest('.slide');
     if (document.body.classList.contains('grid')) { if (s) { document.body.classList.remove('grid'); fit(); show(slides.indexOf(s)); } return; }
