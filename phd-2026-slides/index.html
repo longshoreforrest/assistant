@@ -6,7 +6,7 @@
 <title>Lectio praecursoria — Emergence of Intelligent Software Agents</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 <style>
 :root{
   --paper:#f6f4ee; --card:#fff; --ink:#151821; --ink2:#3a3f4d; --muted:#6b7080; --line:#dedad0;
@@ -217,6 +217,15 @@ html[data-lang="fi"] .slide[lang="en"], html:not([data-lang="fi"]) .slide[lang="
 #ctl{position:fixed;left:14px;top:10px;z-index:7;display:flex;gap:6px;align-items:center;font:600 12px/1 var(--mono)}
 #ctl button{border:1px solid #39425c;background:rgba(14,18,30,.75);color:#d6dbe8;border-radius:999px;padding:6px 10px;cursor:pointer;font:inherit}
 #ctl button:hover{background:rgba(40,48,72,.9)}
+.stypick{position:relative}
+#styMenu{position:absolute;left:0;top:calc(100% + 6px);min-width:240px;background:rgba(14,18,30,.96);border:1px solid #39425c;border-radius:12px;padding:6px;display:flex;flex-direction:column;gap:2px;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+#styMenu[hidden]{display:none}
+#ctl #styMenu button{display:flex;align-items:center;gap:10px;width:100%;border:0;border-radius:8px;background:transparent;padding:7px 9px;text-align:left;color:#d6dbe8;font:600 12.5px/1.2 var(--mono)}
+#ctl #styMenu button:hover{background:rgba(255,255,255,.08)}
+#ctl #styMenu button.on{background:#fff;color:#0d1220}
+#styMenu .sw{width:30px;height:20px;border-radius:5px;flex:none;box-shadow:0 0 0 1px rgba(255,255,255,.25);position:relative;overflow:hidden}
+#styMenu .sw i{position:absolute;left:0;right:0;bottom:0;height:6px}
+#styMenu small{margin-left:auto;font:500 10.5px/1 var(--mono);opacity:.65}
 #ctl .lang{display:flex;gap:2px;padding:3px;border:1px solid #39425c;background:rgba(14,18,30,.75);border-radius:999px}
 #ctl .lang button{display:flex;align-items:center;gap:6px;border:0;background:transparent;color:rgba(214,219,232,.75);padding:4px 10px 4px 5px;border-radius:999px;font:700 12px/1 var(--mono)}
 #ctl .lang button:hover{color:#fff;background:rgba(255,255,255,.08)}
@@ -262,6 +271,27 @@ html[data-style="academic"] .slide .a,html[data-style="academic"] .slide .grow,h
 html[data-style="academic"] .slide .draw{animation:none!important;stroke-dashoffset:0}
 html[data-style="academic"] .pulse{animation:none;opacity:.5}
 html[data-style="academic"] .urpo .msg{border-radius:0}
+/* Academic, stricter (8 Dec): one serif face, no rounded cards, no tints, no decoration: a printed-paper look */
+html[data-style="academic"]{--serif:"STIX Two Text","Times New Roman",Times,serif;--sans:"STIX Two Text","Times New Roman",Times,serif;--mono:"STIX Two Text","Times New Roman",Times,serif;--gov:#111;--hot:#111;--hots:#fff;--p1:#111;--p2:#111;--p3:#111;--p1s:#fff;--p2s:#fff;--p3s:#fff}
+html[data-style="academic"] .slide *{border-radius:0!important;box-shadow:none!important;text-shadow:none!important}
+html[data-style="academic"] .kicker{font:italic 400 15px/1 var(--serif);letter-spacing:0;text-transform:none;color:#444}
+html[data-style="academic"] .foot{font:400 12.5px/1 var(--serif);letter-spacing:0;color:#555;border-top-color:#111}
+html[data-style="academic"] .tag{font:400 12px/1 var(--serif);letter-spacing:0;text-transform:none}
+html[data-style="academic"] #s0 .art{display:none}
+html[data-style="academic"] #s0 .ttl{width:1000px;font-size:58px}
+html[data-style="academic"] .slide svg rect{rx:0;ry:0}
+html[data-style="academic"] #bar{background:#111;height:2px}
+html[data-style="academic"] .mx .sb,html[data-style="academic"] .mx .lm{background:none;border:1px solid #bbb}
+html[data-style="academic"] .mx .lm.ar::after{display:none}
+html[data-style="academic"] .mx .lm.op{border:1px dashed #777}
+html[data-style="academic"] .mx .hd .w{color:#111}
+html[data-style="academic"] .mx .cs{background:none;color:#111;border-top:1.5px solid #111;border-bottom:1.5px solid #111;padding:10px 4px}
+html[data-style="academic"] svg rect[fill="#151821"]{fill:#fff;stroke:#111}
+html[data-style="academic"] svg text[fill="#f2c27a"],html[data-style="academic"] svg text[fill="#d7dbe7"]{fill:#111}
+html[data-style="academic"] .bkdiv .abs{color:#111!important}
+html[data-style="academic"] .bkidx a{background:none;border:0;border-bottom:1px solid #ccc;color:#111}
+html[data-style="academic"] .bkidx b{color:#111} html[data-style="academic"] .bkidx em{color:#555}
+html[data-style="academic"] .bkfig{border-color:#111}
 
 /* ── 3 · Midnight (dark) ── */
 html[data-style="midnight"]{--paper:#0f1424;--card:#182036;--ink:#eef0f6;--ink2:#c3c9d8;--muted:#8f99b3;--line:#2a3350;--line2:#222a42;
@@ -1501,7 +1531,7 @@ html[data-style="terracotta"] .slide.dark{background:radial-gradient(1200px 700p
 </div>
 
 <div id="bar"></div>
-<div id="ctl"><div class="lang" role="group" aria-label="Kieli / Language"><button data-l="fi" title="Suomeksi (L)"><svg viewBox="0 0 18 11" aria-hidden="true"><rect width="18" height="11" fill="#fff"/><rect x="5" width="3" height="11" fill="#003580"/><rect y="4" width="18" height="3" fill="#003580"/></svg>FI</button><button data-l="en" title="In English (L)"><svg viewBox="0 0 60 30" aria-hidden="true"><clipPath id="ukA"><path d="M0,0 v30 h60 v-30 z"/></clipPath><clipPath id="ukB"><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z"/></clipPath><g clip-path="url(#ukA)"><path d="M0,0 v30 h60 v-30 z" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#ukB)" stroke="#C8102E" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></g></svg>EN</button></div><button id="bStyle" title="Style (S)">Paper</button><button id="bFull" title="Full screen (F) · Esc exits">⛶ Full screen</button></div>
+<div id="ctl"><div class="lang" role="group" aria-label="Kieli / Language"><button data-l="fi" title="Suomeksi (L)"><svg viewBox="0 0 18 11" aria-hidden="true"><rect width="18" height="11" fill="#fff"/><rect x="5" width="3" height="11" fill="#003580"/><rect y="4" width="18" height="3" fill="#003580"/></svg>FI</button><button data-l="en" title="In English (L)"><svg viewBox="0 0 60 30" aria-hidden="true"><clipPath id="ukA"><path d="M0,0 v30 h60 v-30 z"/></clipPath><clipPath id="ukB"><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z"/></clipPath><g clip-path="url(#ukA)"><path d="M0,0 v30 h60 v-30 z" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#ukB)" stroke="#C8102E" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></g></svg>EN</button></div><div class="stypick"><button id="bStyle" title="Style (S)" aria-haspopup="menu" aria-expanded="false">Paper</button><div id="styMenu" role="menu" hidden></div></div><button id="bFull" title="Full screen (F) · Esc exits">⛶ Full screen</button></div>
 <div id="hint"><kbd>←</kbd><kbd>→</kbd> move · <kbd>N</kbd> notes · <kbd>G</kbd> overview · <kbd>F</kbd> full screen · <kbd>L</kbd> FI/EN · <kbd>S</kbd> style</div>
 <div id="notes"><h4><span id="notesTitle"></span><span id="timer">00:00</span></h4><div id="notesBody"></div></div>
 <div id="tbar"><button id="tPrev" aria-label="Previous">‹</button><span id="tPos"></span><button id="tNext" aria-label="Next">›</button></div>
@@ -1522,7 +1552,13 @@ html[data-style="terracotta"] .slide.dark{background:radial-gradient(1200px 700p
   const STYLES = [['paper', 'Paper', 'Paper'], ['academic', 'Academic', 'Akateeminen'], ['midnight', 'Midnight', 'Midnight'], ['nordic', 'Nordic', 'Nordic'], ['terracotta', 'Terracotta', 'Terracotta']];
   const store = (k, v) => { try { v === undefined ? (v = localStorage.getItem(k)) : localStorage.setItem(k, v); } catch {} return v; };
   const curLang = () => document.documentElement.dataset.lang === 'fi' ? 'fi' : 'en';
-  function styleLabel() { const st = STYLES.find((x) => x[0] === (document.documentElement.dataset.style || 'paper')); document.getElementById('bStyle').textContent = st[curLang() === 'fi' ? 2 : 1]; }
+  const SW = { paper: ['#f6f4ee', '#0d7a6b', 'light', 'vaalea'], academic: ['#ffffff', '#111111', 'light · plain', 'vaalea · pelkistetty'], midnight: ['#0f1424', '#7fe0cc', 'dark', 'tumma'], nordic: ['#eef3f8', '#1f5fa8', 'light', 'vaalea'], terracotta: ['#f6eee3', '#b8562a', 'light', 'vaalea'] };
+  function styleLabel() {
+    const cur = document.documentElement.dataset.style || 'paper', fi = curLang() === 'fi', st = STYLES.find((x) => x[0] === cur);
+    document.getElementById('bStyle').textContent = (fi ? 'Tyyli: ' : 'Style: ') + st[fi ? 2 : 1] + ' ▾';
+    const m = document.getElementById('styMenu'); if (!m) return;
+    m.innerHTML = STYLES.map(([id, en, fiN]) => `<button role="menuitemradio" aria-checked="${id === cur}" class="${id === cur ? 'on' : ''}" data-s="${id}"><span class="sw" style="background:${SW[id][0]}"><i style="background:${SW[id][1]}"></i></span>${fi ? fiN : en}<small>${SW[id][fi ? 3 : 2]}</small></button>`).join('');
+  }
   function setStyle(id) { if (!STYLES.some((x) => x[0] === id)) id = 'paper'; document.documentElement.dataset.style = id; store('lectio-style', id); styleLabel(); }
   const fsEl = () => document.fullscreenElement || document.webkitFullscreenElement;
   function toggleFull() {
@@ -1613,7 +1649,12 @@ html[data-style="terracotta"] .slide.dark{background:radial-gradient(1200px 700p
   document.getElementById('bFull').addEventListener('click', (e) => { e.stopPropagation(); toggleFull(); });
   ['fullscreenchange', 'webkitfullscreenchange'].forEach((ev) => document.addEventListener(ev, () => { fullLabel(); setTimeout(fit, 50); }));
   fullLabel();
-  document.getElementById('bStyle').addEventListener('click', (e) => { e.stopPropagation(); const i = STYLES.findIndex((x) => x[0] === document.documentElement.dataset.style); setStyle(STYLES[(i + 1) % STYLES.length][0]); });
+  const styMenu = document.getElementById('styMenu'), bSty = document.getElementById('bStyle');
+  const menuOpen = (o) => { styMenu.hidden = !o; bSty.setAttribute('aria-expanded', o); };
+  bSty.addEventListener('click', (e) => { e.stopPropagation(); menuOpen(styMenu.hidden); });
+  styMenu.addEventListener('click', (e) => { e.stopPropagation(); const b = e.target.closest('button[data-s]'); if (b) { setStyle(b.dataset.s); menuOpen(false); } });
+  document.addEventListener('click', (e) => { if (!e.target.closest('.stypick')) menuOpen(false); }, true);
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && !styMenu.hidden) { menuOpen(false); e.stopImmediatePropagation(); } }, true);
   fit(); show(fromHash(), false);
 })();
 </script>
