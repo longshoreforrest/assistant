@@ -115,6 +115,17 @@ body.touch #hint{display:none}
 .tqp div{background:var(--card);border:1px solid var(--line);border-left:5px solid;border-radius:0 10px 10px 0;padding:12px 16px;font:500 15px/1.35 var(--sans);color:var(--ink2)}
 .qs.qs2{top:430px}
 .qs.qs2 div{font-size:27px;padding:22px 26px}
+/* D-0054 backup section */
+.bkidx{left:72px;top:212px;width:1136px;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:6px 28px}
+.bkidx a{display:grid;grid-template-columns:44px 1fr;column-gap:10px;padding:7px 12px;border-radius:8px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);color:#e8ebf3;text-decoration:none}
+.bkidx a:hover{background:rgba(127,224,204,.14);border-color:#7fe0cc}
+.bkidx b{grid-row:span 2;font:600 15px/1.9 var(--mono);color:#7fe0cc}
+.bkidx span{font:500 15px/1.3 var(--sans)}
+.bkidx em{font:400 11.5px/1.3 var(--mono);color:#9aa3b8;font-style:normal}
+.bkback{color:inherit;text-decoration:underline;text-underline-offset:3px;text-transform:none;letter-spacing:.02em}
+.bkt{top:72px!important;font-size:22px!important;line-height:1.25!important;color:var(--ink)}
+.bkfig{left:72px;top:134px;width:1136px;height:524px;display:flex;align-items:center;justify-content:center;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px}
+.bkfig img{max-width:100%;max-height:100%;object-fit:contain;display:block}
 .qs small{display:block;font:600 11px/1 var(--mono);letter-spacing:.12em;color:var(--hot);margin-bottom:8px;text-transform:uppercase}
 
 .props{left:72px;top:204px;width:520px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
@@ -206,7 +217,11 @@ html[data-lang="fi"] .slide[lang="en"], html:not([data-lang="fi"]) .slide[lang="
 #ctl{position:fixed;left:14px;top:10px;z-index:7;display:flex;gap:6px;align-items:center;font:600 12px/1 var(--mono)}
 #ctl button{border:1px solid #39425c;background:rgba(14,18,30,.75);color:#d6dbe8;border-radius:999px;padding:6px 10px;cursor:pointer;font:inherit}
 #ctl button:hover{background:rgba(40,48,72,.9)}
-#ctl #bLang{font-size:15px;padding:4px 9px}
+#ctl .lang{display:flex;gap:2px;padding:3px;border:1px solid #39425c;background:rgba(14,18,30,.75);border-radius:999px}
+#ctl .lang button{display:flex;align-items:center;gap:6px;border:0;background:transparent;color:rgba(214,219,232,.75);padding:4px 10px 4px 5px;border-radius:999px;font:700 12px/1 var(--mono)}
+#ctl .lang button:hover{color:#fff;background:rgba(255,255,255,.08)}
+#ctl .lang button.on{background:#fff;color:#0d1220}
+#ctl .lang svg{width:20px;height:13px;border-radius:3px;box-shadow:0 0 0 1px rgba(0,0,0,.25)}
 body.grid #ctl{position:static;margin:14px 24px 0}
 @media print{#ctl{display:none}}
 :root:fullscreen #ctl{opacity:.3;transition:opacity .2s} :root:fullscreen #ctl:hover,:root:fullscreen #ctl:focus-within{opacity:1}
@@ -759,6 +774,120 @@ html[data-style="terracotta"] .slide.dark{background:radial-gradient(1200px 700p
   <aside class="notes"><p>I now ask you, Professor Paolo Giorgini, as the opponent appointed by the Aalto University School of Science, to present the comments you consider my dissertation gives rise to.</p><p class="cue">[Remain standing; the opponent gives his opening statement. Confirm the wording and the standing/sitting protocol with the custos.]</p></aside>
 </section>
 
+<!-- ═════════ BACKUP SLIDES (D-0054) ═════════ -->
+<section class="slide dark bkdiv" lang="en" id="s19" data-title="Backup slides">
+  <div class="kicker"><i style="background:#7fe0cc"></i>Backup</div>
+  <div class="abs" style="left:72px;top:96px;font:600 46px/1.1 var(--serif);color:#fff">Backup slides</div>
+  <div class="abs" style="left:72px;top:160px;width:1136px;font:400 17px/1.4 var(--sans);color:#c3c9d8">Quick reference from the printed book: tables and figures as printed. Not part of the lecture.</div>
+  <ol class="abs bkidx"><li><a href="#s20"><b>B1</b><span>Research questions → artefacts, evidence (I.1–II.1)</span><em>Table 4 · p. 42 · 20</em></a></li><li><a href="#s21"><b>B2</b><span>Research questions → artefacts, evidence (III.1–III.3)</span><em>Table 4 · p. 42 · 21</em></a></li><li><a href="#s22"><b>B3</b><span>Main artefacts (Phases I–II)</span><em>Table 5 · p. 43 · 22</em></a></li><li><a href="#s23"><b>B4</b><span>Main artefacts (Phase III)</span><em>Table 5 · p. 43 · 23</em></a></li><li><a href="#s24"><b>B5</b><span>Results and evidence (I–II)</span><em>Table 21 · p. 147 · 24</em></a></li><li><a href="#s25"><b>B6</b><span>Results and evidence (III)</span><em>Table 21 · p. 147 · 25</em></a></li><li><a href="#s26"><b>B7</b><span>Phase III at a glance</span><em>Figure 2 · p. 33 · 26</em></a></li><li><a href="#s27"><b>B8</b><span>HADA strategy-process blueprint</span><em>Figure 18 · p. 97 · 27</em></a></li><li><a href="#s28"><b>B9</b><span>HADA architecture</span><em>Figure 19 · p. 101 · 28</em></a></li><li><a href="#s29"><b>B10</b><span>CCL with the NordDRG Forum</span><em>Figure 24 · p. 143 · 29</em></a></li><li><a href="#s30"><b>B11</b><span>Positioning vs ReAct, AutoGen, MetaGPT, Tropos</span><em>Table 7 · p. 63 · 30</em></a></li><li><a href="#s31"><b>B12</b><span>Phase I: protocol state machine</span><em>Figure 12 · p. 79 · 31</em></a></li><li><a href="#s32"><b>B13</b><span>Phase II: recommendation accuracy</span><em>Figure 16 · p. 93 · 32</em></a></li></ol>
+  <div class="foot"><span>Tapio Pitkäranta · 9.12.2026</span><span></span></div>
+  <aside class="notes"><p>Backup section: not presented. Jump with the index or type the slide number into the address (#sN).</p></aside>
+</section>
+
+<section class="slide bk" lang="en" id="s20" data-title="B1 · Table 4 · part 1/2">
+  <div class="kicker"><i></i>Backup B1 · Table 4 · part 1/2 · <a class="bkback" href="#s19">← Backup index</a></div>
+  <h1 class="bkt">Research questions mapped to the artefact(s) that answer them, the evaluation outcome and its level of evidence, and the publication(s) reporting that result.</h1>
+  <div class="abs bkfig"><img src="img/bk-tab04-1.png" alt="Table 4, p. 42"></div>
+  <div class="foot"><span>Table 4 (part 1/2) · p. 42 · printed edition</span><span></span></div>
+  <aside class="notes"><p>Table 4, p. 42 · part 1/2. Backup, not presented.</p></aside>
+</section>
+
+<section class="slide bk" lang="en" id="s21" data-title="B2 · Table 4 · part 2/2">
+  <div class="kicker"><i></i>Backup B2 · Table 4 · part 2/2 · <a class="bkback" href="#s19">← Backup index</a></div>
+  <h1 class="bkt">Research questions mapped to the artefact(s) that answer them, the evaluation outcome and its level of evidence, and the publication(s) reporting that result.</h1>
+  <div class="abs bkfig"><img src="img/bk-tab04-2.png" alt="Table 4, p. 42"></div>
+  <div class="foot"><span>Table 4 (part 2/2) · p. 42 · printed edition</span><span></span></div>
+  <aside class="notes"><p>Table 4, p. 42 · part 2/2. Backup, not presented.</p></aside>
+</section>
+
+<section class="slide bk" lang="en" id="s22" data-title="B3 · Table 5 · part 1/2">
+  <div class="kicker"><i></i>Backup B3 · Table 5 · part 1/2 · <a class="bkback" href="#s19">← Backup index</a></div>
+  <h1 class="bkt">Main artefacts created across the three research phases.</h1>
+  <div class="abs bkfig"><img src="img/bk-tab05-1.png" alt="Table 5, p. 43"></div>
+  <div class="foot"><span>Table 5 (part 1/2) · p. 43 · printed edition</span><span></span></div>
+  <aside class="notes"><p>Table 5, p. 43 · part 1/2. Backup, not presented.</p></aside>
+</section>
+
+<section class="slide bk" lang="en" id="s23" data-title="B4 · Table 5 · part 2/2">
+  <div class="kicker"><i></i>Backup B4 · Table 5 · part 2/2 · <a class="bkback" href="#s19">← Backup index</a></div>
+  <h1 class="bkt">Main artefacts created across the three research phases.</h1>
+  <div class="abs bkfig"><img src="img/bk-tab05-2.png" alt="Table 5, p. 43"></div>
+  <div class="foot"><span>Table 5 (part 2/2) · p. 43 · printed edition</span><span></span></div>
+  <aside class="notes"><p>Table 5, p. 43 · part 2/2. Backup, not presented.</p></aside>
+</section>
+
+<section class="slide bk" lang="en" id="s24" data-title="B5 · Table 21 · part 1/2">
+  <div class="kicker"><i></i>Backup B5 · Table 21 · part 1/2 · <a class="bkback" href="#s19">← Backup index</a></div>
+  <h1 class="bkt">Consolidated results-and-evidence summary across the three phases.</h1>
+  <div class="abs bkfig"><img src="img/bk-tab21-1.png" alt="Table 21, p. 147"></div>
+  <div class="foot"><span>Table 21 (part 1/2) · p. 147 · printed edition</span><span></span></div>
+  <aside class="notes"><p>Table 21, p. 147 · part 1/2. Backup, not presented.</p></aside>
+</section>
+
+<section class="slide bk" lang="en" id="s25" data-title="B6 · Table 21 · part 2/2">
+  <div class="kicker"><i></i>Backup B6 · Table 21 · part 2/2 · <a class="bkback" href="#s19">← Backup index</a></div>
+  <h1 class="bkt">Consolidated results-and-evidence summary across the three phases.</h1>
+  <div class="abs bkfig"><img src="img/bk-tab21-2.png" alt="Table 21, p. 147"></div>
+  <div class="foot"><span>Table 21 (part 2/2) · p. 147 · printed edition</span><span></span></div>
+  <aside class="notes"><p>Table 21, p. 147 · part 2/2. Backup, not presented.</p></aside>
+</section>
+
+<section class="slide bk" lang="en" id="s26" data-title="B7 · Figure 2">
+  <div class="kicker"><i></i>Backup B7 · Figure 2 · <a class="bkback" href="#s19">← Backup index</a></div>
+  <h1 class="bkt">Phase III at a glance: governable agency over decision-making models.</h1>
+  <div class="abs bkfig"><img src="img/bk-fig02.png" alt="Figure 2, p. 33"></div>
+  <div class="foot"><span>Figure 2 · p. 33 · printed edition</span><span></span></div>
+  <aside class="notes"><p>Figure 2, p. 33. Backup, not presented.</p></aside>
+</section>
+
+<section class="slide bk" lang="en" id="s27" data-title="B8 · Figure 18">
+  <div class="kicker"><i></i>Backup B8 · Figure 18 · <a class="bkback" href="#s19">← Backup index</a></div>
+  <h1 class="bkt">Bank strategy process: time horizons and stakeholder coverage.</h1>
+  <div class="abs bkfig"><img src="img/bk-fig18.png" alt="Figure 18, p. 97"></div>
+  <div class="foot"><span>Figure 18 · p. 97 · printed edition</span><span></span></div>
+  <aside class="notes"><p>Figure 18, p. 97. Backup, not presented.</p></aside>
+</section>
+
+<section class="slide bk" lang="en" id="s28" data-title="B9 · Figure 19">
+  <div class="kicker"><i></i>Backup B9 · Figure 19 · <a class="bkback" href="#s19">← Backup index</a></div>
+  <h1 class="bkt">HADA high-level architecture …</h1>
+  <div class="abs bkfig"><img src="img/bk-fig19.png" alt="Figure 19, p. 101"></div>
+  <div class="foot"><span>Figure 19 · p. 101 · printed edition</span><span></span></div>
+  <aside class="notes"><p>Figure 19, p. 101. Backup, not presented.</p></aside>
+</section>
+
+<section class="slide bk" lang="en" id="s29" data-title="B10 · Figure 24">
+  <div class="kicker"><i></i>Backup B10 · Figure 24 · <a class="bkback" href="#s19">← Backup index</a></div>
+  <h1 class="bkt">How the agent plugs into CCL.</h1>
+  <div class="abs bkfig"><img src="img/bk-fig24.png" alt="Figure 24, p. 143"></div>
+  <div class="foot"><span>Figure 24 · p. 143 · printed edition</span><span></span></div>
+  <aside class="notes"><p>Figure 24, p. 143. Backup, not presented.</p></aside>
+</section>
+
+<section class="slide bk" lang="en" id="s30" data-title="B11 · Table 7">
+  <div class="kicker"><i></i>Backup B11 · Table 7 · <a class="bkback" href="#s19">← Backup index</a></div>
+  <h1 class="bkt">Positioning recent LLM-agent approaches against the governance dimension this thesis targets.</h1>
+  <div class="abs bkfig"><img src="img/bk-tab07.png" alt="Table 7, p. 63"></div>
+  <div class="foot"><span>Table 7 · p. 63 · printed edition</span><span></span></div>
+  <aside class="notes"><p>Table 7, p. 63. Backup, not presented.</p></aside>
+</section>
+
+<section class="slide bk" lang="en" id="s31" data-title="B12 · Figure 12">
+  <div class="kicker"><i></i>Backup B12 · Figure 12 · <a class="bkback" href="#s19">← Backup index</a></div>
+  <h1 class="bkt">The protocol state machine.</h1>
+  <div class="abs bkfig"><img src="img/bk-fig12.png" alt="Figure 12, p. 79"></div>
+  <div class="foot"><span>Figure 12 · p. 79 · printed edition</span><span></span></div>
+  <aside class="notes"><p>Figure 12, p. 79. Backup, not presented.</p></aside>
+</section>
+
+<section class="slide bk" lang="en" id="s32" data-title="B13 · Figure 16">
+  <div class="kicker"><i></i>Backup B13 · Figure 16 · <a class="bkback" href="#s19">← Backup index</a></div>
+  <h1 class="bkt">Recommendation accuracy (share of cases in which the removed fact is among the topN proposals) …</h1>
+  <div class="abs bkfig"><img src="img/bk-fig16.png" alt="Figure 16, p. 93"></div>
+  <div class="foot"><span>Figure 16 · p. 93 · printed edition</span><span></span></div>
+  <aside class="notes"><p>Figure 16, p. 93. Backup, not presented.</p></aside>
+</section>
+
 
 
 <!-- ═════════ 0 · KANSI ═════════ -->
@@ -1255,10 +1384,124 @@ html[data-style="terracotta"] .slide.dark{background:radial-gradient(1200px 700p
   <aside class="notes"><p>I now ask you, Professor Paolo Giorgini, as the opponent appointed by the Aalto University School of Science, to present the comments you consider my dissertation gives rise to.</p><p class="cue">Suomeksi tarvittaessa: ”Pyydän Teitä, arvoisa professori Paolo Giorgini, Aalto-yliopiston perustieteiden korkeakoulun määräämänä vastaväittäjänä esittämään ne muistutukset, joihin katsotte väitöskirjani antavan aihetta.” [Jää seisomaan; vahvista sanamuoto ja seisomiskäytäntö kustoksen kanssa.]</p></aside>
 </section>
 
+<!-- ═════════ VARADIAT (D-0054) ═════════ -->
+<section class="slide dark bkdiv" lang="fi" id="s19" data-title="Varadiat">
+  <div class="kicker"><i style="background:#7fe0cc"></i>Varadiat</div>
+  <div class="abs" style="left:72px;top:96px;font:600 46px/1.1 var(--serif);color:#fff">Varadiat</div>
+  <div class="abs" style="left:72px;top:160px;width:1136px;font:400 17px/1.4 var(--sans);color:#c3c9d8">Pikaviite painetusta kirjasta: taulukot ja kuvat sellaisinaan. Ei osa esitelmää.</div>
+  <ol class="abs bkidx"><li><a href="#s20"><b>B1</b><span>Tutkimuskysymykset → artefaktit, näyttö (I.1–II.1)</span><em>Taulukko 4 · s. 42 · 20</em></a></li><li><a href="#s21"><b>B2</b><span>Tutkimuskysymykset → artefaktit, näyttö (III.1–III.3)</span><em>Taulukko 4 · s. 42 · 21</em></a></li><li><a href="#s22"><b>B3</b><span>Pääartefaktit (vaiheet I–II)</span><em>Taulukko 5 · s. 43 · 22</em></a></li><li><a href="#s23"><b>B4</b><span>Pääartefaktit (vaihe III)</span><em>Taulukko 5 · s. 43 · 23</em></a></li><li><a href="#s24"><b>B5</b><span>Tulokset ja näyttö (I–II)</span><em>Taulukko 21 · s. 147 · 24</em></a></li><li><a href="#s25"><b>B6</b><span>Tulokset ja näyttö (III)</span><em>Taulukko 21 · s. 147 · 25</em></a></li><li><a href="#s26"><b>B7</b><span>Vaihe III yhdellä silmäyksellä</span><em>Kuva 2 · s. 33 · 26</em></a></li><li><a href="#s27"><b>B8</b><span>HADA: strategiaprosessin pohjapiirros</span><em>Kuva 18 · s. 97 · 27</em></a></li><li><a href="#s28"><b>B9</b><span>HADA-arkkitehtuuri</span><em>Kuva 19 · s. 101 · 28</em></a></li><li><a href="#s29"><b>B10</b><span>CCL ja NordDRG Forum</span><em>Kuva 24 · s. 143 · 29</em></a></li><li><a href="#s30"><b>B11</b><span>Vertailu: ReAct, AutoGen, MetaGPT, Tropos</span><em>Taulukko 7 · s. 63 · 30</em></a></li><li><a href="#s31"><b>B12</b><span>Vaihe I: protokollan tilakone</span><em>Kuva 12 · s. 79 · 31</em></a></li><li><a href="#s32"><b>B13</b><span>Vaihe II: suositustarkkuus</span><em>Kuva 16 · s. 93 · 32</em></a></li></ol>
+  <div class="foot"><span>Tapio Pitkäranta · 9.12.2026</span><span></span></div>
+  <aside class="notes"><p>Varadiat: ei esitetä. Hyppää hakemistosta tai osoitteella #sN.</p></aside>
+</section>
+
+<section class="slide bk" lang="fi" id="s20" data-title="B1 · Taulukko 4 · osa 1/2">
+  <div class="kicker"><i></i>Varadiat B1 · Taulukko 4 · osa 1/2 · <a class="bkback" href="#s19">← Varadiojen hakemisto</a></div>
+  <h1 class="bkt">Tutkimuskysymykset, niihin vastaavat artefaktit, arvioinnin tulos ja näytön taso sekä julkaisut</h1>
+  <div class="abs bkfig"><img src="img/bk-tab04-1.png" alt="Taulukko 4, s. 42"></div>
+  <div class="foot"><span>Table 4 (osa 1/2) · s. 42 · printed edition</span><span></span></div>
+  <aside class="notes"><p>Table 4, s. 42 · osa 1/2. Varadia, ei esitetä.</p></aside>
+</section>
+
+<section class="slide bk" lang="fi" id="s21" data-title="B2 · Taulukko 4 · osa 2/2">
+  <div class="kicker"><i></i>Varadiat B2 · Taulukko 4 · osa 2/2 · <a class="bkback" href="#s19">← Varadiojen hakemisto</a></div>
+  <h1 class="bkt">Tutkimuskysymykset, niihin vastaavat artefaktit, arvioinnin tulos ja näytön taso sekä julkaisut</h1>
+  <div class="abs bkfig"><img src="img/bk-tab04-2.png" alt="Taulukko 4, s. 42"></div>
+  <div class="foot"><span>Table 4 (osa 2/2) · s. 42 · printed edition</span><span></span></div>
+  <aside class="notes"><p>Table 4, s. 42 · osa 2/2. Varadia, ei esitetä.</p></aside>
+</section>
+
+<section class="slide bk" lang="fi" id="s22" data-title="B3 · Taulukko 5 · osa 1/2">
+  <div class="kicker"><i></i>Varadiat B3 · Taulukko 5 · osa 1/2 · <a class="bkback" href="#s19">← Varadiojen hakemisto</a></div>
+  <h1 class="bkt">Kolmen tutkimusvaiheen pääartefaktit</h1>
+  <div class="abs bkfig"><img src="img/bk-tab05-1.png" alt="Taulukko 5, s. 43"></div>
+  <div class="foot"><span>Table 5 (osa 1/2) · s. 43 · printed edition</span><span></span></div>
+  <aside class="notes"><p>Table 5, s. 43 · osa 1/2. Varadia, ei esitetä.</p></aside>
+</section>
+
+<section class="slide bk" lang="fi" id="s23" data-title="B4 · Taulukko 5 · osa 2/2">
+  <div class="kicker"><i></i>Varadiat B4 · Taulukko 5 · osa 2/2 · <a class="bkback" href="#s19">← Varadiojen hakemisto</a></div>
+  <h1 class="bkt">Kolmen tutkimusvaiheen pääartefaktit</h1>
+  <div class="abs bkfig"><img src="img/bk-tab05-2.png" alt="Taulukko 5, s. 43"></div>
+  <div class="foot"><span>Table 5 (osa 2/2) · s. 43 · printed edition</span><span></span></div>
+  <aside class="notes"><p>Table 5, s. 43 · osa 2/2. Varadia, ei esitetä.</p></aside>
+</section>
+
+<section class="slide bk" lang="fi" id="s24" data-title="B5 · Taulukko 21 · osa 1/2">
+  <div class="kicker"><i></i>Varadiat B5 · Taulukko 21 · osa 1/2 · <a class="bkback" href="#s19">← Varadiojen hakemisto</a></div>
+  <h1 class="bkt">Tulosten ja näytön koonti kolmen vaiheen yli</h1>
+  <div class="abs bkfig"><img src="img/bk-tab21-1.png" alt="Taulukko 21, s. 147"></div>
+  <div class="foot"><span>Table 21 (osa 1/2) · s. 147 · printed edition</span><span></span></div>
+  <aside class="notes"><p>Table 21, s. 147 · osa 1/2. Varadia, ei esitetä.</p></aside>
+</section>
+
+<section class="slide bk" lang="fi" id="s25" data-title="B6 · Taulukko 21 · osa 2/2">
+  <div class="kicker"><i></i>Varadiat B6 · Taulukko 21 · osa 2/2 · <a class="bkback" href="#s19">← Varadiojen hakemisto</a></div>
+  <h1 class="bkt">Tulosten ja näytön koonti kolmen vaiheen yli</h1>
+  <div class="abs bkfig"><img src="img/bk-tab21-2.png" alt="Taulukko 21, s. 147"></div>
+  <div class="foot"><span>Table 21 (osa 2/2) · s. 147 · printed edition</span><span></span></div>
+  <aside class="notes"><p>Table 21, s. 147 · osa 2/2. Varadia, ei esitetä.</p></aside>
+</section>
+
+<section class="slide bk" lang="fi" id="s26" data-title="B7 · Kuva 2">
+  <div class="kicker"><i></i>Varadiat B7 · Kuva 2 · <a class="bkback" href="#s19">← Varadiojen hakemisto</a></div>
+  <h1 class="bkt">Vaihe III yhdellä silmäyksellä: hallittava toimijuus päätöksentekomallien yllä</h1>
+  <div class="abs bkfig"><img src="img/bk-fig02.png" alt="Kuva 2, s. 33"></div>
+  <div class="foot"><span>Figure 2 · s. 33 · printed edition</span><span></span></div>
+  <aside class="notes"><p>Figure 2, s. 33. Varadia, ei esitetä.</p></aside>
+</section>
+
+<section class="slide bk" lang="fi" id="s27" data-title="B8 · Kuva 18">
+  <div class="kicker"><i></i>Varadiat B8 · Kuva 18 · <a class="bkback" href="#s19">← Varadiojen hakemisto</a></div>
+  <h1 class="bkt">HADA: pankin strategiaprosessi – aikahorisontit ja sidosryhmät</h1>
+  <div class="abs bkfig"><img src="img/bk-fig18.png" alt="Kuva 18, s. 97"></div>
+  <div class="foot"><span>Figure 18 · s. 97 · printed edition</span><span></span></div>
+  <aside class="notes"><p>Figure 18, s. 97. Varadia, ei esitetä.</p></aside>
+</section>
+
+<section class="slide bk" lang="fi" id="s28" data-title="B9 · Kuva 19">
+  <div class="kicker"><i></i>Varadiat B9 · Kuva 19 · <a class="bkback" href="#s19">← Varadiojen hakemisto</a></div>
+  <h1 class="bkt">HADA:n korkean tason arkkitehtuuri</h1>
+  <div class="abs bkfig"><img src="img/bk-fig19.png" alt="Kuva 19, s. 101"></div>
+  <div class="foot"><span>Figure 19 · s. 101 · printed edition</span><span></span></div>
+  <aside class="notes"><p>Figure 19, s. 101. Varadia, ei esitetä.</p></aside>
+</section>
+
+<section class="slide bk" lang="fi" id="s29" data-title="B10 · Kuva 24">
+  <div class="kicker"><i></i>Varadiat B10 · Kuva 24 · <a class="bkback" href="#s19">← Varadiojen hakemisto</a></div>
+  <h1 class="bkt">Miten agentti kytkeytyy CCL:ään (NordDRG Forum mukana)</h1>
+  <div class="abs bkfig"><img src="img/bk-fig24.png" alt="Kuva 24, s. 143"></div>
+  <div class="foot"><span>Figure 24 · s. 143 · printed edition</span><span></span></div>
+  <aside class="notes"><p>Figure 24, s. 143. Varadia, ei esitetä.</p></aside>
+</section>
+
+<section class="slide bk" lang="fi" id="s30" data-title="B11 · Taulukko 7">
+  <div class="kicker"><i></i>Varadiat B11 · Taulukko 7 · <a class="bkback" href="#s19">← Varadiojen hakemisto</a></div>
+  <h1 class="bkt">LLM-agenttien lähestymistavat hallintaulottuvuutta vasten</h1>
+  <div class="abs bkfig"><img src="img/bk-tab07.png" alt="Taulukko 7, s. 63"></div>
+  <div class="foot"><span>Table 7 · s. 63 · printed edition</span><span></span></div>
+  <aside class="notes"><p>Table 7, s. 63. Varadia, ei esitetä.</p></aside>
+</section>
+
+<section class="slide bk" lang="fi" id="s31" data-title="B12 · Kuva 12">
+  <div class="kicker"><i></i>Varadiat B12 · Kuva 12 · <a class="bkback" href="#s19">← Varadiojen hakemisto</a></div>
+  <h1 class="bkt">Vaihe I: protokollan tilakone</h1>
+  <div class="abs bkfig"><img src="img/bk-fig12.png" alt="Kuva 12, s. 79"></div>
+  <div class="foot"><span>Figure 12 · s. 79 · printed edition</span><span></span></div>
+  <aside class="notes"><p>Figure 12, s. 79. Varadia, ei esitetä.</p></aside>
+</section>
+
+<section class="slide bk" lang="fi" id="s32" data-title="B13 · Kuva 16">
+  <div class="kicker"><i></i>Varadiat B13 · Kuva 16 · <a class="bkback" href="#s19">← Varadiojen hakemisto</a></div>
+  <h1 class="bkt">Vaihe II: suositustarkkuus (SHOULD- ja MUST-hakustrategiat)</h1>
+  <div class="abs bkfig"><img src="img/bk-fig16.png" alt="Kuva 16, s. 93"></div>
+  <div class="foot"><span>Figure 16 · s. 93 · printed edition</span><span></span></div>
+  <aside class="notes"><p>Figure 16, s. 93. Varadia, ei esitetä.</p></aside>
+</section>
+
 </div>
 
 <div id="bar"></div>
-<div id="ctl"><button id="bLang" title="Suomeksi / In English (L)">🇫🇮</button><button id="bStyle" title="Style (S)">Paper</button><button id="bFull" title="Full screen (F) · Esc exits">⛶ Full screen</button></div>
+<div id="ctl"><div class="lang" role="group" aria-label="Kieli / Language"><button data-l="fi" title="Suomeksi (L)"><svg viewBox="0 0 18 11" aria-hidden="true"><rect width="18" height="11" fill="#fff"/><rect x="5" width="3" height="11" fill="#003580"/><rect y="4" width="18" height="3" fill="#003580"/></svg>FI</button><button data-l="en" title="In English (L)"><svg viewBox="0 0 60 30" aria-hidden="true"><clipPath id="ukA"><path d="M0,0 v30 h60 v-30 z"/></clipPath><clipPath id="ukB"><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z"/></clipPath><g clip-path="url(#ukA)"><path d="M0,0 v30 h60 v-30 z" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#ukB)" stroke="#C8102E" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></g></svg>EN</button></div><button id="bStyle" title="Style (S)">Paper</button><button id="bFull" title="Full screen (F) · Esc exits">⛶ Full screen</button></div>
 <div id="hint"><kbd>←</kbd><kbd>→</kbd> move · <kbd>N</kbd> notes · <kbd>G</kbd> overview · <kbd>F</kbd> full screen · <kbd>L</kbd> FI/EN · <kbd>S</kbd> style</div>
 <div id="notes"><h4><span id="notesTitle"></span><span id="timer">00:00</span></h4><div id="notesBody"></div></div>
 <div id="tbar"><button id="tPrev" aria-label="Previous">‹</button><span id="tPos"></span><button id="tNext" aria-label="Next">›</button></div>
@@ -1296,14 +1539,16 @@ html[data-style="terracotta"] .slide.dark{background:radial-gradient(1200px 700p
   function setLang(l) {
     l = l === 'fi' ? 'fi' : 'en'; document.documentElement.dataset.lang = l; document.documentElement.lang = l; store('lectio-lang', l);
     slides = ALL.filter((x) => x.getAttribute('lang') === l);
-    document.getElementById('bLang').textContent = l === 'fi' ? '🇬🇧' : '🇫🇮';
-    document.getElementById('bLang').title = l === 'fi' ? 'In English (L)' : 'Suomeksi (L)';
+    document.querySelectorAll('#ctl .lang button').forEach((b) => { b.classList.toggle('on', b.dataset.l === l); b.setAttribute('aria-pressed', b.dataset.l === l); });
     styleLabel(); fullLabel();
   }
   // Footer page indicator "N / total" (cover = 0, not counted), per language
   ['en', 'fi'].forEach((l) => {
-    const set = ALL.filter((x) => x.getAttribute('lang') === l), total = set.length - 1;
-    set.forEach((s, k) => { const sp = s.querySelector('.foot > span:last-child'); if (sp && k > 0) { sp.textContent = `${k} / ${total}`; sp.classList.add('pgno'); } });
+    const set = ALL.filter((x) => x.getAttribute('lang') === l);
+    const lect = set.filter((x) => !x.classList.contains('bk') && !x.classList.contains('bkdiv')), total = lect.length - 1;
+    const bks = set.filter((x) => x.classList.contains('bk'));
+    set.forEach((s, k) => { const sp = s.querySelector('.foot > span:last-child'); if (!sp || k === 0) return;
+      sp.textContent = s.classList.contains('bk') ? `B${bks.indexOf(s) + 1} / ${bks.length} · ${k}` : s.classList.contains('bkdiv') ? `${k}` : `${k} / ${total}`; sp.classList.add('pgno'); });
   });
   setLang(q.get('lang') || store('lectio-lang') || 'en');
   setStyle(q.get('style') || store('lectio-style') || 'paper');
@@ -1350,7 +1595,7 @@ html[data-style="terracotta"] .slide.dark{background:radial-gradient(1200px 700p
     else if (k === 'g' || k === 'G' || (k === 'Escape' && document.body.classList.contains('grid'))) { document.body.classList.toggle('grid'); fit(); if (!document.body.classList.contains('grid')) show(cur); }
   });
   document.addEventListener('click', (e) => {
-    if (e.target.closest('#notes') || e.target.closest('#tbar') || e.target.closest('#ctl')) return;
+    if (e.target.closest('#notes') || e.target.closest('#tbar') || e.target.closest('#ctl') || e.target.closest('.slide a[href^="#s"]')) return;
     if (document.body.classList.contains('touch') && !document.body.classList.contains('grid')) return;
     const s = e.target.closest('.slide');
     if (document.body.classList.contains('grid')) { if (s) { document.body.classList.remove('grid'); fit(); show(slides.indexOf(s)); } return; }
@@ -1362,7 +1607,7 @@ html[data-style="terracotta"] .slide.dark{background:radial-gradient(1200px 700p
   if (matchMedia('(pointer: coarse)').matches || innerWidth < 900) document.body.classList.add('touch');
   document.getElementById('tPrev').addEventListener('click', (e) => { e.stopPropagation(); show(cur - 1); });
   document.getElementById('tNext').addEventListener('click', (e) => { e.stopPropagation(); show(cur + 1); });
-  document.getElementById('bLang').addEventListener('click', (e) => { e.stopPropagation(); setLang(curLang() === 'fi' ? 'en' : 'fi'); show(cur); });
+  document.querySelectorAll('#ctl .lang button').forEach((b) => b.addEventListener('click', (e) => { e.stopPropagation(); if (b.dataset.l !== curLang()) { setLang(b.dataset.l); show(cur); } }));
   const de = document.documentElement;
   document.getElementById('bFull').hidden = !(de.requestFullscreen || de.webkitRequestFullscreen);
   document.getElementById('bFull').addEventListener('click', (e) => { e.stopPropagation(); toggleFull(); });
