@@ -337,8 +337,40 @@ html[data-style="terracotta"] .slide.dark{background:radial-gradient(1200px 700p
   <aside class="notes"><p>During the years of my research, software agents moved from theoretical research concepts to parts of everyday applications.</p><p>My thesis follows that movement. It is called Emergence of Intelligent Software Agents: From Semantic Reasoning via Real-World Datasets towards General Artificial Intelligence. It spans 2001 to 2025, in three phases. In every phase the agents are the constant, but what they reason over changes: first shared vocabularies and protocols, then statistics over real data, and now large language models.</p><p>So I was left with two questions. They are also the two questions of this lecture.</p><p>Why have software agents become useful only now?</p><p>And now that they are useful, what role should remain for the human? <span class="cue">[pause]</span></p></aside>
 </section>
 
+<!-- ═════════ 3 · MAP OF THE LECTURE (D-0050) ═════════ -->
+<section class="slide k1" lang="en" id="s3" data-title="What an agent is">
+  <div class="kicker"><i></i>Part 1 · what an agent is</div>
+  <h1 class="a">An agent <em>acts on someone's behalf</em></h1>
+  <div class="abs props">
+    <div class="card prop a" style="--d:.1s"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#dcebf1"/><path d="M8 20 q12 -12 24 0 q-12 12 -24 0z" fill="none" stroke="#1f6f8b" stroke-width="2.5"/><circle cx="20" cy="20" r="4" fill="#1f6f8b"/></svg><h3>Observes</h3><p>its surroundings, not only the question asked</p></div>
+    <div class="card prop a" style="--d:.2s"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#dcebf1"/><circle cx="20" cy="20" r="10" fill="none" stroke="#1f6f8b" stroke-width="2.5"/><circle cx="20" cy="20" r="3.5" fill="#1f6f8b"/></svg><h3>Pursues a goal</h3><p>it acts, it does not only answer</p></div>
+    <div class="card prop a" style="--d:.3s"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#dcebf1"/><rect x="9" y="12" width="15" height="10" rx="3" fill="#1f6f8b"/><rect x="16" y="19" width="15" height="10" rx="3" fill="none" stroke="#1f6f8b" stroke-width="2.5"/></svg><h3>Communicates</h3><p>with other programs and with people</p></div>
+    <div class="card prop a" style="--d:.4s"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#dcebf1"/><circle cx="12" cy="15" r="4" fill="#1f6f8b"/><circle cx="28" cy="15" r="4" fill="#1f6f8b"/><circle cx="20" cy="28" r="4" fill="#1f6f8b"/><path d="M12 15 L28 15 L20 28z" fill="none" stroke="#1f6f8b" stroke-width="1.5"/></svg><h3>Works with others</h3><p>several agents together: a multi-agent system</p></div>
+  </div>
+  <svg class="abs" style="left:640px;top:196px" width="568" height="380" viewBox="0 0 568 380">
+    <text x="0" y="16" font-size="12" font-weight="700" fill="#6b7080" letter-spacing="2">THE SEMANTIC WEB VISION · 2001</text>
+    <g class="a" style="--d:.3s">
+      <rect x="0" y="40" width="230" height="300" rx="14" fill="#fff" stroke="#dedad0"/>
+      <text x="115" y="72" text-anchor="middle" font-size="15" font-weight="700" fill="#151821">Web of documents</text>
+      <text x="115" y="92" text-anchor="middle" font-size="12.5" fill="#6b7080">written for people</text>
+      <g fill="#ebe8df"><rect x="30" y="112" width="170" height="50" rx="6"/><rect x="30" y="176" width="170" height="50" rx="6"/><rect x="30" y="240" width="170" height="50" rx="6"/></g>
+      <g fill="#c9c4b6"><rect x="42" y="124" width="110" height="7" rx="3"/><rect x="42" y="139" width="140" height="7" rx="3"/><rect x="42" y="188" width="120" height="7" rx="3"/><rect x="42" y="203" width="90" height="7" rx="3"/><rect x="42" y="252" width="130" height="7" rx="3"/><rect x="42" y="267" width="100" height="7" rx="3"/></g></g>
+    <path class="draw" style="--d:.7s;--len:120" d="M240 190 L320 190" stroke="#1f6f8b" stroke-width="3" fill="none"/><path class="a" style="--d:1s" d="M312 182 l10 8 l-10 8" stroke="#1f6f8b" stroke-width="3" fill="none"/>
+    <g class="a" style="--d:.9s">
+      <rect x="334" y="40" width="234" height="300" rx="14" fill="#dcebf1" stroke="#b4d3e0"/>
+      <text x="451" y="72" text-anchor="middle" font-size="15" font-weight="700" fill="#151821">Web of meaning</text>
+      <text x="451" y="92" text-anchor="middle" font-size="12.5" fill="#3a3f4d">ontologies machines can read</text>
+      <g stroke="#1f6f8b" stroke-width="1.6"><line x1="390" y1="150" x2="460" y2="190"/><line x1="460" y1="190" x2="520" y2="140"/><line x1="460" y1="190" x2="420" y2="260"/><line x1="460" y1="190" x2="520" y2="250"/></g>
+      <g fill="#1f6f8b"><circle cx="390" cy="150" r="10"/><circle cx="460" cy="190" r="13"/><circle cx="520" cy="140" r="10"/><circle cx="420" cy="260" r="10"/><circle cx="520" cy="250" r="10"/></g>
+      <text x="451" y="310" text-anchor="middle" font-size="13" fill="#1f6f8b" font-weight="600">agents read, negotiate, act for us</text></g>
+  </svg>
+  <div class="abs a" style="--d:1.2s;left:72px;top:540px;width:520px;font:400 16px/1.5 var(--sans);color:var(--ink2)">The idea is not new. When this research began in 2001, agents were already a big idea.</div>
+  <div class="foot"><span>Phase I scope: pp. 25, 43</span><span>3</span></div>
+  <aside class="notes"><p>Let me start with a word you now hear everywhere: agent.</p><p>A software agent is a program that acts on someone's behalf. It does not only answer when it is asked. It observes its surroundings, it pursues a goal, and it communicates, with other programs and with people. When several agents work together, we speak of a multi-agent system.</p><p>The idea is not new. When I began this research in 2001, agents were already a big idea. The vision of the so-called Semantic Web was that the Web of documents, written for people, would become a Web of meaning that machines could read. Shared vocabularies, called ontologies, would describe services precisely. And agents would read those descriptions, negotiate with each other, and act for us.</p></aside>
+</section>
+
 <!-- ═════════ 3 · WHAT AN AGENT IS ═════════ -->
-<section class="slide" lang="en" id="s3" data-title="Map of the lecture">
+<section class="slide" lang="en" id="s4" data-title="Map of the lecture">
   <div class="kicker"><i></i>Part 1 · the map of this lecture</div>
   <h1 class="a">Each phase inherits what the last <em>could not solve</em></h1>
   <div class="abs mx">
@@ -367,38 +399,6 @@ html[data-style="terracotta"] .slide.dark{background:radial-gradient(1200px 700p
   </div>
   <div class="foot"><span>Through-line p. 23 · sandbox limit p. 40 · dependency line p. 163</span><span>12</span></div>
   <aside class="notes"><p>Before I go phase by phase, here is the map of this lecture. <span class="cue">[pause]</span> Read it from left to right.</p><p>In the first phase, from 2001, the agents were symbolic and knowledge-engineered, built on Semantic Web ontologies. They could coordinate services, but they could not learn from data or scale their ontologies. That motivated the turn to data. In the second phase, from 2007, machine learning and information retrieval on real hospital data. Those agents could learn, but they could neither explain themselves nor keep human experts in command at scale. That grounds the third phase, from 2023: large language models, reasoning inside auditable architectures that humans govern, still a proof of concept in sandbox settings.</p><p><span class="cue">[slow]</span> Underneath runs one constant: governable agency. Now, phase by phase.</p></aside>
-</section>
-
-<!-- ═════════ 3 · MAP OF THE LECTURE (D-0050) ═════════ -->
-<section class="slide k1" lang="en" id="s4" data-title="What an agent is">
-  <div class="kicker"><i></i>Part 2 · the old dream</div>
-  <h1 class="a">An agent <em>acts on someone's behalf</em></h1>
-  <div class="abs props">
-    <div class="card prop a" style="--d:.1s"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#dcebf1"/><path d="M8 20 q12 -12 24 0 q-12 12 -24 0z" fill="none" stroke="#1f6f8b" stroke-width="2.5"/><circle cx="20" cy="20" r="4" fill="#1f6f8b"/></svg><h3>Observes</h3><p>its surroundings, not only the question asked</p></div>
-    <div class="card prop a" style="--d:.2s"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#dcebf1"/><circle cx="20" cy="20" r="10" fill="none" stroke="#1f6f8b" stroke-width="2.5"/><circle cx="20" cy="20" r="3.5" fill="#1f6f8b"/></svg><h3>Pursues a goal</h3><p>it acts, it does not only answer</p></div>
-    <div class="card prop a" style="--d:.3s"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#dcebf1"/><rect x="9" y="12" width="15" height="10" rx="3" fill="#1f6f8b"/><rect x="16" y="19" width="15" height="10" rx="3" fill="none" stroke="#1f6f8b" stroke-width="2.5"/></svg><h3>Communicates</h3><p>with other programs and with people</p></div>
-    <div class="card prop a" style="--d:.4s"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#dcebf1"/><circle cx="12" cy="15" r="4" fill="#1f6f8b"/><circle cx="28" cy="15" r="4" fill="#1f6f8b"/><circle cx="20" cy="28" r="4" fill="#1f6f8b"/><path d="M12 15 L28 15 L20 28z" fill="none" stroke="#1f6f8b" stroke-width="1.5"/></svg><h3>Works with others</h3><p>several agents together: a multi-agent system</p></div>
-  </div>
-  <svg class="abs" style="left:640px;top:196px" width="568" height="380" viewBox="0 0 568 380">
-    <text x="0" y="16" font-size="12" font-weight="700" fill="#6b7080" letter-spacing="2">THE SEMANTIC WEB VISION · 2001</text>
-    <g class="a" style="--d:.3s">
-      <rect x="0" y="40" width="230" height="300" rx="14" fill="#fff" stroke="#dedad0"/>
-      <text x="115" y="72" text-anchor="middle" font-size="15" font-weight="700" fill="#151821">Web of documents</text>
-      <text x="115" y="92" text-anchor="middle" font-size="12.5" fill="#6b7080">written for people</text>
-      <g fill="#ebe8df"><rect x="30" y="112" width="170" height="50" rx="6"/><rect x="30" y="176" width="170" height="50" rx="6"/><rect x="30" y="240" width="170" height="50" rx="6"/></g>
-      <g fill="#c9c4b6"><rect x="42" y="124" width="110" height="7" rx="3"/><rect x="42" y="139" width="140" height="7" rx="3"/><rect x="42" y="188" width="120" height="7" rx="3"/><rect x="42" y="203" width="90" height="7" rx="3"/><rect x="42" y="252" width="130" height="7" rx="3"/><rect x="42" y="267" width="100" height="7" rx="3"/></g></g>
-    <path class="draw" style="--d:.7s;--len:120" d="M240 190 L320 190" stroke="#1f6f8b" stroke-width="3" fill="none"/><path class="a" style="--d:1s" d="M312 182 l10 8 l-10 8" stroke="#1f6f8b" stroke-width="3" fill="none"/>
-    <g class="a" style="--d:.9s">
-      <rect x="334" y="40" width="234" height="300" rx="14" fill="#dcebf1" stroke="#b4d3e0"/>
-      <text x="451" y="72" text-anchor="middle" font-size="15" font-weight="700" fill="#151821">Web of meaning</text>
-      <text x="451" y="92" text-anchor="middle" font-size="12.5" fill="#3a3f4d">ontologies machines can read</text>
-      <g stroke="#1f6f8b" stroke-width="1.6"><line x1="390" y1="150" x2="460" y2="190"/><line x1="460" y1="190" x2="520" y2="140"/><line x1="460" y1="190" x2="420" y2="260"/><line x1="460" y1="190" x2="520" y2="250"/></g>
-      <g fill="#1f6f8b"><circle cx="390" cy="150" r="10"/><circle cx="460" cy="190" r="13"/><circle cx="520" cy="140" r="10"/><circle cx="420" cy="260" r="10"/><circle cx="520" cy="250" r="10"/></g>
-      <text x="451" y="310" text-anchor="middle" font-size="13" fill="#1f6f8b" font-weight="600">agents read, negotiate, act for us</text></g>
-  </svg>
-  <div class="abs a" style="--d:1.2s;left:72px;top:540px;width:520px;font:400 16px/1.5 var(--sans);color:var(--ink2)">The idea is not new. When this research began in 2001, agents were already a big idea.</div>
-  <div class="foot"><span>Phase I scope: pp. 25, 43</span><span>3</span></div>
-  <aside class="notes"><p>Let me start with a word you now hear everywhere: agent.</p><p>A software agent is a program that acts on someone's behalf. It does not only answer when it is asked. It observes its surroundings, it pursues a goal, and it communicates, with other programs and with people. When several agents work together, we speak of a multi-agent system.</p><p>The idea is not new. When I began this research in 2001, agents were already a big idea. The vision of the so-called Semantic Web was that the Web of documents, written for people, would become a Web of meaning that machines could read. Shared vocabularies, called ontologies, would describe services precisely. And agents would read those descriptions, negotiate with each other, and act for us.</p></aside>
 </section>
 
 <!-- ═════════ 4 · PHASE I THREE AGENTS ═════════ -->
@@ -827,8 +827,40 @@ html[data-style="terracotta"] .slide.dark{background:radial-gradient(1200px 700p
   <aside class="notes"><p>Tutkimukseni vuosina ohjelmistoagentit siirtyivät teoreettisista tutkimuskäsitteistä osaksi arkisia sovelluksia.</p><p>Väitöskirjani seuraa tätä kehitystä. Sen nimi on Emergence of Intelligent Software Agents: From Semantic Reasoning via Real-World Datasets towards General Artificial Intelligence. Se kattaa vuodet 2001–2025 kolmessa vaiheessa. Jokaisessa vaiheessa agentit ovat vakio, mutta se, minkä varassa ne päättelevät, muuttuu: ensin yhteiset sanastot ja protokollat, sitten tilastot todellisesta datasta ja nyt suuret kielimallit.</p><p>Minulle jäi kaksi kysymystä. Ne ovat myös tämän esitelmän kaksi kysymystä.</p><p>Miksi ohjelmistoagenteista on tullut hyödyllisiä vasta nyt?</p><p>Ja kun ne nyt ovat hyödyllisiä, mikä rooli ihmiselle pitäisi jäädä? <span class="cue">[tauko]</span></p></aside>
 </section>
 
+<!-- ═════════ 3 · ESITELMÄN KARTTA (D-0050) ═════════ -->
+<section class="slide k1" lang="fi" id="s3" data-title="Mikä agentti on">
+  <div class="kicker"><i></i>Osa 1 · mikä agentti on</div>
+  <h1 class="a">Agentti <em>toimii jonkun puolesta</em></h1>
+  <div class="abs props">
+    <div class="card prop a" style="--d:.1s"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#dcebf1"/><path d="M8 20 q12 -12 24 0 q-12 12 -24 0z" fill="none" stroke="#1f6f8b" stroke-width="2.5"/><circle cx="20" cy="20" r="4" fill="#1f6f8b"/></svg><h3>Havainnoi</h3><p>ympäristöään, ei vain esitettyä kysymystä</p></div>
+    <div class="card prop a" style="--d:.2s"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#dcebf1"/><circle cx="20" cy="20" r="10" fill="none" stroke="#1f6f8b" stroke-width="2.5"/><circle cx="20" cy="20" r="3.5" fill="#1f6f8b"/></svg><h3>Tavoittelee päämäärää</h3><p>se toimii, ei vain vastaa</p></div>
+    <div class="card prop a" style="--d:.3s"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#dcebf1"/><rect x="9" y="12" width="15" height="10" rx="3" fill="#1f6f8b"/><rect x="16" y="19" width="15" height="10" rx="3" fill="none" stroke="#1f6f8b" stroke-width="2.5"/></svg><h3>Viestii</h3><p>muiden ohjelmien ja ihmisten kanssa</p></div>
+    <div class="card prop a" style="--d:.4s"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#dcebf1"/><circle cx="12" cy="15" r="4" fill="#1f6f8b"/><circle cx="28" cy="15" r="4" fill="#1f6f8b"/><circle cx="20" cy="28" r="4" fill="#1f6f8b"/><path d="M12 15 L28 15 L20 28z" fill="none" stroke="#1f6f8b" stroke-width="1.5"/></svg><h3>Toimii yhdessä</h3><p>useampi agentti yhdessä: moniagenttijärjestelmä</p></div>
+  </div>
+  <svg class="abs" style="left:640px;top:196px" width="568" height="380" viewBox="0 0 568 380">
+    <text x="0" y="16" font-size="12" font-weight="700" fill="#6b7080" letter-spacing="2">SEMANTTISEN WEBIN VISIO · 2001</text>
+    <g class="a" style="--d:.3s">
+      <rect x="0" y="40" width="230" height="300" rx="14" fill="#fff" stroke="#dedad0"/>
+      <text x="115" y="72" text-anchor="middle" font-size="15" font-weight="700" fill="#151821">Dokumenttien web</text>
+      <text x="115" y="92" text-anchor="middle" font-size="12.5" fill="#6b7080">kirjoitettu ihmisille</text>
+      <g fill="#ebe8df"><rect x="30" y="112" width="170" height="50" rx="6"/><rect x="30" y="176" width="170" height="50" rx="6"/><rect x="30" y="240" width="170" height="50" rx="6"/></g>
+      <g fill="#c9c4b6"><rect x="42" y="124" width="110" height="7" rx="3"/><rect x="42" y="139" width="140" height="7" rx="3"/><rect x="42" y="188" width="120" height="7" rx="3"/><rect x="42" y="203" width="90" height="7" rx="3"/><rect x="42" y="252" width="130" height="7" rx="3"/><rect x="42" y="267" width="100" height="7" rx="3"/></g></g>
+    <path class="draw" style="--d:.7s;--len:120" d="M240 190 L320 190" stroke="#1f6f8b" stroke-width="3" fill="none"/><path class="a" style="--d:1s" d="M312 182 l10 8 l-10 8" stroke="#1f6f8b" stroke-width="3" fill="none"/>
+    <g class="a" style="--d:.9s">
+      <rect x="334" y="40" width="234" height="300" rx="14" fill="#dcebf1" stroke="#b4d3e0"/>
+      <text x="451" y="72" text-anchor="middle" font-size="15" font-weight="700" fill="#151821">Merkitysten web</text>
+      <text x="451" y="92" text-anchor="middle" font-size="12.5" fill="#3a3f4d">koneluettavat ontologiat</text>
+      <g stroke="#1f6f8b" stroke-width="1.6"><line x1="390" y1="150" x2="460" y2="190"/><line x1="460" y1="190" x2="520" y2="140"/><line x1="460" y1="190" x2="420" y2="260"/><line x1="460" y1="190" x2="520" y2="250"/></g>
+      <g fill="#1f6f8b"><circle cx="390" cy="150" r="10"/><circle cx="460" cy="190" r="13"/><circle cx="520" cy="140" r="10"/><circle cx="420" cy="260" r="10"/><circle cx="520" cy="250" r="10"/></g>
+      <text x="451" y="310" text-anchor="middle" font-size="13" fill="#1f6f8b" font-weight="600">agentit lukevat ja toimivat</text></g>
+  </svg>
+  <div class="abs a" style="--d:1.2s;left:72px;top:540px;width:520px;font:400 16px/1.5 var(--sans);color:var(--ink2)">Ajatus ei ole uusi. Kun tutkimus alkoi vuonna 2001, agentit olivat jo iso idea.</div>
+  <div class="foot"><span>Vaihe I: s. 25, 43</span><span>3</span></div>
+  <aside class="notes"><p>Aloitan sanasta, jonka nykyään kuulee kaikkialla: agentti.</p><p>Ohjelmistoagentti on ohjelma, joka toimii jonkun puolesta. Se ei vain vastaa, kun siltä kysytään. Se havainnoi ympäristöään, tavoittelee päämäärää ja viestii muiden ohjelmien ja ihmisten kanssa. Kun useampi agentti toimii yhdessä, puhutaan moniagenttijärjestelmästä.</p><p>Ajatus ei ole uusi. Kun aloitin tämän tutkimuksen vuonna 2001, agentit olivat jo iso idea. Niin sanotun semanttisen webin visio oli, että ihmisille kirjoitettujen dokumenttien webistä tulisi merkitysten web, jota koneet osaavat lukea. Yhteiset sanastot, ontologiat, kuvaisivat palvelut tarkasti. Ja agentit lukisivat näitä kuvauksia, neuvottelisivat keskenään ja toimisivat puolestamme.</p></aside>
+</section>
+
 <!-- ═════════ 3 · MIKÄ AGENTTI ON ═════════ -->
-<section class="slide" lang="fi" id="s3" data-title="Esitelmän kartta">
+<section class="slide" lang="fi" id="s4" data-title="Esitelmän kartta">
   <div class="kicker"><i></i>Osa 1 · tämän esitelmän kartta</div>
   <h1 class="a">Jokainen vaihe perii sen, mitä edellinen <em>ei ratkaissut</em></h1>
   <div class="abs mx">
@@ -857,38 +889,6 @@ html[data-style="terracotta"] .slide.dark{background:radial-gradient(1200px 700p
   </div>
   <div class="foot"><span>Punainen lanka s. 23 · hiekkalaatikkoraja s. 40 · riippuvuusketju s. 163</span><span>12</span></div>
   <aside class="notes"><p>Ennen kuin käyn vaiheet läpi yksi kerrallaan, tässä on tämän esitelmän kartta. <span class="cue">[tauko]</span> Lukekaa se vasemmalta oikealle.</p><p>Ensimmäisessä vaiheessa vuodesta 2001 agentit olivat symbolisia ja tietämysmallinnettuja, semanttisen webin ontologioiden varassa. Ne osasivat koordinoida palveluja, mutta eivät oppineet datasta eivätkä skaalanneet ontologioitaan. Se johti käänteeseen kohti dataa. Toisessa vaiheessa vuodesta 2007 koneoppiminen ja tiedonhaku todellisella sairaaladatalla. Nämä agentit osasivat oppia, mutta eivät osanneet selittää itseään eivätkä pitää ihmisasiantuntijoita johdossa laajassa mittakaavassa. Se pohjustaa kolmannen vaiheen vuodesta 2023: suuret kielimallit, jotka päättelevät auditoitavien, ihmisten hallitsemien arkkitehtuurien sisällä, yhä konseptitodistuksena hiekkalaatikossa.</p><p><span class="cue">[hitaasti]</span> Kaiken alla kulkee yksi vakio: hallittava toimijuus. Nyt vaihe kerrallaan.</p></aside>
-</section>
-
-<!-- ═════════ 3 · ESITELMÄN KARTTA (D-0050) ═════════ -->
-<section class="slide k1" lang="fi" id="s4" data-title="Mikä agentti on">
-  <div class="kicker"><i></i>Osa 2 · vanha unelma</div>
-  <h1 class="a">Agentti <em>toimii jonkun puolesta</em></h1>
-  <div class="abs props">
-    <div class="card prop a" style="--d:.1s"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#dcebf1"/><path d="M8 20 q12 -12 24 0 q-12 12 -24 0z" fill="none" stroke="#1f6f8b" stroke-width="2.5"/><circle cx="20" cy="20" r="4" fill="#1f6f8b"/></svg><h3>Havainnoi</h3><p>ympäristöään, ei vain esitettyä kysymystä</p></div>
-    <div class="card prop a" style="--d:.2s"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#dcebf1"/><circle cx="20" cy="20" r="10" fill="none" stroke="#1f6f8b" stroke-width="2.5"/><circle cx="20" cy="20" r="3.5" fill="#1f6f8b"/></svg><h3>Tavoittelee päämäärää</h3><p>se toimii, ei vain vastaa</p></div>
-    <div class="card prop a" style="--d:.3s"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#dcebf1"/><rect x="9" y="12" width="15" height="10" rx="3" fill="#1f6f8b"/><rect x="16" y="19" width="15" height="10" rx="3" fill="none" stroke="#1f6f8b" stroke-width="2.5"/></svg><h3>Viestii</h3><p>muiden ohjelmien ja ihmisten kanssa</p></div>
-    <div class="card prop a" style="--d:.4s"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#dcebf1"/><circle cx="12" cy="15" r="4" fill="#1f6f8b"/><circle cx="28" cy="15" r="4" fill="#1f6f8b"/><circle cx="20" cy="28" r="4" fill="#1f6f8b"/><path d="M12 15 L28 15 L20 28z" fill="none" stroke="#1f6f8b" stroke-width="1.5"/></svg><h3>Toimii yhdessä</h3><p>useampi agentti yhdessä: moniagenttijärjestelmä</p></div>
-  </div>
-  <svg class="abs" style="left:640px;top:196px" width="568" height="380" viewBox="0 0 568 380">
-    <text x="0" y="16" font-size="12" font-weight="700" fill="#6b7080" letter-spacing="2">SEMANTTISEN WEBIN VISIO · 2001</text>
-    <g class="a" style="--d:.3s">
-      <rect x="0" y="40" width="230" height="300" rx="14" fill="#fff" stroke="#dedad0"/>
-      <text x="115" y="72" text-anchor="middle" font-size="15" font-weight="700" fill="#151821">Dokumenttien web</text>
-      <text x="115" y="92" text-anchor="middle" font-size="12.5" fill="#6b7080">kirjoitettu ihmisille</text>
-      <g fill="#ebe8df"><rect x="30" y="112" width="170" height="50" rx="6"/><rect x="30" y="176" width="170" height="50" rx="6"/><rect x="30" y="240" width="170" height="50" rx="6"/></g>
-      <g fill="#c9c4b6"><rect x="42" y="124" width="110" height="7" rx="3"/><rect x="42" y="139" width="140" height="7" rx="3"/><rect x="42" y="188" width="120" height="7" rx="3"/><rect x="42" y="203" width="90" height="7" rx="3"/><rect x="42" y="252" width="130" height="7" rx="3"/><rect x="42" y="267" width="100" height="7" rx="3"/></g></g>
-    <path class="draw" style="--d:.7s;--len:120" d="M240 190 L320 190" stroke="#1f6f8b" stroke-width="3" fill="none"/><path class="a" style="--d:1s" d="M312 182 l10 8 l-10 8" stroke="#1f6f8b" stroke-width="3" fill="none"/>
-    <g class="a" style="--d:.9s">
-      <rect x="334" y="40" width="234" height="300" rx="14" fill="#dcebf1" stroke="#b4d3e0"/>
-      <text x="451" y="72" text-anchor="middle" font-size="15" font-weight="700" fill="#151821">Merkitysten web</text>
-      <text x="451" y="92" text-anchor="middle" font-size="12.5" fill="#3a3f4d">koneluettavat ontologiat</text>
-      <g stroke="#1f6f8b" stroke-width="1.6"><line x1="390" y1="150" x2="460" y2="190"/><line x1="460" y1="190" x2="520" y2="140"/><line x1="460" y1="190" x2="420" y2="260"/><line x1="460" y1="190" x2="520" y2="250"/></g>
-      <g fill="#1f6f8b"><circle cx="390" cy="150" r="10"/><circle cx="460" cy="190" r="13"/><circle cx="520" cy="140" r="10"/><circle cx="420" cy="260" r="10"/><circle cx="520" cy="250" r="10"/></g>
-      <text x="451" y="310" text-anchor="middle" font-size="13" fill="#1f6f8b" font-weight="600">agentit lukevat ja toimivat</text></g>
-  </svg>
-  <div class="abs a" style="--d:1.2s;left:72px;top:540px;width:520px;font:400 16px/1.5 var(--sans);color:var(--ink2)">Ajatus ei ole uusi. Kun tutkimus alkoi vuonna 2001, agentit olivat jo iso idea.</div>
-  <div class="foot"><span>Vaihe I: s. 25, 43</span><span>3</span></div>
-  <aside class="notes"><p>Aloitan sanasta, jonka nykyään kuulee kaikkialla: agentti.</p><p>Ohjelmistoagentti on ohjelma, joka toimii jonkun puolesta. Se ei vain vastaa, kun siltä kysytään. Se havainnoi ympäristöään, tavoittelee päämäärää ja viestii muiden ohjelmien ja ihmisten kanssa. Kun useampi agentti toimii yhdessä, puhutaan moniagenttijärjestelmästä.</p><p>Ajatus ei ole uusi. Kun aloitin tämän tutkimuksen vuonna 2001, agentit olivat jo iso idea. Niin sanotun semanttisen webin visio oli, että ihmisille kirjoitettujen dokumenttien webistä tulisi merkitysten web, jota koneet osaavat lukea. Yhteiset sanastot, ontologiat, kuvaisivat palvelut tarkasti. Ja agentit lukisivat näitä kuvauksia, neuvottelisivat keskenään ja toimisivat puolestamme.</p></aside>
 </section>
 
 <!-- ═════════ 4 · VAIHE I: KOLME AGENTTIA ═════════ -->
