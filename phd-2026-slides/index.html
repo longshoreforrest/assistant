@@ -360,6 +360,17 @@ html[data-style="terracotta"] .slide.dark{background:radial-gradient(1200px 700p
 /* D-0097: printed page references link to the thesis (new tab) */
 .pgl{color:inherit;text-decoration:underline dotted;text-decoration-thickness:1px;text-underline-offset:2px;cursor:pointer}
 .pgl:hover{color:var(--accent,#0d7a6b);text-decoration-style:solid}
+/* D-0100: phase strip on the phase slides after the map (s5–s12), echoes slide 4; current phase filled */
+.phs{position:absolute;top:30px;right:72px;display:flex;gap:6px;pointer-events:none;z-index:4}
+.phs span{--h:var(--p1);display:flex;align-items:center;gap:7px;padding:7px 13px;border:1.5px solid var(--line);border-radius:999px;background:var(--card);color:var(--muted);font:600 16px/1 var(--serif)}
+.phs span i{width:9px;height:9px;border-radius:50%;background:var(--h);display:inline-block}
+.phs span b{font:600 11.5px/1 var(--mono);letter-spacing:.06em}
+.phs .q2{--h:var(--p2)} .phs .q3{--h:var(--p3)}
+.phs span.on{background:var(--h);border-color:var(--h);color:var(--paper)}
+.phs span.on i{background:var(--paper)}
+html[data-style="academic"] .phs span{font:400 15px/1 var(--serif);border-color:#bbb}
+html[data-style="academic"] .phs span b{font:400 12px/1 var(--serif);letter-spacing:0}
+html[data-style="academic"] .phs span.on{background:#111;border-color:#111;color:#fff}
 </style>
 </head>
 <body>
@@ -1763,6 +1774,16 @@ html[data-style="terracotta"] .slide.dark{background:radial-gradient(1200px 700p
 (() => {
   const q = new URLSearchParams(location.search);
   if (q.has('static')) document.body.classList.add('static');
+  // D-0100: phase strip (I Meaning · II Data · III Language) on the phase slides after the map; backups unchanged
+  const PHASE = { s5: 1, s6: 1, s7: 2, s8: 2, s9: 3, s10: 3, s11: 3, s12: 3 };
+  const PHW = { en: ['Meaning', 'Data', 'Language'], fi: ['Merkitys', 'Data', 'Kieli'] };
+  document.querySelectorAll('section.slide:not(.bk):not(.bkdiv)').forEach((s) => {
+    const p = PHASE[s.id]; if (!p || s.querySelector('.phs')) return;
+    const w = PHW[s.getAttribute('lang') === 'fi' ? 'fi' : 'en'], d = document.createElement('div');
+    d.className = 'phs'; d.setAttribute('aria-hidden', 'true');
+    d.innerHTML = w.map((t, i) => `<span class="q${i + 1}${i + 1 === p ? ' on' : ''}"><i></i><b>${'I'.repeat(i + 1)}</b>${t}</span>`).join('');
+    s.appendChild(d);
+  });
   // CCL dot rows
   document.querySelectorAll('.dots').forEach((d) => {
     const n = +d.dataset.n; let h = '<svg width="100%" height="24" viewBox="0 0 330 24">';
