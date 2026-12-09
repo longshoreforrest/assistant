@@ -376,6 +376,10 @@ html[data-style="academic"] .mx .arc{font:italic 400 12px/1.2 var(--serif);text-
 .d321t .src{margin-top:auto;font:400 11.5px/1.3 var(--sans);color:var(--muted)}
 html[data-style="academic"] .d321f,html[data-style="academic"] .d321t{border-radius:0}
 .bkidx a{padding:1px 12px} .bkidx span{line-height:1.15} .bkidx em{line-height:1.1} /* D-0114: 21 entries (B21) fit above the footer */
+/* D-0121: protocol slides (the exact Aalto phrases the doctoral student says): only the phrase, large */
+.proto .pq{position:absolute;left:96px;right:96px;top:50%;transform:translateY(-50%);margin:0;text-align:center;font:600 50px/1.32 var(--serif);color:#fff}
+.proto .pq.lg{font-size:64px}
+html[data-style="academic"] .proto .pq{color:#111}
 .qs small{display:block;font:600 11px/1 var(--mono);letter-spacing:.12em;color:var(--hot);margin-bottom:8px;text-transform:uppercase}
 
 .props{left:72px;top:204px;width:520px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
@@ -602,7 +606,13 @@ html[data-style="academic"] .phs span.on{background:#111;border-color:#111;color
     <div class="a" style="--d:.85s;border-color:#b86e0b"><b>Phase II · 2007–2013</b><span>Agents over real hospital data: statistics and search</span></div>
     <div class="a" style="--d:1s;border-color:#6a63e0"><b>Phase III · 2023–2025</b><span>Governed agents built on large language models</span></div>
   </div>
-  <aside class="notes"><p><span class="cue">[Stand. Wait until the custos has opened the defence and invites you to begin.]</span></p><p>Mr Custos, Mr Opponent, ladies and gentlemen.</p></aside>
+  <aside class="notes"><p><span class="cue">[Stand. Wait until the custos has opened the defence and invites you to begin. Then advance to the next slide and read the opening address.]</span></p></aside>
+</section>
+
+<!-- ═════════ PROTOCOL 1 · OPENING ADDRESS (D-0121) ═════════ -->
+<section class="slide dark proto" lang="en" id="s41" data-title="Protocol: opening address" data-nonum>
+  <p class="pq lg">Honoured Custos, honoured opponent, esteemed audience</p>
+  <aside class="notes"><p>Honoured Custos, honoured opponent, esteemed audience.</p><p class="cue">[Aalto protocol: the opening of the lectio. Then the next slide.]</p></aside>
 </section>
 
 <!-- ═════════ 1 · A CHILD, A PHONE ═════════ -->
@@ -1095,14 +1105,9 @@ html[data-style="academic"] .phs span.on{background:#111;border-color:#111;color
 </section>
 
 <!-- ═════════ 17 · CLOSING ═════════ -->
-<section class="slide dark" lang="en" id="s18" data-title="Closing words">
-  <div class="kicker"><i style="background:#7fe0cc"></i>Closing words</div>
-  <div class="abs a" style="--d:.2s;left:72px;top:200px;width:1000px;font:600 46px/1.2 var(--serif);color:#fff">Professor Paolo Giorgini,<br><span style="color:#7fe0cc">the floor is yours.</span></div>
-  <div class="abs a" style="--d:.5s;left:72px;top:380px;width:900px;font:400 20px/1.5 var(--sans);color:#c3c9d8">Emergence of Intelligent Software Agents · 2001–2025 · three phases, one through-line: agent behaviour that is interoperable, auditable, and aligned with human command.</div>
-  <div class="abs a" style="--d:.7s;left:72px;top:500px;display:flex;gap:18px">
-    <span class="tag" style="background:#1f6f8b;color:#fff">meaning</span><span class="tag" style="background:#b86e0b;color:#fff">data</span><span class="tag" style="background:#6a63e0;color:#fff">language</span><span class="tag" style="background:#0d7a6b;color:#fff">governance</span></div>
-  <div class="foot"><span>Tapio Pitkäranta · Aalto University School of Science · 9 December 2026</span><span>17</span></div>
-  <aside class="notes"><p>I now ask you, Professor Paolo Giorgini, as the opponent appointed by the Aalto University School of Science, to present the comments you consider my dissertation gives rise to.</p><p class="cue">[Remain standing; the opponent gives his opening statement. Confirm the wording and the standing/sitting protocol with the custos.]</p></aside>
+<section class="slide dark proto" lang="en" id="s18" data-title="Protocol: request to the opponent">
+  <p class="pq">I ask you, honoured Professor Paolo Giorgini, appointed as opponent by Aalto University School of Science, to present the observations that you consider appropriate for this doctoral thesis.</p>
+  <aside class="notes"><p>I ask you, honoured Professor Paolo Giorgini, appointed as opponent by Aalto University School of Science, to present the observations that you consider appropriate for this doctoral thesis.</p><p class="cue">[Aalto protocol, said standing after the lectio. Remain standing; the opponent gives his opening statement.]</p></aside>
 </section>
 
 <!-- ═════════ BACKUP SLIDES (D-0054) ═════════ -->
@@ -1355,6 +1360,12 @@ html[data-style="academic"] .phs span.on{background:#111;border-color:#111;color
   <aside class="notes"><p>Definition 3.2.1, pp. 72–73. The text on the right is verbatim from the printed book. The drawing on the left is a reading of that text (D-0114): Π prompts M with the state s; the parse map reads M’s text as a tool invocation (f, x) or as none (⊥); Π then either invokes a tool from 𝒯, whose output y is recorded in s before the next step, or halts and returns the output of M. It is not a figure in the printed book. Backup, not presented.</p></aside>
 </section>
 
+<!-- ═════════ PROTOCOL 3 · INVITATION TO THE AUDIENCE (D-0121), the last slide ═════════ -->
+<section class="slide dark proto" lang="en" id="s42" data-title="Protocol: invitation to the audience" data-nonum>
+  <p class="pq">Esteemed audience, I ask those of you who have observations to make on the doctoral thesis here presented to kindly request the floor from the custos.</p>
+  <aside class="notes"><p>Esteemed audience, I ask those of you who have observations to make on the doctoral thesis here presented to kindly request the floor from the custos.</p><p class="cue">[Aalto protocol: after the opponent’s final statement, once you have thanked the opponent, turn to the audience. Jump here with End.]</p></aside>
+</section>
+
 
 
 <!-- ═════════ 0 · KANSI ═════════ -->
@@ -1372,7 +1383,13 @@ html[data-style="academic"] .phs span.on{background:#111;border-color:#111;color
     <div class="a" style="--d:.85s;border-color:#b86e0b"><b>Vaihe II · 2007–2013</b><span>Agentit todellisella sairaaladatalla: tilastot ja haku</span></div>
     <div class="a" style="--d:1s;border-color:#6a63e0"><b>Vaihe III · 2023–2025</b><span>Hallitut agentit suurten kielimallien päällä</span></div>
   </div>
-  <aside class="notes"><p><span class="cue">[Nouse seisomaan. Odota, että kustos avaa tilaisuuden ja antaa puheenvuoron.]</span></p><p>Mr Custos, Mr Opponent, ladies and gentlemen. <span class="cue">(suomeksi: Arvoisa kustos, arvoisa vastaväittäjä, arvoisat kuulijat.)</span></p></aside>
+  <aside class="notes"><p><span class="cue">[Nouse seisomaan. Odota, että kustos avaa tilaisuuden ja antaa puheenvuoron. Siirry sitten seuraavalle kalvolle ja lue avaussanat.]</span></p></aside>
+</section>
+
+<!-- ═════════ PROTOKOLLA 1 · AVAUSSANAT (D-0121) ═════════ -->
+<section class="slide dark proto" lang="fi" id="s41" data-title="Protokolla: avaussanat" data-nonum>
+  <p class="pq lg">Honoured Custos, honoured opponent, esteemed audience</p>
+  <aside class="notes"><p>Honoured Custos, honoured opponent, esteemed audience.</p><p class="cue">[Aallon protokolla: lection avaus, väitöksen kielellä. Sitten seuraava kalvo.]</p></aside>
 </section>
 
 <!-- ═════════ 1 · LAPSI JA PUHELIN ═════════ -->
@@ -1871,14 +1888,9 @@ html[data-style="academic"] .phs span.on{background:#111;border-color:#111;color
 </section>
 
 <!-- ═════════ 17 · LOPPUSANAT ═════════ -->
-<section class="slide dark" lang="fi" id="s18" data-title="Loppusanat">
-  <div class="kicker"><i style="background:#7fe0cc"></i>Loppusanat</div>
-  <div class="abs a" style="--d:.2s;left:72px;top:200px;width:1000px;font:600 46px/1.2 var(--serif);color:#fff">Professori Paolo Giorgini,<br><span style="color:#7fe0cc">puheenvuoro on teidän.</span></div>
-  <div class="abs a" style="--d:.5s;left:72px;top:380px;width:900px;font:400 20px/1.5 var(--sans);color:#c3c9d8">Älykkäiden ohjelmistoagenttien kehkeytyminen · 2001–2025 · kolme vaihetta, yksi punainen lanka: agenttien toiminta, joka on yhteentoimivaa, auditoitavaa ja ihmisen komennossa.</div>
-  <div class="abs a" style="--d:.7s;left:72px;top:500px;display:flex;gap:18px">
-    <span class="tag" style="background:#1f6f8b;color:#fff">merkitys</span><span class="tag" style="background:#b86e0b;color:#fff">data</span><span class="tag" style="background:#6a63e0;color:#fff">kieli</span><span class="tag" style="background:#0d7a6b;color:#fff">hallinta</span></div>
-  <div class="foot"><span>Tapio Pitkäranta · Aalto-yliopiston perustieteiden korkeakoulu · 9.12.2026</span><span>17</span></div>
-  <aside class="notes"><p>I now ask you, Professor Paolo Giorgini, as the opponent appointed by the Aalto University School of Science, to present the comments you consider my dissertation gives rise to.</p><p class="cue">Suomeksi tarvittaessa: ”Pyydän Teitä, arvoisa professori Paolo Giorgini, Aalto-yliopiston perustieteiden korkeakoulun määräämänä vastaväittäjänä esittämään ne muistutukset, joihin katsotte väitöskirjani antavan aihetta.” [Jää seisomaan; vahvista sanamuoto ja seisomiskäytäntö kustoksen kanssa.]</p></aside>
+<section class="slide dark proto" lang="fi" id="s18" data-title="Protokolla: pyyntö vastaväittäjälle">
+  <p class="pq">I ask you, honoured Professor Paolo Giorgini, appointed as opponent by Aalto University School of Science, to present the observations that you consider appropriate for this doctoral thesis.</p>
+  <aside class="notes"><p>I ask you, honoured Professor Paolo Giorgini, appointed as opponent by Aalto University School of Science, to present the observations that you consider appropriate for this doctoral thesis.</p><p class="cue">[Aallon protokolla, sanotaan seisten lection jälkeen väitöksen kielellä. Jää seisomaan; vastaväittäjä pitää alkulausuntonsa.]</p></aside>
 </section>
 
 <!-- ═════════ VARADIAT (D-0054) ═════════ -->
@@ -2131,6 +2143,12 @@ html[data-style="academic"] .phs span.on{background:#111;border-color:#111;color
   <aside class="notes"><p>Määritelmä 3.2.1, s. 72–73. Oikealla oleva teksti on sanatarkasti painetusta kirjasta (englanniksi, kuten kirjassa). Vasemman puolen piirros on tulkinta tekstistä (D-0114): Π kehottaa M:ää tilalla s; parse map lukee M:n tekstin työkalukutsuksi (f, x) tai ei-kutsuksi (⊥); sitten Π joko kutsuu työkalua joukosta 𝒯, jonka tulos y kirjataan tilaan s ennen seuraavaa askelta, tai pysähtyy ja palauttaa M:n tuotoksen vastauksena. Piirros ei ole painetun kirjan kuva. Varadia, ei esitetä.</p></aside>
 </section>
 
+<!-- ═════════ PROTOKOLLA 3 · KUTSU YLEISÖLLE (D-0121), viimeinen kalvo ═════════ -->
+<section class="slide dark proto" lang="fi" id="s42" data-title="Protokolla: kutsu yleisölle" data-nonum>
+  <p class="pq">Esteemed audience, I ask those of you who have observations to make on the doctoral thesis here presented to kindly request the floor from the custos.</p>
+  <aside class="notes"><p>Esteemed audience, I ask those of you who have observations to make on the doctoral thesis here presented to kindly request the floor from the custos.</p><p class="cue">[Aallon protokolla: vastaväittäjän loppulausunnon jälkeen, kun olet kiittänyt vastaväittäjää, käänny yleisön puoleen. Tänne pääsee End-näppäimellä.]</p></aside>
+</section>
+
 </div>
 
 <div id="bar"></div>
@@ -2195,7 +2213,7 @@ html[data-style="academic"] .phs span.on{background:#111;border-color:#111;color
   }
   // Footer page indicator "N / total" (cover = 0, not counted), per language
   ['en', 'fi'].forEach((l) => {
-    const set = ALL.filter((x) => x.getAttribute('lang') === l);
+    const set = ALL.filter((x) => x.getAttribute('lang') === l && !x.hasAttribute('data-nonum'));   // D-0121: protocol slides s41/s42 are not numbered
     const lect = set.filter((x) => !x.classList.contains('bk') && !x.classList.contains('bkdiv')), total = lect.length - 1;
     const bks = set.filter((x) => x.classList.contains('bk'));
     set.forEach((s, k) => { const sp = s.querySelector('.foot > span:last-child'); if (!sp || k === 0) return;
