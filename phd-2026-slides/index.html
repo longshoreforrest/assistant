@@ -92,6 +92,10 @@ body.touch:not(.grid){touch-action:none}
 #s0 .sub{left:72px;top:316px;width:600px;font:400 22px/1.38 var(--serif);color:#d7dbe7}
 #s0 .who{left:72px;top:432px;font:500 17px/1.6 var(--sans);color:#d0d5e2}
 #s0 .who small{display:block;color:var(--nmut);font-size:14.5px}
+/* D-0102/D-0103: author line with the CV link on the cover */
+#s0 .who .cvl{margin-left:14px;font:500 14.5px/1 var(--mono);color:#7fe0cc;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+#s0 .who .cvl:hover{color:#fff}
+html[data-style="academic"] #s0 .who .cvl{color:#111;font:italic 400 15px/1 var(--serif)}
 #s0 .art{left:700px;top:110px;width:520px;height:420px}
 #s0 .stats{left:72px;right:72px;top:578px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 #s0 .stats div{border-top:2px solid;padding-top:12px}
@@ -253,6 +257,10 @@ body.grid #ctl{position:static;margin:14px 24px 0}
 :root:fullscreen #ctl{opacity:.3;transition:opacity .2s} :root:fullscreen #ctl:hover,:root:fullscreen #ctl:focus-within{opacity:1}
 :root:fullscreen #hint{display:none}
 #bFull[hidden]{display:none}
+/* D-0102: download the deck as one self-contained HTML file */
+#ctl #bDl{border:1px solid #39425c;background:rgba(14,18,30,.75);color:#d6dbe8;border-radius:999px;padding:6px 10px;font:inherit;text-decoration:none;line-height:1}
+#ctl #bDl:hover{background:rgba(40,48,72,.9)}
+#bDl[hidden]{display:none}
 /* ── SVG colours follow the style tokens ── */
 .slide [fill="#4038b8"],.slide [fill="#6a63e0"]{fill:var(--p3)} .slide [stroke="#4038b8"],.slide [stroke="#6a63e0"]{stroke:var(--p3)}
 .slide [fill="#1f6f8b"]{fill:var(--p1)} .slide [stroke="#1f6f8b"]{stroke:var(--p1)}
@@ -342,7 +350,7 @@ html[data-style="terracotta"] .slide.dark{background:radial-gradient(1200px 700p
   <div class="kicker"><i style="background:#7fe0cc"></i>Lectio praecursoria · Aalto University · 9 December 2026</div>
   <div class="abs ttl a" style="--d:.1s">Emergence of <span>Intelligent Software Agents</span></div>
   <div class="abs sub a" style="--d:.3s">From Semantic Reasoning via Real-World Datasets towards General Artificial Intelligence</div>
-  <div class="abs who a" style="--d:.5s">Tapio Pitkäranta
+  <div class="abs who a" style="--d:.5s">Tapio Pitkäranta <a class="cvl" href="https://longshoreforrest.github.io/cv/" target="_blank" rel="noopener">CV ↗ longshoreforrest.github.io/cv</a>
     <small>Custos: Prof. Petri Vuorimaa · Opponent: Prof. Paolo Giorgini, University of Trento</small></div>
   <svg class="abs art" viewBox="0 0 520 420" aria-hidden="true">
     <defs><radialGradient id="glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#7fe0cc" stop-opacity=".35"/><stop offset="1" stop-color="#7fe0cc" stop-opacity="0"/></radialGradient></defs>
@@ -1019,7 +1027,7 @@ html[data-style="terracotta"] .slide.dark{background:radial-gradient(1200px 700p
   <div class="kicker"><i style="background:#7fe0cc"></i>Lectio praecursoria · Aalto-yliopisto · 9.12.2026</div>
   <div class="abs ttl a" style="--d:.1s">Älykkäiden ohjelmistoagenttien <span>kehkeytyminen</span></div>
   <div class="abs sub a" style="--d:.3s">Semanttisesta päättelystä todellisten aineistojen kautta kohti yleiskäyttöistä tekoälyä<small style="display:block;margin-top:10px;font:400 13px/1.4 var(--sans);opacity:.7">Alkuperäinen nimi: Emergence of Intelligent Software Agents: From Semantic Reasoning via Real-World Datasets towards General Artificial Intelligence</small></div>
-  <div class="abs who a" style="--d:.5s">Tapio Pitkäranta
+  <div class="abs who a" style="--d:.5s">Tapio Pitkäranta <a class="cvl" href="https://longshoreforrest.github.io/cv/" target="_blank" rel="noopener">CV ↗ longshoreforrest.github.io/cv</a>
     <small>Kustos: prof. Petri Vuorimaa · Vastaväittäjä: prof. Paolo Giorgini, Trenton yliopisto</small></div>
   <svg class="abs art" viewBox="0 0 520 420" aria-hidden="true">
     <circle cx="260" cy="210" r="200" fill="url(#glow)" class="pulse"/>
@@ -1697,7 +1705,7 @@ html[data-style="terracotta"] .slide.dark{background:radial-gradient(1200px 700p
 </div>
 
 <div id="bar"></div>
-<div id="ctl"><div class="lang" role="group" aria-label="Kieli / Language"><button data-l="fi" title="Suomeksi (L)"><svg viewBox="0 0 18 11" aria-hidden="true"><rect width="18" height="11" fill="#fff"/><rect x="5" width="3" height="11" fill="#003580"/><rect y="4" width="18" height="3" fill="#003580"/></svg>FI</button><button data-l="en" title="In English (L)"><svg viewBox="0 0 60 30" aria-hidden="true"><clipPath id="ukA"><path d="M0,0 v30 h60 v-30 z"/></clipPath><clipPath id="ukB"><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z"/></clipPath><g clip-path="url(#ukA)"><path d="M0,0 v30 h60 v-30 z" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#ukB)" stroke="#C8102E" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></g></svg>EN</button></div><div class="stypick"><button id="bStyle" title="Style (S)" aria-haspopup="menu" aria-expanded="false">Paper</button><div id="styMenu" role="menu" hidden></div></div><button id="bFull" title="Full screen (F) · Esc exits">⛶ Full screen</button></div>
+<div id="ctl"><div class="lang" role="group" aria-label="Kieli / Language"><button data-l="fi" title="Suomeksi (L)"><svg viewBox="0 0 18 11" aria-hidden="true"><rect width="18" height="11" fill="#fff"/><rect x="5" width="3" height="11" fill="#003580"/><rect y="4" width="18" height="3" fill="#003580"/></svg>FI</button><button data-l="en" title="In English (L)"><svg viewBox="0 0 60 30" aria-hidden="true"><clipPath id="ukA"><path d="M0,0 v30 h60 v-30 z"/></clipPath><clipPath id="ukB"><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z"/></clipPath><g clip-path="url(#ukA)"><path d="M0,0 v30 h60 v-30 z" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#ukB)" stroke="#C8102E" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></g></svg>EN</button></div><div class="stypick"><button id="bStyle" title="Style (S)" aria-haspopup="menu" aria-expanded="false">Paper</button><div id="styMenu" role="menu" hidden></div></div><button id="bFull" title="Full screen (F) · Esc exits">⛶ Full screen</button><a id="bDl" href="lectio-slides-offline.html" download="Pitkaranta_lectio_slides_2026-12-09.html" title="Download the whole deck as one HTML file (works offline)">⤓ HTML</a></div>
 <div id="hint"><kbd>←</kbd><kbd>→</kbd> move · <kbd>N</kbd> notes · <kbd>G</kbd> overview · <kbd>F</kbd> full screen · <kbd>L</kbd> FI/EN · <kbd>S</kbd> style</div>
 <div id="notes"><h4><span id="notesTitle"></span><span id="timer">00:00</span></h4><div id="notesBody"></div></div>
 <div id="tbar"><button id="tPrev" aria-label="Previous">‹</button><span id="tPos"></span><button id="tNext" aria-label="Next">›</button></div>
@@ -1737,6 +1745,8 @@ html[data-style="terracotta"] .slide.dark{background:radial-gradient(1200px 700p
     const fi = document.documentElement.dataset.lang === 'fi', on = !!fsEl();
     b.textContent = on ? (fi ? '✕ Poistu koko näytöstä' : '✕ Exit full screen') : (fi ? '⛶ Koko näyttö' : '⛶ Full screen');
     b.title = on ? (fi ? 'Poistu (Esc tai F)' : 'Exit (Esc or F)') : (fi ? 'Koko näyttö (F)' : 'Full screen (F)');
+    const d = document.getElementById('bDl');
+    if (d) d.title = fi ? 'Lataa koko kalvosarja yhtenä HTML-tiedostona (toimii ilman verkkoa)' : 'Download the whole deck as one HTML file (works offline)';
   }
   function setLang(l) {
     l = l === 'fi' ? 'fi' : 'en'; document.documentElement.dataset.lang = l; document.documentElement.lang = l; store('lectio-lang', l);
@@ -1802,7 +1812,7 @@ html[data-style="terracotta"] .slide.dark{background:radial-gradient(1200px 700p
     else if (k === 'g' || k === 'G' || (k === 'Escape' && document.body.classList.contains('grid'))) { document.body.classList.toggle('grid'); fit(); if (!document.body.classList.contains('grid')) show(cur); }
   });
   document.addEventListener('click', (e) => {
-    if (e.target.closest('#notes') || e.target.closest('#tbar') || e.target.closest('#ctl') || e.target.closest('.slide a[href^="#s"]') || e.target.closest('a.pdfl') || e.target.closest('a.pgl')) return;
+    if (e.target.closest('#notes') || e.target.closest('#tbar') || e.target.closest('#ctl') || e.target.closest('.slide a[href^="#s"]') || e.target.closest('a.pdfl') || e.target.closest('a.pgl') || e.target.closest('.slide a[href^="http"]')) return;
     if (document.body.classList.contains('touch') && !document.body.classList.contains('grid')) return;
     const s = e.target.closest('.slide');
     if (document.body.classList.contains('grid')) { if (s) { document.body.classList.remove('grid'); fit(); show(slides.indexOf(s)); } return; }
