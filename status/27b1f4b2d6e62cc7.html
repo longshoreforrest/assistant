@@ -1,0 +1,52 @@
+<!DOCTYPE html><html lang="fi"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0"><meta name="robots" content="noindex"><title>Tilanneraportti</title>
+<style>*{margin:0;padding:0;box-sizing:border-box}body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:#eef2f7;color:#1f2530;min-height:100vh;display:flex;align-items:center;justify-content:center}
+.box{background:#fff;border-radius:16px;box-shadow:0 8px 30px rgba(20,30,50,.12);padding:36px;max-width:440px;width:90%;text-align:center}.t{font-size:19px;font-weight:600;margin:10px 0}.s{color:#6b7585;font-size:14px}
+input{width:100%;padding:12px 14px;border:2px solid #d7deea;border-radius:12px;font-size:16px;margin-top:14px}button{margin-top:10px;width:100%;padding:12px;background:#2563eb;color:#fff;border:0;border-radius:12px;font-size:15px;font-weight:600}</style>
+</head><body>
+<div class="box" id="a"><div style="font-size:40px">🔐</div><div class="t">Puretaan…</div><div class="s">Sisältö on palvelimella vain salattuna; selain purkaa sen linkin avaimella.</div></div>
+<div class="box" id="b" style="display:none"><div style="font-size:40px">🔒</div><div class="t">Sisältö on salattu</div><div class="s">Avaa täydellä linkillä (avain on osoitteen #-osassa) tai liitä avain.</div>
+<form id="f"><input id="pw" placeholder="Avain" autocomplete="off"><button>Pura</button></form></div>
+<script>
+var S='WEg+hSuYH9U/+ynKdsJiCw==',V='XidsZcANSzx92DJx',E=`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`.replace(/\s/g,'');
+function b(s){for(var a=atob(s),r=new Uint8Array(a.length),i=0;i<a.length;i++)r[i]=a.charCodeAt(i);return r}
+function dec(p){var t=new TextEncoder();return crypto.subtle.importKey("raw",t.encode(p),"PBKDF2",false,["deriveKey"]).then(function(m){return crypto.subtle.deriveKey({name:"PBKDF2",salt:b(S),iterations:600000,hash:"SHA-256"},m,{name:"AES-GCM",length:256},false,["decrypt"])}).then(function(k){return crypto.subtle.decrypt({name:"AES-GCM",iv:b(V)},k,b(E))}).then(function(x){return new TextDecoder().decode(x)})}
+function show(h){document.open();document.write(h);document.close()}
+function ask(){document.getElementById("a").style.display="none";document.getElementById("b").style.display="block"}
+function key(){var h=(location.hash||"").replace(/^#/,"");try{var u=new URLSearchParams(h);if(u.get("k"))return u.get("k")}catch(e){}return decodeURIComponent(h)}
+var k=key();if(k){dec(k).then(show).catch(ask)}else{ask()}
+document.getElementById("f").onsubmit=function(e){e.preventDefault();dec(document.getElementById("pw").value).then(show).catch(function(){alert("Väärä avain.")})};
+</script></body></html>
